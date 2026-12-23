@@ -1,0 +1,61 @@
+[
+  { "id": "eletrocutar", "name": "Eletrocutar", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/Electrocute/Electrocute.png", "tree": "keystone", "slot": 0, "tacticalReason": "Burst rápido no combo de 3 hits" },
+  { "id": "conquistador", "name": "Conquistador", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/Conqueror/Conqueror.png", "tree": "keystone", "slot": 0, "tacticalReason": "Troca longa e duelo sustentado" },
+  { "id": "ritmo_fatal", "name": "Ritmo Fatal", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/LethalTempo/LethalTempoTemp.png", "tree": "keystone", "slot": 0, "tacticalReason": "DPS máximo e recarga no Q" },
+  { "id": "cometa_arcano", "name": "Cometa Arcano", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/ArcaneComet/ArcaneComet.png", "tree": "keystone", "slot": 0, "tacticalReason": "Poke garantido fora de alcance" },
+  { "id": "aprimoramento_glacial", "name": "Aprimoramento Glacial", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/GlacialAugment/GlacialAugment.png", "tree": "keystone", "slot": 0, "tacticalReason": "Reduz dano após travar CC" },
+  { "id": "aperto_dos_mortos_vivos", "name": "Aperto dos Mortos-Vivos", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/GraspOfTheUndying/GraspOfTheUndying.png", "tree": "keystone", "slot": 0, "tacticalReason": "Troca curta e escala HP" },
+  { "id": "pos_choque", "name": "Pós-Choque", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/VeteranAftershock/VeteranAftershock.png", "tree": "keystone", "slot": 0, "tacticalReason": "Tanka o engage após CC" },
+  { "id": "agilidade_nos_pes", "name": "Agilidade nos Pés", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/FleetFootwork/FleetFootwork.png", "tree": "keystone", "slot": 0, "tacticalReason": "Sustain contra poke pesado" },
+  { "id": "invocar_aery", "name": "Invocar Aery", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/SummonAery/SummonAery.png", "tree": "keystone", "slot": 0, "tacticalReason": "Escudo constante ou poke leve" },
+  { "id": "primeiro_ataque", "name": "Primeiro Ataque", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/FirstStrike/FirstStrike.png", "tree": "keystone", "slot": 0, "tacticalReason": "Acelera ouro no 1º combo" },
+
+  { "id": "chamuscamento", "name": "Chamuscamento", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/Scorch/Scorch.png", "tree": "domination", "slot": 1, "tacticalReason": "Pressão de poke nível 1–4" },
+  { "id": "golpe_desleal", "name": "Golpe Desleal", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/CheapShot/CheapShot.png", "tree": "domination", "slot": 1, "tacticalReason": "Dano verdadeiro em alvo sob CC" },
+  { "id": "impacto_repentino", "name": "Impacto Repentino", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/SuddenImpact/SuddenImpact.png", "tree": "domination", "slot": 1, "tacticalReason": "Penetração logo após o dash" },
+
+  { "id": "marca_dos_fracos", "name": "Marca dos Fracos", "iconUrl": "https://www.wildriftfire.com/images/runes/mark-of-the-weak.png", "tree": "domination", "slot": 2, "tacticalReason": "Amplifica próximo combo de skill" },
+  { "id": "empoderamento", "name": "Empoderamento", "iconUrl": "https://www.wildriftfire.com/images/runes/empowerment.png", "tree": "domination", "slot": 2, "tacticalReason": "Pune troca de 3 ataques" },
+  { "id": "sabor_de_sangue", "name": "Sabor de Sangue", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/TasteOfBlood/GreenTerror_TasteOfBlood.png", "tree": "domination", "slot": 2, "tacticalReason": "Segura poke na troca", "countersThreats": ["poke"] },
+
+  { "id": "colecao_de_globos_oculares", "name": "Globos Oculares", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/EyeballCollection/EyeballCollection.png", "tree": "domination", "slot": 3, "tacticalReason": "Escala força por abates" },
+  { "id": "genio_da_caca", "name": "Gênio da Caça", "iconUrl": "https://www.wildriftfire.com/images/runes/ingenious-hunter.png", "tree": "domination", "slot": 3, "tacticalReason": "Reduz recarga em snowball" },
+  { "id": "poro_fantasma", "name": "Poro Fantasma", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Domination/GhostPoro/GhostPoro.png", "tree": "domination", "slot": 3, "tacticalReason": "Visão e força no rio" },
+
+  { "id": "brutal", "name": "Brutal", "iconUrl": "https://www.wildriftfire.com/images/runes/brutal.png", "tree": "precision", "slot": 1, "tacticalReason": "Dano extra nos hits cedo" },
+  { "id": "triunfo", "name": "Triunfo", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/Triumph.png", "tree": "precision", "slot": 1, "tacticalReason": "Cura e ouro no reset" },
+  { "id": "tempestade_crescente", "name": "Tempestade Crescente", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/GatheringStorm/GatheringStorm.png", "tree": "precision", "slot": 1, "tacticalReason": "Escala forte após 9 min" },
+
+  { "id": "dilacerar", "name": "Dilacerar", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/CutDown/CutDown.png", "tree": "precision", "slot": 2, "tacticalReason": "Mais dano vs frontline alta", "countersThreats": ["tanks"] },
+  { "id": "golpe_de_misericordia", "name": "Golpe de Misericórdia", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/CoupDeGrace/CoupDeGrace.png", "tree": "precision", "slot": 2, "tacticalReason": "Finaliza alvo abaixo de 40%" },
+  { "id": "ate_a_morte", "name": "Até a Morte", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/LastStand/LastStand.png", "tree": "precision", "slot": 2, "tacticalReason": "Vira duelo no baixo HP" },
+
+  { "id": "lenda_espontaneidade", "name": "Lenda: Espontaneidade", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/LegendAlacrity/LegendAlacrity.png", "tree": "precision", "slot": 3, "tacticalReason": "Vel. ataque permanente por abate" },
+  { "id": "lenda_linhagem", "name": "Lenda: Linhagem", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/LegendBloodline/LegendBloodline.png", "tree": "precision", "slot": 3, "tacticalReason": "Sustain e HP no late" },
+  { "id": "lenda_tenacidade", "name": "Lenda: Tenacidade", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Precision/LegendTenacity/LegendTenacity.png", "tree": "precision", "slot": 3, "tacticalReason": "Corta duração de CC inimigo", "countersThreats": ["hard_cc"] },
+
+  { "id": "fonte_da_vida", "name": "Fonte da Vida", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/FontOfLife/FontOfLife.png", "tree": "resolve", "slot": 1, "tacticalReason": "Cura aliados no alvo travado" },
+  { "id": "coragem_do_colosso", "name": "Coragem do Colosso", "iconUrl": "https://www.wildriftfire.com/images/runes/courage-of-the-colossus.png", "tree": "resolve", "slot": 1, "tacticalReason": "Escudo ao engajar com CC" },
+  { "id": "anulador_de_orbe", "name": "Orbe Anulador", "iconUrl": "https://www.wildriftfire.com/images/runes/nullifying-orb.png", "tree": "resolve", "slot": 1, "tacticalReason": "Escudo salva-vidas vs burst", "countersThreats": ["burst_ap", "burst_ad"] },
+  { "id": "demolir", "name": "Demolir", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/Demolish/Demolish.png", "tree": "resolve", "slot": 1, "tacticalReason": "Derrete placas e torres cedo" },
+
+  { "id": "osso_revestido", "name": "Osso Revestido", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/BonePlating/BonePlating.png", "tree": "resolve", "slot": 2, "tacticalReason": "Corta combo de all-in/burst", "countersThreats": ["burst_ad", "burst_ap", "dive"] },
+  { "id": "ventos_revigorantes", "name": "Ventos Revigorantes", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/SecondWind/SecondWind.png", "tree": "resolve", "slot": 2, "tacticalReason": "Regenera HP contra poke", "countersThreats": ["poke"] },
+  { "id": "lealdade", "name": "Lealdade", "iconUrl": "https://www.wildriftfire.com/images/runes/loyalty.png", "tree": "resolve", "slot": 2, "tacticalReason": "Armadura/MR pro duo da lane" },
+
+  { "id": "crescimento_excessivo", "name": "Crescimento Excessivo", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/Overgrowth/Overgrowth.png", "tree": "resolve", "slot": 3, "tacticalReason": "Mais HP grátis pra frontline" },
+  { "id": "perseveranca", "name": "Perseverança", "iconUrl": "https://www.wildriftfire.com/images/runes/perseverance.png", "tree": "resolve", "slot": 3, "tacticalReason": "Defesas extras sob CC inimigo", "countersThreats": ["hard_cc"] },
+  { "id": "revitalizar", "name": "Revitalizar", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Resolve/Revitalize/Revitalize.png", "tree": "resolve", "slot": 3, "tacticalReason": "Potencializa curas e escudos" },
+
+  { "id": "faixa_de_fluxo_de_mana", "name": "Faixa de Fluxo de Mana", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/ManaflowBand/ManaflowBand.png", "tree": "inspiration", "slot": 1, "tacticalReason": "Mana extra pro poke contínuo" },
+  { "id": "explorador", "name": "Explorador", "iconUrl": "https://www.wildriftfire.com/images/runes/pathfinder.png", "tree": "inspiration", "slot": 1, "tacticalReason": "Acelera rotação no rio/selva" },
+  { "id": "biscoito", "name": "Entrega de Biscoitos", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/BiscuitDelivery/BiscuitDelivery.png", "tree": "inspiration", "slot": 1, "tacticalReason": "Sustain de lane contra poke", "countersThreats": ["poke"] },
+
+  { "id": "transcendencia", "name": "Transcendência", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/Transcendence/Transcendence.png", "tree": "inspiration", "slot": 2, "tacticalReason": "Aceleração grátis no mid game" },
+  { "id": "mercado_do_futuro", "name": "Mercado do Futuro", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/FuturesMarket/FuturesMarket.png", "tree": "inspiration", "slot": 2, "tacticalReason": "Antecipa pico do 1º item" },
+  { "id": "hextec", "name": "Flash Hextec", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Inspiration/HextechFlashtraption/HextechFlashtraption.png", "tree": "inspiration", "slot": 2, "tacticalReason": "Engage surpresa por paredes" },
+
+  { "id": "manto_de_nimbus", "name": "Manto de Nimbus", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/NimbusCloak/6361.png", "tree": "inspiration", "slot": 3, "tacticalReason": "Speed extra pós-Flash/Ignite" },
+  { "id": "guloseima", "name": "Guloseima", "iconUrl": "https://www.wildriftfire.com/images/runes/sweet-tooth.png", "tree": "inspiration", "slot": 3, "tacticalReason": "Ouro bônus nos frutos cedo" },
+  { "id": "celeridade", "name": "Celeridade", "iconUrl": "https://ddragon.leagueoflegends.com/cdn/img/perk-images/Styles/Sorcery/Celerity/CelerityTemp.png", "tree": "inspiration", "slot": 3, "tacticalReason": "Amplifica mobilidade e kiting" }
+]

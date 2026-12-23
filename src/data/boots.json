@@ -1,0 +1,65 @@
+[
+  {
+    "id": "botas_blindadas",
+    "name": "Botas Blindadas",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+    "statTag": "Armadura",
+    "goldCost": 1400,
+    "countersThreats": ["burst_ad", "crit_aa", "splitpush"],
+    "tacticalReason": "Corta dano físico de AA"
+  },
+  {
+    "id": "passos_de_mercurio",
+    "name": "Passos de Mercúrio",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+    "statTag": "MR",
+    "goldCost": 1400,
+    "countersThreats": ["burst_ap", "hard_cc", "poke"],
+    "tacticalReason": "Segura burst AP e CC"
+  },
+  {
+    "id": "botas_da_lucidez",
+    "name": "Botas da Lucidez",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+    "statTag": "CDR",
+    "goldCost": 1400,
+    "countersThreats": [],
+    "tacticalReason": "Mais rotações e Flash cedo"
+  },
+  {
+    "id": "botas_de_mana",
+    "name": "Botas de Mana",
+    "iconUrl": "https://www.wildriftfire.com/images/items/boots-of-mana.png",
+    "statTag": "AP / Mana",
+    "goldCost": 1400,
+    "countersThreats": [],
+    "tacticalReason": "Pen. mágica e mana cedo"
+  },
+  {
+    "id": "botas_de_glutonaria",
+    "name": "Botas de Glutonaria",
+    "iconUrl": "https://www.wildriftfire.com/images/items/gluttonous-greaves.png",
+    "statTag": "Vamp",
+    "goldCost": 1400,
+    "countersThreats": ["poke"],
+    "tacticalReason": "Sustain em trocas longas"
+  },
+  {
+    "id": "grevas_do_berserker",
+    "name": "Grevas do Berserker",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3006.png",
+    "statTag": "Vel. Ataque",
+    "goldCost": 1400,
+    "countersThreats": ["tanks"],
+    "tacticalReason": "Acelera DPS no 1º pico"
+  },
+  {
+    "id": "botas_do_dinamismo",
+    "name": "Botas do Dinamismo",
+    "iconUrl": "https://www.wildriftfire.com/images/items/boots-of-dynamism.png",
+    "statTag": "Letalidade",
+    "goldCost": 1400,
+    "countersThreats": [],
+    "tacticalReason": "Burst físico contra frágeis"
+  }
+]

@@ -1,0 +1,1557 @@
+[
+  {
+    "id": "darius",
+    "name": "Darius",
+    "ddragonKey": "Darius",
+    "title": "A Mão de Noxus",
+    "lanes": ["baron"],
+    "primaryLane": "baron",
+    "damageType": "ad",
+    "combatRole": "frontline",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "dps_ad", "cc"],
+    "threats": ["healing", "dive", "armor_stack"],
+    "counters": { "garen": 12, "ornn": 14, "sett": 4, "fiora": -10, "aatrox": -4, "amumu": 6, "nautilus": 8 },
+    "synergies": { "lulu": 12, "karma": 11, "orianna": 10, "nautilus": 9, "leona": 8 },
+    "counterReasons": { "garen": "Vence troca longa no sangramento", "ornn": "Estoura tanque na lane", "sett": "Pune se errar o E", "amumu": "Reseta ult na frontline", "nautilus": "5 marcas rápidas no tanque" },
+    "synergyReasons": { "lulu": "Speed e escudo pro reset", "karma": "Acelera entrada no W+E", "orianna": "Velocidade e bola na cabeça", "nautilus": "Trava alvo pros 5 stacks" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "forca_da_trindade", "label": "Duelo / Snowball", "tacticalReason": "Pico rápido vs lutador frágil", "triggerWhen": "default" },
+        { "itemId": "cutelo_negro", "label": "Anti-Tank / HP", "tacticalReason": "Quebra armadura cedo vs tanque", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["sinal_de_sterak"],
+      "branches": [
+        { "id": "standard", "label": "Padrão Bruiser", "items": ["danca_da_morte", "couraca_do_defunto", "forca_da_natureza"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["danca_da_morte", "armadura_de_espinhos", "semblante_espiritual"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Burst / AP", "items": ["forca_da_natureza", "danca_da_morte", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "darius_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "armadura_de_warmog", "pressagio_de_randuin"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "glorioso",
+    "defaultRunes": {
+      "keystone": "conquistador",
+      "primaryTree": "precision",
+      "primary": ["triunfo", "ate_a_morte", "lenda_tenacidade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Congela wave perto da torre; nível 2–5 pune passo errado com E+W+Fantasma.",
+      "objective": "No 1º Arauto/Dragão, empilha 5 marcas no tanque mais perto antes de dar Flash+R.",
+      "teamfight": "Joga ao lado do carry ou entrando de Glorioso só após o 1º CC sair."
+    },
+    "loseCondition": "Tomar kite sem Fantasma/Glorioso ou morrer antes de empilhar 5 marcas."
+  },
+  {
+    "id": "aatrox",
+    "name": "Aatrox",
+    "ddragonKey": "Aatrox",
+    "title": "A Espada Darkin",
+    "lanes": ["baron", "jungle"],
+    "primaryLane": "baron",
+    "damageType": "ad",
+    "combatRole": "skirmisher",
+    "tier": "S+",
+    "baseMetaScore": 90,
+    "difficulty": 2,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "dps_ad", "cc", "anti_dive"],
+    "threats": ["healing", "dive", "splitpush"],
+    "counters": { "ornn": 13, "garen": 9, "darius": 6, "sett": 7, "fiora": -9, "ezreal": -5, "xayah": -6 },
+    "synergies": { "lulu": 11, "soraka": 12, "amumu": 10, "nautilus": 9, "karma": 10 },
+    "counterReasons": { "ornn": "Poke de Q quebra tanque", "garen": "Controla distância na ponta do Q", "darius": "Caita sangramento no Q+E", "sett": "Bate fora do alcance do W" },
+    "synergyReasons": { "lulu": "Escudo + ult vira imortal", "soraka": "Cura absurda no ult Darkin", "amumu": "CC garante Q3 crítico", "karma": "Speed pra fechar Q3" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eclipse", "label": "Troca Curta", "tacticalReason": "Escudo rápido e burst no Q", "triggerWhen": "default" },
+        { "itemId": "ceu_dividido", "label": "Sustain / Duelo", "tacticalReason": "Cura forte em lutas longas", "triggerWhen": "all_in" }
+      ],
+      "anchorItems": ["cutelo_negro", "sinal_de_sterak"],
+      "branches": [
+        { "id": "standard", "label": "Padrão Darkin", "items": ["danca_da_morte", "semblante_espiritual"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["rancor_de_serylda", "danca_da_morte"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Burst", "items": ["danca_da_morte", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "aatrox_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "semblante_espiritual", "forca_da_natureza"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "gargolitica",
+    "defaultRunes": {
+      "keystone": "conquistador",
+      "primaryTree": "precision",
+      "primary": ["triunfo", "ate_a_morte", "lenda_tenacidade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Troca na ponta do Q1–Q2; nível 5 (Aniquilador) vence quase todo 1v2.",
+      "objective": "Flanqueia Dragão/Arauto com R ligada forçando Flash da backline.",
+      "teamfight": "Espera o 1º CC passar pra entrar no Q3 sem explodir sob corta-cura."
+    },
+    "loseCondition": "Gastar E pra frente sem visão e tomar burst sob corta-cura no 1º recall."
+  },
+  {
+    "id": "garen",
+    "name": "Garen",
+    "ddragonKey": "Garen",
+    "title": "O Poder de Demacia",
+    "lanes": ["baron"],
+    "primaryLane": "baron",
+    "damageType": "ad",
+    "combatRole": "frontline",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "dps_ad"],
+    "threats": ["armor_stack", "splitpush", "tanks"],
+    "counters": { "fiora": 6, "zed": 10, "yasuo": 11, "darius": -12, "aatrox": -9, "viego": 5 },
+    "synergies": { "lulu": 9, "karma": 10, "lux": 8, "orianna": 8 },
+    "counterReasons": { "fiora": "Segura split sem dar parry", "zed": "Silêncio + R apaga assassino", "yasuo": "Silêncio quebra dash no Q" },
+    "synergyReasons": { "karma": "Speed pra colar sem Flash", "lulu": "Buff de vida e velocidade", "lux": "Combo silêncio + laser" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "forca_da_trindade", "label": "Pressão / Torre", "tacticalReason": "Bursta torre e troca Q curto", "triggerWhen": "default" },
+        { "itemId": "cutelo_negro", "label": "Anti-Tank", "tacticalReason": "Derrete armadura no giro E", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["couraca_do_defunto"],
+      "branches": [
+        { "id": "standard", "label": "Juggernaut", "items": ["danca_da_morte", "sinal_de_sterak", "forca_da_natureza"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["lembrete_mortal", "sinal_de_sterak", "armadura_de_espinhos"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Tanque MR", "items": ["forca_da_natureza", "sinal_de_sterak", "armadura_de_warmog"], "activateWhen": { "minPoke": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "garen_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura na rota", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "anjo_guardiao", "pressagio_de_randuin"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "glorioso",
+    "defaultRunes": {
+      "keystone": "aperto_dos_mortos_vivos",
+      "primaryTree": "resolve",
+      "primary": ["demolir", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "triunfo"
+    },
+    "timeline": {
+      "lane": "Bate Q+E e recua pra passiva curar; nível 5 executa abaixo de 35% HP.",
+      "objective": "Puxa side oposta e rotaciona de Glorioso pra silenciar o carry.",
+      "teamfight": "Tanka CC no W, corta armadura no E e executa quem sobrar."
+    },
+    "loseCondition": "Trocar na wave cheia contra Darius/Aatrox ou tomar poke sem recuar pra passiva."
+  },
+  {
+    "id": "sett",
+    "name": "Sett",
+    "ddragonKey": "Sett",
+    "title": "O Chefe",
+    "lanes": ["baron", "support"],
+    "primaryLane": "baron",
+    "damageType": "ad",
+    "combatRole": "frontline",
+    "tier": "S",
+    "baseMetaScore": 85,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc", "anti_dive"],
+    "threats": ["tanks", "dive", "hard_cc"],
+    "counters": { "ornn": 13, "fiora": 5, "nautilus": 11, "amumu": 10, "leona": 9, "aatrox": -7, "darius": -4 },
+    "synergies": { "orianna": 13, "yasuo": 12, "syndra": 9, "jinx": 10, "lulu": 10 },
+    "counterReasons": { "ornn": "Ult joga o tanque na backline", "nautilus": "Transforma tanque em bomba", "amumu": "Devolve engage no carry", "fiora": "E+W pune duelo curto" },
+    "synergyReasons": { "orianna": "Bola no Sett = combo R+R", "yasuo": "E+R habilita Último Suspiro", "jinx": "Protege e abre reset" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "coracao_de_aco", "label": "Escala HP / W", "tacticalReason": "Explode dano verdadeiro do W", "triggerWhen": "default" },
+        { "itemId": "cutelo_negro", "label": "Troca Rápida", "tacticalReason": "Pressão cedo e quebra armadura", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["sinal_de_sterak"],
+      "branches": [
+        { "id": "standard", "label": "Colosso HP", "items": ["couraca_do_defunto", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["ruptor_divino", "armadura_de_espinhos", "semblante_espiritual"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Burst", "items": ["danca_da_morte", "semblante_espiritual", "pressagio_de_randuin"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "sett_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura na rota", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "anjo_guardiao", "pressagio_de_randuin"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "glorioso",
+    "defaultRunes": {
+      "keystone": "aperto_dos_mortos_vivos",
+      "primaryTree": "resolve",
+      "primary": ["demolir", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "triunfo"
+    },
+    "timeline": {
+      "lane": "Força E com stun nos dois lados; W cheio vira qualquer troca nível 3–5.",
+      "objective": "Agarra o tanque mais pesado e joga direto no meio do Dragão.",
+      "teamfight": "Guarda Flash pro combo W+Flash surpresa dentro da luta."
+    },
+    "loseCondition": "Errar o centro do W ou ultar inimigo pra longe do próprio time."
+  },
+  {
+    "id": "ornn",
+    "name": "Ornn",
+    "ddragonKey": "Ornn",
+    "title": "O Fogo sob a Montanha",
+    "lanes": ["baron"],
+    "primaryLane": "baron",
+    "damageType": "tank",
+    "combatRole": "engage",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 2,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc", "anti_dive"],
+    "threats": ["tanks", "hard_cc", "armor_stack"],
+    "counters": { "fiora": -12, "darius": -14, "aatrox": -13, "sett": -13, "yasuo": 10, "zed": 11, "khazix": 10 },
+    "synergies": { "yasuo": 16, "kaisa": 14, "jinx": 11, "orianna": 12, "syndra": 10 },
+    "counterReasons": { "yasuo": "W imune trava tornado", "zed": "Armadura anula letalidade cedo", "khazix": "Desliga assassinato na luta" },
+    "synergyReasons": { "yasuo": "R+E garante Yasuo R em área", "kaisa": "Knock-up pro dive da Kai'Sa", "orianna": "Chain CC no objetivo" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "egide_de_fogo_solar", "label": "Waveclear / Padrão", "tacticalReason": "Clear e troca sólida cedo", "triggerWhen": "default" },
+        { "itemId": "coracao_de_aco", "label": "Escala Late", "tacticalReason": "Empilha HP infinito vs tanque", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["armadura_de_espinhos"],
+      "branches": [
+        { "id": "standard", "label": "Muralha Mista", "items": ["pressagio_de_randuin", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "anti_burst", "label": "Anti-AP / Poke", "items": ["forca_da_natureza", "armadura_de_warmog", "semblante_espiritual"], "activateWhen": { "minPoke": 2 } },
+        { "id": "anti_tank", "label": "Anti-Crítico", "items": ["pressagio_de_randuin", "coracao_congelado", "armadura_de_warmog"], "activateWhen": { "minTanks": 1 } }
+      ],
+      "earlyAlerts": [
+        { "id": "ornn_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) forjado na rota", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["coracao_congelado", "semblante_espiritual", "couraca_do_defunto"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "gargolitica",
+    "defaultRunes": {
+      "keystone": "aperto_dos_mortos_vivos",
+      "primaryTree": "resolve",
+      "primary": ["demolir", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "biscoito"
+    },
+    "timeline": {
+      "lane": "Forja componente na rota sem dar base; não morre antes do nível 5.",
+      "objective": "Dispara R em corredor estreito de Dragão/Arauto pra travar 3+ inimigos.",
+      "teamfight": "Vira parede na frente do carry e guarda W pra ficar imune a CC chave."
+    },
+    "loseCondition": "Deixar Fiora/Darius congelar a wave cedo ou errar o 2º cast da Ultimate."
+  },
+  {
+    "id": "fiora",
+    "name": "Fiora",
+    "ddragonKey": "Fiora",
+    "title": "A Grande Duelista",
+    "lanes": ["baron"],
+    "primaryLane": "baron",
+    "damageType": "ad",
+    "combatRole": "skirmisher",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 3,
+    "isFrontline": false,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["dps_ad", "anti_dive"],
+    "threats": ["splitpush", "tanks", "healing"],
+    "counters": { "ornn": 14, "aatrox": 11, "darius": 10, "nautilus": 12, "leona": 10, "sett": -5, "garen": -6 },
+    "synergies": { "karma": 9, "lulu": 9, "orianna": 8, "lux": 8 },
+    "counterReasons": { "ornn": "W devolve knock-up e derrete", "aatrox": "Riposta o Q3 e vira troca", "darius": "Anula E/R no W", "nautilus": "Devolve CC óbvio em stun" },
+    "synergyReasons": { "karma": "Acelera pressão 1-3-1", "lulu": "Torna o x1 impossível" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "ruptor_divino", "label": "Anti-Tank / Sustain", "tacticalReason": "Cura e dano % HP nas vitais", "triggerWhen": "tanks" },
+        { "itemId": "eclipse", "label": "Troca Curta", "tacticalReason": "Burst e escudo vs papel/bruiser", "triggerWhen": "default" }
+      ],
+      "anchorItems": ["danca_da_morte"],
+      "branches": [
+        { "id": "splitpush", "label": "Split Duelista", "items": ["sinal_de_sterak", "lanca_de_shojin", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Derrete Tank", "items": ["espada_do_rei_destruido", "sinal_de_sterak", "anjo_guardiao"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-AP / Burst", "items": ["mandibula_de_malmortius", "espada_do_rei_destruido", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "fiora_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "semblante_espiritual", "espada_serrilhada_quimiopunk"]
+    },
+    "defaultBoot": "botas_de_glutonaria",
+    "defaultEnchant": "teleporte",
+    "defaultRunes": {
+      "keystone": "aperto_dos_mortos_vivos",
+      "primaryTree": "resolve",
+      "primary": ["demolir", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "lenda_espontaneidade"
+    },
+    "timeline": {
+      "lane": "Bate só vitais frontais; guarda W estritamente pro CC principal do rival.",
+      "objective": "Abre pressão na rota oposta do Dragão e pune torre com Demolir.",
+      "teamfight": "Não entra frontal: elimina quem vier defender ou teleporta de flanco."
+    },
+    "loseCondition": "Lutar 5v5 frontal sem flanco ou gastar W antes do CC inimigo."
+  },
+  {
+    "id": "lee_sin",
+    "name": "Lee Sin",
+    "ddragonKey": "LeeSin",
+    "title": "O Monge Cego",
+    "lanes": ["jungle"],
+    "primaryLane": "jungle",
+    "damageType": "ad",
+    "combatRole": "skirmisher",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 3,
+    "isFrontline": false,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["engage", "burst", "cc"],
+    "threats": ["dive", "burst_ad", "hard_cc"],
+    "counters": { "amumu": 14, "evelynn": 15, "khazix": 7, "viego": 6, "vi": -6, "lulu": -8, "soraka": -4 },
+    "synergies": { "yasuo": 15, "orianna": 12, "ahri": 11, "kaisa": 10 },
+    "counterReasons": { "amumu": "Invade e domina antes do 5", "evelynn": "Revela furtividade e mata cedo", "khazix": "Vence 2v2 no rio", "viego": "Mais ritmo nos 5 min iniciais" },
+    "synergyReasons": { "yasuo": "Chute R ativa Último Suspiro", "orianna": "Bola no W+R = wombo fácil", "ahri": "Pickoff letal no rio" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "lamina_fantasma_de_youmuu", "label": "Snowball / Ritmo", "tacticalReason": "Acelera ganks antes dos 5 min", "triggerWhen": "default" },
+        { "itemId": "eclipse", "label": "Duelo / Bruiser", "tacticalReason": "Escudo curto vs selva forte", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["cutelo_negro"],
+      "branches": [
+        { "id": "standard", "label": "Fighter Tempo", "items": ["danca_da_morte", "sinal_de_sterak", "anjo_guardiao"] },
+        { "id": "lethality", "label": "Pickoff Burst", "items": ["rancor_de_serylda", "limiar_da_noite", "anjo_guardiao"], "activateWhen": { "minPoke": 2 } },
+        { "id": "anti_burst", "label": "Anti-AP / Dive", "items": ["mandibula_de_malmortius", "danca_da_morte", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "lee_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) vs selva/mid com cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "presa_da_serpente", "limiar_da_noite"]
+    },
+    "defaultBoot": "botas_do_dinamismo",
+    "defaultEnchant": "glorioso",
+    "defaultRunes": {
+      "keystone": "conquistador",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_tenacidade"],
+      "secondary": "impacto_repentino"
+    },
+    "timeline": {
+      "lane": "Gank nível 2/3 no mid/barão e invade selvas lentas antes do nível 5.",
+      "objective": "Converte abate em Arauto/Dragão e busca Insec no carry inimigo.",
+      "teamfight": "Não sola 5v5: dá peel com R ou encaixa 1 chute Flash+R decisivo."
+    },
+    "loseCondition": "Ficar só farmando e deixar o jogo empatar depois dos 15 minutos."
+  },
+  {
+    "id": "viego",
+    "name": "Viego",
+    "ddragonKey": "Viego",
+    "title": "O Rei Destruído",
+    "lanes": ["jungle", "baron"],
+    "primaryLane": "jungle",
+    "damageType": "ad",
+    "combatRole": "skirmisher",
+    "tier": "S+",
+    "baseMetaScore": 87,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "melee",
+    "provides": ["dps_ad", "burst", "hypercarry"],
+    "threats": ["dive", "healing", "burst_ad"],
+    "counters": { "amumu": 8, "evelynn": 6, "ornn": 9, "lee_sin": -6, "vi": -9, "lulu": -9 },
+    "synergies": { "nautilus": 13, "leona": 12, "thresh": 11, "orianna": 11, "lux": 10 },
+    "counterReasons": { "amumu": "Escala melhor no reset", "evelynn": "Ganha x1 após 6 min", "ornn": "Rouba o corpo do tanque" },
+    "synergyReasons": { "nautilus": "1º abate liga a corrente", "leona": "Burst no alvo travado", "orianna": "Escudo acelera reset" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "forca_da_trindade", "label": "Padrão Snowball", "tacticalReason": "Burst rápido pra 1º reset", "triggerWhen": "default" },
+        { "itemId": "espada_do_rei_destruido", "label": "Anti-Tank / Sustain", "tacticalReason": "Derrete HP alto na selva", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["ceu_dividido"],
+      "branches": [
+        { "id": "standard", "label": "Reset Bruiser", "items": ["danca_da_morte", "sinal_de_sterak", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "On-Hit Tank", "items": ["terminus", "danca_da_morte", "anjo_guardiao"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-AP / Burst", "items": ["limite_da_razao", "danca_da_morte", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "viego_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) se rival segurar cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "lembrete_mortal", "limite_da_razao"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "conquistador",
+      "primaryTree": "precision",
+      "primary": ["triunfo", "golpe_de_misericordia", "lenda_espontaneidade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Clear saudável + gank nível 3 saindo da Névoa; garante Aronguejo.",
+      "objective": "Entra como 2º na luta focado no alvo baixo pra ativar o 1º reset.",
+      "teamfight": "Prioriza corpo de bruiser/carry ou usa R pra sair vivo com Estase."
+    },
+    "loseCondition": "Ser o 1º focado e tomar CC antes de conseguir a primeira possessão."
+  },
+  {
+    "id": "amumu",
+    "name": "Amumu",
+    "ddragonKey": "Amumu",
+    "title": "A Múmia Triste",
+    "lanes": ["jungle", "support"],
+    "primaryLane": "jungle",
+    "damageType": "tank",
+    "combatRole": "engage",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc", "dps_ap"],
+    "threats": ["hard_cc", "tanks", "dive"],
+    "counters": { "yasuo": 12, "zed": 11, "khazix": 9, "jinx": 8, "lee_sin": -14, "viego": -8, "fiora": -8 },
+    "synergies": { "lux": 14, "syndra": 13, "orianna": 15, "jinx": 12, "kaisa": 13 },
+    "counterReasons": { "yasuo": "CC instantâneo trava dash", "zed": "Segura combo na backline", "khazix": "Tira espaço de isolamento" },
+    "synergyReasons": { "orianna": "Bola no Amumu fecha luta", "lux": "Laser em 3+ inimigos parados", "syndra": "Stun em área abre combo", "kaisa": "Engate pro plasma e ult" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "egide_de_fogo_solar", "label": "Clear / Tanque", "tacticalReason": "Acelera clear e queima luta", "triggerWhen": "default" },
+        { "itemId": "tormento_de_liandry", "label": "Dano AP / Tank", "tacticalReason": "Derrete frontline quando falta AP", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["armadura_de_espinhos"],
+      "branches": [
+        { "id": "standard", "label": "Tanque Engage", "items": ["coracao_de_aco", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "ap_flex", "label": "Bruiser AP", "items": ["tormento_de_liandry", "criafendas", "forca_da_natureza"], "activateWhen": { "missingAp": true } },
+        { "id": "anti_burst", "label": "Anti-Crítico", "items": ["pressagio_de_randuin", "coracao_congelado", "forca_da_natureza"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "amumu_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "pressagio_de_randuin", "forca_da_natureza"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "gargolitica",
+    "defaultRunes": {
+      "keystone": "pos_choque",
+      "primaryTree": "resolve",
+      "primary": ["fonte_da_vida", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "triunfo"
+    },
+    "timeline": {
+      "lane": "Protege selva contra invasor early; corre limpo pro pico nível 5.",
+      "objective": "Disputa todo Dragão/Arauto com Flash+R carregados.",
+      "teamfight": "Double Q alcança a backline; só ulta com time em alcance."
+    },
+    "loseCondition": "Morrer invadido nível 2 ou dar Flash+R sozinho longe do time."
+  },
+  {
+    "id": "evelynn",
+    "name": "Evelynn",
+    "ddragonKey": "Evelynn",
+    "title": "O Abraço da Agonia",
+    "lanes": ["jungle"],
+    "primaryLane": "jungle",
+    "damageType": "ap",
+    "combatRole": "assassin",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "melee",
+    "provides": ["dps_ap", "burst"],
+    "threats": ["stealth", "burst_ap", "dive"],
+    "counters": { "jinx": 14, "caitlyn": 12, "varus": 13, "lux": 11, "soraka": 12, "lee_sin": -15, "viego": -6, "nautilus": -8 },
+    "synergies": { "nautilus": 11, "leona": 10, "darius": 9, "aatrox": 9 },
+    "counterReasons": { "jinx": "Sem escape contra invisível", "caitlyn": "Delete antes de reagir", "varus": "Explode ADC imóvel", "soraka": "Tira cura antes da luta" },
+    "synergyReasons": { "nautilus": "Frontline CC abre flanco AP", "darius": "Briga frente enquanto pega costas" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "perdicao_de_lich", "label": "Burst / Snowball", "tacticalReason": "Combina Q+E com Lâmina Arcana", "triggerWhen": "default" },
+        { "itemId": "orbe_do_infinito", "label": "Execução Cedo", "tacticalReason": "Finaliza alvos papel rápido", "triggerWhen": "burst" }
+      ],
+      "anchorItems": ["capuz_de_rabadon"],
+      "branches": [
+        { "id": "standard", "label": "One-Shot AP", "items": ["orbe_do_infinito", "cajado_do_vazio", "veu_da_banshee"] },
+        { "id": "anti_tank", "label": "Pen. Mágica", "items": ["cajado_do_vazio", "tormento_de_liandry", "orbe_do_infinito"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-CC", "items": ["veu_da_banshee", "orbe_do_infinito", "cajado_do_vazio"], "activateWhen": { "minCc": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "eve_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) se cura segurar fight", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["tridente_oceanico", "morellonomicon", "refletor_cristalino"]
+    },
+    "defaultBoot": "botas_de_mana",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "eletrocutar",
+      "primaryTree": "domination",
+      "primary": ["impacto_repentino", "marca_dos_fracos", "colecao_de_globos_oculares"],
+      "secondary": "golpe_de_misericordia"
+    },
+    "timeline": {
+      "lane": "Full clear escondida evitando qualquer duelo antes da camuflagem nível 5.",
+      "objective": "Flanqueia por trás dos carries sem visão antes do Dragão.",
+      "teamfight": "Mata papel sem gastar W quando já tiver dano; usa R pra sair viva."
+    },
+    "loseCondition": "Lutar no rio antes do nível 5 ou entrar de frente em Sentinela de Controle."
+  },
+  {
+    "id": "khazix",
+    "name": "Kha'Zix",
+    "ddragonKey": "Khazix",
+    "title": "O Ceifador do Vazio",
+    "lanes": ["jungle"],
+    "primaryLane": "jungle",
+    "damageType": "ad",
+    "combatRole": "assassin",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "melee",
+    "provides": ["burst", "dps_ad"],
+    "threats": ["stealth", "burst_ad", "dive"],
+    "counters": { "varus": 13, "soraka": 12, "jinx": 11, "lux": 10, "evelynn": 7, "lulu": -12, "amumu": -9, "lee_sin": -7 },
+    "synergies": { "nautilus": 11, "leona": 10, "orianna": 9, "karma": 9 },
+    "counterReasons": { "varus": "Isola fácil na rotação", "soraka": "Tira cura antes da fight", "jinx": "Salto + Q apaga rápido", "evelynn": "Ganha x1 isolado na selva" },
+    "synergyReasons": { "nautilus": "Separa alvos pro isolamento", "karma": "Speed e escudo aceleram flanco" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "lamina_fantasma_de_youmuu", "label": "Roaming / Tempo", "tacticalReason": "Caça alvos isolados rápido", "triggerWhen": "default" },
+        { "itemId": "presa_da_serpente", "label": "Anti-Escudo", "tacticalReason": "Anula escudo de enchanter cedo", "triggerWhen": "shields" }
+      ],
+      "anchorItems": ["crepusculo_de_draktharr"],
+      "branches": [
+        { "id": "standard", "label": "Letalidade Pura", "items": ["rancor_de_serylda", "limiar_da_noite", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["rancor_de_serylda", "eclipse", "anjo_guardiao"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-CC", "items": ["limiar_da_noite", "rancor_de_serylda", "anjo_guardiao"], "activateWhen": { "minCc": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "kha_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) vs Soraka/Aatrox", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["presa_da_serpente", "mandibula_de_malmortius", "anjo_guardiao"]
+    },
+    "defaultBoot": "botas_do_dinamismo",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "primeiro_ataque",
+      "primaryTree": "inspiration",
+      "primary": ["explorador", "transcendencia", "manto_de_nimbus"],
+      "secondary": "impacto_repentino"
+    },
+    "timeline": {
+      "lane": "Pressiona Aronguejo nível 2–3; 1ª evolução no nível 5 acelera objetivo.",
+      "objective": "Limpa visão e caça carry sozinho andando entre mid e rio.",
+      "teamfight": "Nunca pula no meio de 5: entra tarde limpando isolados com reset do E."
+    },
+    "loseCondition": "Pular em alvo colado em Lulu/suporte ou lutar de frente sem isolamento."
+  },
+  {
+    "id": "vi",
+    "name": "Vi",
+    "ddragonKey": "Vi",
+    "title": "A Defensora de Piltover",
+    "lanes": ["jungle"],
+    "primaryLane": "jungle",
+    "damageType": "ad",
+    "combatRole": "engage",
+    "tier": "A",
+    "baseMetaScore": 82,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc", "anti_dive"],
+    "threats": ["hard_cc", "dive", "burst_ad"],
+    "counters": { "viego": 9, "lee_sin": 8, "zed": 11, "ahri": 10, "kaisa": 9, "xayah": -9, "lulu": -8, "amumu": -5 },
+    "synergies": { "yasuo": 15, "ahri": 12, "syndra": 11, "kaisa": 13, "lux": 10 },
+    "counterReasons": { "viego": "R interrompe corrente de reset", "zed": "Trava assassino móvel", "ahri": "Anula 3 dashes da ult", "kaisa": "Ult segue invisibilidade" },
+    "synergyReasons": { "yasuo": "R garantido pro Yasuo ultar", "kaisa": "Dive sincronizado no carry", "ahri": "Charme grátis pós-supressão" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "forca_da_trindade", "label": "Duelo / Objetivo", "tacticalReason": "Derrete torre e carries cedo", "triggerWhen": "default" },
+        { "itemId": "ruptor_divino", "label": "Anti-Tank", "tacticalReason": "Sustain vs frontline pesada", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["sinal_de_sterak"],
+      "branches": [
+        { "id": "standard", "label": "Diver Bruiser", "items": ["danca_da_morte", "cutelo_negro", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Quebra-Tank", "items": ["cutelo_negro", "danca_da_morte", "armadura_de_espinhos"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Tanque Dive", "items": ["danca_da_morte", "forca_da_natureza", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "vi_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "pressagio_de_randuin", "armadura_de_espinhos"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "gargolitica",
+    "defaultRunes": {
+      "keystone": "conquistador",
+      "primaryTree": "precision",
+      "primary": ["triunfo", "golpe_de_misericordia", "lenda_tenacidade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Gank nível 3 de Q+Flash em rota sem escape; controla 1º Arauto.",
+      "objective": "Trava o alvo mais móvel ou carregado com R junto do mid/ADC.",
+      "teamfight": "Guarda R pra desligar o assassino deles se seu carry estiver forte."
+    },
+    "loseCondition": "Dar R a 2 telas do time e morrer isolada após a animação."
+  },
+  {
+    "id": "ahri",
+    "name": "Ahri",
+    "ddragonKey": "Ahri",
+    "title": "A Raposa de Nove Caudas",
+    "lanes": ["mid"],
+    "primaryLane": "mid",
+    "damageType": "ap",
+    "combatRole": "assassin",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ap", "burst", "cc", "waveclear"],
+    "threats": ["burst_ap", "hard_cc", "poke"],
+    "counters": { "zed": 7, "syndra": 6, "lux": 8, "yasuo": -7, "vi": -10, "nautilus": -6 },
+    "synergies": { "lee_sin": 12, "vi": 12, "nautilus": 10, "kaisa": 10 },
+    "counterReasons": { "zed": "R desvia e E pune retorno", "lux": "Dashes ignoram Q/E parados", "syndra": "Escapa do combo E+R" },
+    "synergyReasons": { "lee_sin": "Pickoff certeiro no rio", "vi": "Charme grátis pós-R da Vi", "kaisa": "Acompanha dive com reset" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_de_luden", "label": "Waveclear / Roaming", "tacticalReason": "Limpa wave em 1 Q", "triggerWhen": "default" },
+        { "itemId": "malevolencia", "label": "Mais Ult / Pickoff", "tacticalReason": "Reduz recarga do Ímpeto R", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["orbe_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Pickoff AP", "items": ["perdicao_de_lich", "capuz_de_rabadon", "cajado_do_vazio"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["tormento_de_liandry", "cajado_do_vazio", "capuz_de_rabadon"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Segura Assassino", "items": ["refletor_cristalino", "veu_da_banshee", "capuz_de_rabadon"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "ahri_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["tridente_oceanico", "morellonomicon", "veu_da_banshee"]
+    },
+    "defaultBoot": "botas_de_mana",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "eletrocutar",
+      "primaryTree": "domination",
+      "primary": ["impacto_repentino", "marca_dos_fracos", "colecao_de_globos_oculares"],
+      "secondary": "transcendencia"
+    },
+    "timeline": {
+      "lane": "Puxa wave com Q; nível 5 (R) libera melhor roaming pro rio.",
+      "objective": "Chega antes no Dragão buscando ângulo diagonal de E+Flash.",
+      "teamfight": "Segura o Charme: ele decide quem explode antes da luta."
+    },
+    "loseCondition": "Gastar E sem visão e ser pega sem cargas de R."
+  },
+  {
+    "id": "zed",
+    "name": "Zed",
+    "ddragonKey": "Zed",
+    "title": "O Mestre das Sombras",
+    "lanes": ["mid", "jungle"],
+    "primaryLane": "mid",
+    "damageType": "ad",
+    "combatRole": "assassin",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 3,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "melee",
+    "provides": ["burst", "dps_ad", "waveclear"],
+    "threats": ["burst_ad", "dive", "splitpush"],
+    "counters": { "lux": 14, "syndra": 11, "orianna": 10, "jinx": 13, "varus": 13, "ahri": -7, "garen": -10, "ornn": -11, "lulu": -12, "xayah": -10 },
+    "synergies": { "amumu": 9, "evelynn": 6, "nautilus": 10, "thresh": 8 },
+    "counterReasons": { "lux": "R desvia do Q e deleta", "syndra": "Esquiva stun no R", "orianna": "Pressão letal nível 5", "jinx": "Alvo favorito na fight", "varus": "Zero mobilidade vs Marca" },
+    "synergyReasons": { "nautilus": "Segura alvo pros shurikens", "amumu": "Fecha dano AD com AP" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "lamina_fantasma_de_youmuu", "label": "Roaming / Tempo", "tacticalReason": "Mata papel em toda rotação", "triggerWhen": "default" },
+        { "itemId": "eclipse", "label": "Troca / Bruiser", "tacticalReason": "Escudo curto vs lane pesada", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["crepusculo_de_draktharr"],
+      "branches": [
+        { "id": "lethality", "label": "Delete Papel", "items": ["rancor_de_serylda", "limiar_da_noite", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["rancor_de_serylda", "cutelo_negro", "anjo_guardiao"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Escudo/CC", "items": ["presa_da_serpente", "limiar_da_noite", "rancor_de_serylda"], "activateWhen": { "minShields": 1 } }
+      ],
+      "earlyAlerts": [
+        { "id": "zed_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) vs Soraka/Aatrox", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "presa_da_serpente", "mandibula_de_malmortius"]
+    },
+    "defaultBoot": "botas_do_dinamismo",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "eletrocutar",
+      "primaryTree": "domination",
+      "primary": ["impacto_repentino", "marca_dos_fracos", "genio_da_caca"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Respeita níveis 1–2; pune no W+E+Q nível 3 e all-in nível 5.",
+      "objective": "Pressão na side do Dragão forçando Estase cedo do carry.",
+      "teamfight": "Entra de flanco só depois que CCs principais e Estase saírem."
+    },
+    "loseCondition": "Gastar W ofensivo sem visão e morrer de gank, ou entrar antes da Estase/Lulu."
+  },
+  {
+    "id": "lux",
+    "name": "Lux",
+    "ddragonKey": "Lux",
+    "title": "A Dama da Luz",
+    "lanes": ["mid", "support"],
+    "primaryLane": "mid",
+    "damageType": "ap",
+    "combatRole": "control_mage",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 1,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ap", "burst", "cc", "poke", "shields", "waveclear"],
+    "threats": ["burst_ap", "poke", "hard_cc", "shields"],
+    "counters": { "caitlyn": 7, "soraka": 9, "lulu": 6, "zed": -14, "evelynn": -11, "yasuo": -11, "khazix": -10, "ahri": -8 },
+    "synergies": { "caitlyn": 15, "jinx": 13, "ezreal": 12, "amumu": 14, "varus": 12 },
+    "counterReasons": { "caitlyn": "Alcance igual pra poke", "soraka": "Burst mata antes da cura", "lulu": "Escudo disputa pressão" },
+    "synergyReasons": { "caitlyn": "Q + trap = abate certo", "jinx": "Root entrega foguete/reset", "amumu": "R em área limpa fight" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_de_luden", "label": "Burst / Waveclear", "tacticalReason": "Apaga wave e explode papel", "triggerWhen": "default" },
+        { "itemId": "malevolencia", "label": "Spam de Ult", "tacticalReason": "R global quase toda fight", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["orbe_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Artillery AP", "items": ["capuz_de_rabadon", "cajado_do_vazio", "veu_da_banshee"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["tormento_de_liandry", "cajado_do_vazio", "capuz_de_rabadon"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Defesa Assassino", "items": ["refletor_cristalino", "veu_da_banshee", "capuz_de_rabadon"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "lux_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) vs Soraka/cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["tridente_oceanico", "morellonomicon", "refletor_cristalino"]
+    },
+    "defaultBoot": "botas_de_mana",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "primeiro_ataque",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "celeridade"],
+      "secondary": "chamuscamento"
+    },
+    "timeline": {
+      "lane": "Abusa do Q que atravessa 1 minion (WR); nível 5 pressiona mapa com R.",
+      "objective": "R global rouba Dragão/Arauto e ajuda lutas sem sair da rota.",
+      "teamfight": "Joga atrás de parede; 1 Q certo no carry encerra a luta."
+    },
+    "loseCondition": "Face-check em moita no escuro ou errar Q na cara de Zed/Yasuo."
+  },
+  {
+    "id": "syndra",
+    "name": "Syndra",
+    "ddragonKey": "Syndra",
+    "title": "A Soberana Sombria",
+    "lanes": ["mid"],
+    "primaryLane": "mid",
+    "damageType": "ap",
+    "combatRole": "control_mage",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ap", "burst", "cc", "poke", "waveclear"],
+    "threats": ["burst_ap", "hard_cc", "poke"],
+    "counters": { "orianna": 8, "lux": 8, "varus": 9, "jinx": 10, "soraka": 9, "zed": -11, "ahri": -6, "yasuo": -8 },
+    "synergies": { "amumu": 13, "nautilus": 12, "leona": 11, "vi": 11, "sett": 9 },
+    "counterReasons": { "orianna": "Burst superior pós-40 farpas", "lux": "Stun instantâneo pune", "jinx": "Extermina ADC sem escape" },
+    "synergyReasons": { "amumu": "Alvos parados tomam E em 3+", "nautilus": "Chain CC vira execução" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_de_luden", "label": "Burst / Farpas", "tacticalReason": "Waveclear e poke constante", "triggerWhen": "default" },
+        { "itemId": "malevolencia", "label": "Ult / Anti-Tank", "tacticalReason": "Executa mais vezes no objetivo", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["orbe_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Burst Controle", "items": ["capuz_de_rabadon", "cajado_do_vazio", "veu_da_banshee"] },
+        { "id": "anti_tank", "label": "Derrete Tank", "items": ["tormento_de_liandry", "cajado_do_vazio", "capuz_de_rabadon"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Assassino", "items": ["refletor_cristalino", "veu_da_banshee", "capuz_de_rabadon"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "syndra_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["morellonomicon", "tridente_oceanico", "refletor_cristalino"]
+    },
+    "defaultBoot": "botas_de_mana",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "eletrocutar",
+      "primaryTree": "domination",
+      "primary": ["chamuscamento", "marca_dos_fracos", "colecao_de_globos_oculares"],
+      "secondary": "transcendencia"
+    },
+    "timeline": {
+      "lane": "Empilha Farpas com Q+E sem avançar sem ward; nível 5 deleta papel.",
+      "objective": "Pesca o carry de longe no E antes do Dragão nascer.",
+      "teamfight": "Não desperdiça o E no tanque — ele é seu único peel contra dive."
+    },
+    "loseCondition": "Gastar E pra frente sem visão e morrer instantâneo pro dive."
+  },
+  {
+    "id": "yasuo",
+    "name": "Yasuo",
+    "ddragonKey": "Yasuo",
+    "title": "O Imperdoável",
+    "lanes": ["mid", "baron"],
+    "primaryLane": "mid",
+    "damageType": "ad",
+    "combatRole": "skirmisher",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 3,
+    "isFrontline": false,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["dps_ad", "anti_dive", "hypercarry", "waveclear"],
+    "threats": ["crit_aa", "dive", "splitpush"],
+    "counters": { "lux": 12, "syndra": 9, "ahri": 8, "ezreal": 9, "varus": 10, "ornn": -10, "garen": -11, "amumu": -12, "nautilus": -10 },
+    "synergies": { "ornn": 16, "lee_sin": 15, "vi": 15, "nautilus": 14, "sett": 12, "lulu": 12 },
+    "counterReasons": { "lux": "Parede apaga Q+E+R inteiro", "syndra": "Bloqueia esferas do R", "ahri": "W neutraliza o charme", "ezreal": "Desarma poke e acompanha E", "varus": "Bloqueia flecha e ult" },
+    "synergyReasons": { "ornn": "R em área = combo 5v5", "lee_sin": "Chute R ativa Último Suspiro", "vi": "Engage garantido pra entrar", "nautilus": "Knock-up fácil no R" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "espada_do_rei_destruido", "label": "Sustain / Duelo AS", "tacticalReason": "Vel. ataque no Q + roubo de vida", "triggerWhen": "default" },
+        { "itemId": "faca_de_statikk", "label": "Waveclear / Crítico", "tacticalReason": "Puxa wave rápido vs poke", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["arco_escudo_imortal"],
+      "branches": [
+        { "id": "standard", "label": "Skirmisher Crítico", "items": ["gume_do_infinito", "danca_da_morte", "lembrete_mortal"] },
+        { "id": "anti_tank", "label": "Anti-Tank / Cura", "items": ["gume_do_infinito", "lembrete_mortal", "danca_da_morte"], "activateWhen": { "minHealing": 1 } },
+        { "id": "anti_burst", "label": "Anti-AP / Burst", "items": ["gume_do_infinito", "limite_da_razao", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "yasuo_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs Aatrox/Soraka", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "danca_da_morte", "limite_da_razao"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["triunfo", "ate_a_morte", "lenda_espontaneidade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Troca curta com escudo passivo + W na skill chave; fecha 1º AS cedo.",
+      "objective": "Alinha com knock-up aliado (Ornn/Lee/Vi/Naut) pro R nível 5+.",
+      "teamfight": "Não entra primeiro: divide luta com W e limpa alvos após CC."
+    },
+    "loseCondition": "Dar E sob torre sem saber da selva ou ultar no meio de CC."
+  },
+  {
+    "id": "orianna",
+    "name": "Orianna",
+    "ddragonKey": "Orianna",
+    "title": "A Donzela Mecânica",
+    "lanes": ["mid"],
+    "primaryLane": "mid",
+    "damageType": "ap",
+    "combatRole": "control_mage",
+    "tier": "S",
+    "baseMetaScore": 85,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ap", "burst", "cc", "shields", "poke", "waveclear"],
+    "threats": ["burst_ap", "poke", "shields"],
+    "counters": { "lulu": 6, "karma": 6, "zed": -10, "syndra": -8, "yasuo": -6, "vi": -6 },
+    "synergies": { "amumu": 15, "sett": 13, "lee_sin": 12, "ornn": 12, "nautilus": 12, "viego": 11 },
+    "counterReasons": { "lulu": "Escala superior em 5v5", "karma": "Vence wave no mid game" },
+    "synergyReasons": { "amumu": "Bola no Amumu fecha luta", "sett": "Wombo devastador no objetivo", "lee_sin": "Insec + R apaga backline", "ornn": "Sequência CC sem resposta" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_de_luden", "label": "Controle / Poke", "tacticalReason": "Waveclear limpo e pressão", "triggerWhen": "default" },
+        { "itemId": "malevolencia", "label": "Combo R Rápido", "tacticalReason": "Mais ondas de choque no mapa", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["orbe_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Controle AP", "items": ["capuz_de_rabadon", "cajado_do_vazio", "veu_da_banshee"] },
+        { "id": "anti_tank", "label": "Derrete Tank", "items": ["tormento_de_liandry", "cajado_do_vazio", "capuz_de_rabadon"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Assassino", "items": ["refletor_cristalino", "veu_da_banshee", "capuz_de_rabadon"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "ori_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["morellonomicon", "tridente_oceanico", "cetro_de_rylai"]
+    },
+    "defaultBoot": "botas_de_mana",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "primeiro_ataque",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "celeridade"],
+      "secondary": "chamuscamento"
+    },
+    "timeline": {
+      "lane": "Controla wave com bola sempre ameaçando; nível 5 trava corredor inteiro.",
+      "objective": "Coloca a bola no iniciador antes do Dragão pra R surpresa.",
+      "teamfight": "Mantém distância máxima — 1 combo Q+W+R vira o jogo."
+    },
+    "loseCondition": "Perder a bola fora de posição e ultar sem o iniciador estar junto."
+  },
+  {
+    "id": "kaisa",
+    "name": "Kai'Sa",
+    "ddragonKey": "Kaisa",
+    "title": "A Filha do Vazio",
+    "lanes": ["dragon"],
+    "primaryLane": "dragon",
+    "damageType": "hybrid",
+    "combatRole": "marksman",
+    "tier": "S+",
+    "baseMetaScore": 89,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "dps_ap", "hypercarry", "burst"],
+    "threats": ["dive", "tanks", "crit_aa"],
+    "counters": { "ezreal": 9, "jinx": 8, "varus": 9, "caitlyn": -8, "xayah": -5, "vi": -9 },
+    "synergies": { "nautilus": 16, "leona": 15, "thresh": 12, "ornn": 14, "amumu": 13, "vi": 13 },
+    "counterReasons": { "ezreal": "Segue dash com R", "jinx": "Explode antes da passiva", "varus": "E invisível desvia de R/Q" },
+    "synergyReasons": { "nautilus": "3 CCs = plasma cheio", "leona": "All-in letal nível 2", "ornn": "R voa no knock-up", "vi": "Dive sincronizado no alvo" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "mata_craquens", "label": "All-in / Duelo", "tacticalReason": "Troca estendida e DPS 1º item", "triggerWhen": "default" },
+        { "itemId": "faca_de_statikk", "label": "Poke / Waveclear", "tacticalReason": "Empurra wave e ativa on-hit", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["lamina_da_furia_de_guinsoo"],
+      "branches": [
+        { "id": "on_hit_anti_tank", "label": "On-Hit Anti-Tank", "items": ["espada_do_rei_destruido", "terminus", "arco_escudo_imortal"], "activateWhen": { "minTanks": 1 } },
+        { "id": "ap_flex", "label": "Ramo AP (Híbrido)", "items": ["dente_de_nashor", "orbe_do_infinito", "capuz_de_rabadon"], "activateWhen": { "missingAp": true } },
+        { "id": "anti_burst", "label": "Sobrevivência", "items": ["arco_escudo_imortal", "limite_da_razao", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "kaisa_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs Soraka/Aatrox", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "dente_de_nashor", "limite_da_razao"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_linhagem"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Respeita poke até evoluir Q; busca all-in quando suporte travar CC.",
+      "objective": "R nível 5 acompanha dive em rio; prioriza evoluir Q e E rápido.",
+      "teamfight": "Bate na frontline primeiro; só voa de R quando CC inimigo sair."
+    },
+    "loseCondition": "Voar de R em 4 inimigos com CC pronto ou derreter pro poke 1–3."
+  },
+  {
+    "id": "caitlyn",
+    "name": "Caitlyn",
+    "ddragonKey": "Caitlyn",
+    "title": "A Xerife de Piltover",
+    "lanes": ["dragon"],
+    "primaryLane": "dragon",
+    "damageType": "ad",
+    "combatRole": "marksman",
+    "tier": "S+",
+    "baseMetaScore": 87,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "poke", "waveclear"],
+    "threats": ["poke", "crit_aa"],
+    "counters": { "kaisa": 9, "jinx": 8, "varus": 5, "xayah": 6, "evelynn": -12, "lux": -7, "zed": -9 },
+    "synergies": { "lux": 15, "karma": 13, "nautilus": 11, "thresh": 11, "leona": 9 },
+    "counterReasons": { "kaisa": "Alcance pune antes da evolução", "jinx": "Derruba 1ª torre cedo", "xayah": "Cutuca fora das penas" },
+    "synergyReasons": { "lux": "Q + trap = abate instantâneo", "karma": "Pressão brutal nas placas", "nautilus": "Chain CC embaixo da trap" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "tempestade_de_laminas", "label": "Headshot / Cedo", "tacticalReason": "Lentidão e troca forte nível 3", "triggerWhen": "default" },
+        { "itemId": "coletora", "label": "Snowball / Papel", "tacticalReason": "Burst contra botlane frágil", "triggerWhen": "burst" }
+      ],
+      "anchorItems": ["gume_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Crítico Alcance", "items": ["canhao_fumegante", "sedenta_por_sangue", "lembrete_mortal"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["lembrete_mortal", "canhao_fumegante", "sedenta_por_sangue"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Dive", "items": ["arco_escudo_imortal", "canhao_fumegante", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "cait_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "dancarina_fantasma", "limite_da_razao"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "bandana_de_mercurio",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_linhagem"],
+      "secondary": "ventos_revigorantes"
+    },
+    "timeline": {
+      "lane": "Empurra e cerca torre com traps pra farmar placas; R finaliza troca.",
+      "objective": "Rotaciona pro mid pra derrubar T1 e fechar acesso ao Dragão.",
+      "teamfight": "Bate no limite do alcance e guarda E pra sair de bruiser."
+    },
+    "loseCondition": "Empurrar sem visão e morrer de gank ou perder ritmo sem tirar torre."
+  },
+  {
+    "id": "ezreal",
+    "name": "Ezreal",
+    "ddragonKey": "Ezreal",
+    "title": "O Explorador Pródigo",
+    "lanes": ["dragon"],
+    "primaryLane": "dragon",
+    "damageType": "hybrid",
+    "combatRole": "marksman",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "poke", "waveclear"],
+    "threats": ["poke"],
+    "counters": { "nautilus": 10, "leona": 9, "thresh": 8, "kaisa": -9, "yasuo": -9, "soraka": -5 },
+    "synergies": { "karma": 13, "lux": 12, "lulu": 10, "nautilus": 9 },
+    "counterReasons": { "nautilus": "E cancela âncora puxada", "leona": "Sobrevive fácil ao engage", "thresh": "Ignora ganchos previsíveis" },
+    "synergyReasons": { "karma": "Poke sufocante na rota", "lux": "Combo duplo de R global" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "forca_da_trindade", "label": "Duelo / Tempo", "tacticalReason": "Pico forte contra comp frágil", "triggerWhen": "default" },
+        { "itemId": "ruptor_divino", "label": "Anti-Tank", "tacticalReason": "Cura e derrete HP alto no Q", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["manamune"],
+      "branches": [
+        { "id": "standard", "label": "Poke Caster", "items": ["rancor_de_serylda", "lanca_de_shojin", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Anti-Tank / Cura", "items": ["lembrete_mortal", "espada_do_rei_destruido", "anjo_guardiao"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Burst AP", "items": ["mandibula_de_malmortius", "rancor_de_serylda", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "ez_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) vs Soraka/cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "espada_do_rei_destruido", "presa_da_serpente"]
+    },
+    "defaultBoot": "botas_da_lucidez",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "primeiro_ataque",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "guloseima"],
+      "secondary": "brutal"
+    },
+    "timeline": {
+      "lane": "Empilha Lágrima seguro no Q sem gastar E ofensivo; R limpa wave.",
+      "objective": "Pico de 2 itens: poke antes do Dragão pra forçar recall inimigo.",
+      "teamfight": "Mescla autoataque entre Qs; ficar longe só no Q corta metade do DPS."
+    },
+    "loseCondition": "Dar E pra frente só pra poke e morrer sem escape."
+  },
+  {
+    "id": "jinx",
+    "name": "Jinx",
+    "ddragonKey": "Jinx",
+    "title": "O Gatilho Desenfreado",
+    "lanes": ["dragon"],
+    "primaryLane": "dragon",
+    "damageType": "ad",
+    "combatRole": "marksman",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 1,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "hypercarry", "waveclear", "poke"],
+    "threats": ["crit_aa", "poke"],
+    "counters": { "ornn": 7, "lulu": 6, "evelynn": -14, "zed": -13, "khazix": -11, "syndra": -10, "kaisa": -8, "caitlyn": -8 },
+    "synergies": { "lulu": 16, "thresh": 14, "nautilus": 12, "lux": 13, "amumu": 12, "soraka": 12 },
+    "counterReasons": { "ornn": "Foguete derrete tanque agrupado", "lulu": "Escala melhor em fight longa" },
+    "synergyReasons": { "lulu": "Melhor duo hipercarry do jogo", "thresh": "Lanterna cobre falta de dash", "lux": "Root + R ativa passiva", "soraka": "Mantém viva pro reset" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "furacao_de_runaan", "label": "Teamfight / Wave", "tacticalReason": "DPS em área nos foguetes", "triggerWhen": "default" },
+        { "itemId": "tempestade_de_laminas", "label": "Troca Cedo", "tacticalReason": "Segura lane de pressão", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["gume_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Hipercarry Crítico", "items": ["sedenta_por_sangue", "lembrete_mortal", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Derrete Tank", "items": ["lembrete_mortal", "dancarina_fantasma", "sedenta_por_sangue"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Anti-Assassino", "items": ["arco_escudo_imortal", "canhao_fumegante", "anjo_guardiao"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "jinx_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) no 1º recall vs cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["canhao_fumegante", "anjo_guardiao", "dancarina_fantasma"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "bandana_de_mercurio",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_linhagem"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Sobrevive sem morrer farmando de foguete; R nível 5 busca assist global.",
+      "objective": "Gruda no suporte de peel e derrete T1 assim que passiva ativar.",
+      "teamfight": "Bate no alvo mais perto seguro — 1 assist ganha a luta."
+    },
+    "loseCondition": "Andar sozinha pra farmar wave sem visão contra assassino."
+  },
+  {
+    "id": "xayah",
+    "name": "Xayah",
+    "ddragonKey": "Xayah",
+    "title": "A Rebelde",
+    "lanes": ["dragon"],
+    "primaryLane": "dragon",
+    "damageType": "ad",
+    "combatRole": "marksman",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "anti_dive", "cc", "waveclear"],
+    "threats": ["crit_aa", "hard_cc"],
+    "counters": { "zed": 12, "vi": 11, "nautilus": 9, "leona": 9, "kaisa": 7, "aatrox": 7, "caitlyn": -6 },
+    "synergies": { "leona": 11, "nautilus": 11, "thresh": 11, "lulu": 10 },
+    "counterReasons": { "zed": "Ult anula Marca Fatal", "vi": "R cancela investida inimiga", "nautilus": "Desvia âncora e enraíza", "leona": "Penas punem all-in reto" },
+    "synergyReasons": { "leona": "Trava alvo dentro das penas", "thresh": "Hook + puxada E letal" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "colhedor_de_essencia", "label": "Burst de Penas", "tacticalReason": "Aceleração e dano alto no E", "triggerWhen": "default" },
+        { "itemId": "tempestade_de_laminas", "label": "Kiting / Rota", "tacticalReason": "Slow ajuda puxar penas", "triggerWhen": "all_in" }
+      ],
+      "anchorItems": ["gume_do_infinito"],
+      "branches": [
+        { "id": "standard", "label": "Anti-Dive Crítico", "items": ["sedenta_por_sangue", "lembrete_mortal", "anjo_guardiao"] },
+        { "id": "anti_tank", "label": "Anti-Tank", "items": ["lembrete_mortal", "dancarina_fantasma", "sedenta_por_sangue"], "activateWhen": { "minTanks": 2 } },
+        { "id": "anti_burst", "label": "Segura Explosão", "items": ["arco_escudo_imortal", "anjo_guardiao", "dancarina_fantasma"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "xayah_gw", "itemId": "chamado_do_carrasco", "label": "Carrasco (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "dancarina_fantasma", "limite_da_razao"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_linhagem"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Joga reativo puxando E quando inimigo avança; R nível 5 anula dive.",
+      "objective": "Guarda Tempestade de Plumas só pra ult chave (Zed/Vi/Naut).",
+      "teamfight": "Espalha penas no chão e vira qualquer engate com E."
+    },
+    "loseCondition": "Gastar o R agressivo só por dano e ficar vulnerável ao dive."
+  },
+  {
+    "id": "varus",
+    "name": "Varus",
+    "ddragonKey": "Varus",
+    "title": "A Flecha da Vingança",
+    "lanes": ["dragon", "mid"],
+    "primaryLane": "dragon",
+    "damageType": "hybrid",
+    "combatRole": "marksman",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["dps_ad", "poke", "cc", "waveclear"],
+    "threats": ["poke", "hard_cc", "healing"],
+    "counters": { "soraka": 10, "darius": 9, "aatrox": 9, "caitlyn": -5, "evelynn": -13, "zed": -13, "khazix": -12, "yasuo": -10, "kaisa": -9 },
+    "synergies": { "karma": 13, "lux": 12, "nautilus": 12, "leona": 11, "thresh": 11 },
+    "counterReasons": { "soraka": "Corta-cura nativo no E", "darius": "Trava longe com slow + R", "aatrox": "Aplica feridas de graça" },
+    "synergyReasons": { "karma": "Domínio total de poke", "lux": "R + laser apaga alvo", "nautilus": "Chain CC sem saída" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "manamune", "label": "Poke Letalidade", "tacticalReason": "Escala Q sniper cedo", "triggerWhen": "poke" },
+        { "itemId": "espada_do_rei_destruido", "label": "On-Hit Anti-Tank", "tacticalReason": "DPS constante vs frontline", "triggerWhen": "default" }
+      ],
+      "anchorItems": ["lamina_da_furia_de_guinsoo"],
+      "branches": [
+        { "id": "on_hit_anti_tank", "label": "On-Hit / DPS", "items": ["terminus", "furacao_de_runaan", "limite_da_razao"], "activateWhen": { "minTanks": 1 } },
+        { "id": "lethality", "label": "Poke Letalidade", "items": ["lamina_fantasma_de_youmuu", "rancor_de_serylda", "limiar_da_noite"], "activateWhen": { "minPoke": 1 } },
+        { "id": "ap_flex", "label": "AP Burst (% HP)", "items": ["dente_de_nashor", "orbe_do_infinito", "capuz_de_rabadon"], "activateWhen": { "missingAp": true } }
+      ],
+      "earlyAlerts": [
+        { "id": "varus_gw", "itemId": "chamado_do_carrasco", "label": "Use E + Carrasco (800g) se cura estourar", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["anjo_guardiao", "limite_da_razao", "arco_escudo_imortal"]
+    },
+    "defaultBoot": "grevas_do_berserker",
+    "defaultEnchant": "estase",
+    "defaultRunes": {
+      "keystone": "ritmo_fatal",
+      "primaryTree": "precision",
+      "primary": ["brutal", "golpe_de_misericordia", "lenda_linhagem"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Corta cura com E na troca; nível 5 cria pickoff certo no rio.",
+      "objective": "Desgasta inimigos no Q antes do Dragão pra tirar contestação.",
+      "teamfight": "Fica atrás do tanque e guarda R pra travar quem mergulhar."
+    },
+    "loseCondition": "Ficar adiantado sem Flash contra assassino invisível."
+  },
+  {
+    "id": "nautilus",
+    "name": "Nautilus",
+    "ddragonKey": "Nautilus",
+    "title": "O Titã das Profundezas",
+    "lanes": ["support", "baron"],
+    "primaryLane": "support",
+    "damageType": "tank",
+    "combatRole": "engage",
+    "tier": "S+",
+    "baseMetaScore": 89,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc", "anti_dive"],
+    "threats": ["hard_cc", "tanks", "dive"],
+    "counters": { "evelynn": 10, "zed": 10, "yasuo": 11, "ahri": 8, "soraka": 9, "lulu": 6, "ezreal": -10, "xayah": -9, "fiora": -12, "sett": -11 },
+    "synergies": { "kaisa": 16, "jinx": 12, "varus": 12, "yasuo": 14, "viego": 13, "caitlyn": 11 },
+    "counterReasons": { "evelynn": "Passiva + R trava assassina", "zed": "CC ponto-a-clique desliga combo", "yasuo": "R atravessa Parede de Vento", "soraka": "All-in explode antes da cura" },
+    "synergyReasons": { "kaisa": "3 CCs = plasma cheio", "yasuo": "R garante Último Suspiro", "viego": "Pickoff certo pro reset", "varus": "Chain CC de 4 segundos" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "convergencia_de_zeke", "label": "Engage Padrão", "tacticalReason": "Slow e dano no R nível 5", "triggerWhen": "default" },
+        { "itemId": "armadilha_yordle", "label": "Pickoff / Ouro", "tacticalReason": "Bônus de ouro em cada puxão Q", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["voto_do_protetor"],
+      "branches": [
+        { "id": "engage", "label": "Frontline Engage", "items": ["armadura_de_espinhos", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "peel", "label": "Peel Anti-Dive", "items": ["pressagio_de_randuin", "coracao_congelado", "armadura_de_espinhos"], "activateWhen": { "minBurstOrStealth": 2 } },
+        { "id": "anti_tank", "label": "Tanque MR", "items": ["forca_da_natureza", "armadura_de_warmog", "semblante_espiritual"], "activateWhen": { "minPoke": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "naut_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs Soraka/cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "pressagio_de_randuin", "coracao_congelado"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "medalhao",
+    "defaultRunes": {
+      "keystone": "pos_choque",
+      "primaryTree": "resolve",
+      "primary": ["fonte_da_vida", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "hextec"
+    },
+    "timeline": {
+      "lane": "Controla moita pressionando nível 2; usa Q em parede pra sair vivo.",
+      "objective": "Rotaciona pro mid/Arauto; R nível 5 força Flash do carry.",
+      "teamfight": "Decide: R no carry imóvel ou passiva+R pra travar assassino no ADC."
+    },
+    "loseCondition": "Engajar com ADC sem vida ou sem visão do caçador inimigo."
+  },
+  {
+    "id": "leona",
+    "name": "Leona",
+    "ddragonKey": "Leona",
+    "title": "A Alvorada Radiante",
+    "lanes": ["support"],
+    "primaryLane": "support",
+    "damageType": "tank",
+    "combatRole": "engage",
+    "tier": "S+",
+    "baseMetaScore": 86,
+    "difficulty": 1,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "melee",
+    "provides": ["frontline", "engage", "cc"],
+    "threats": ["hard_cc", "dive", "tanks"],
+    "counters": { "soraka": 12, "lux": 8, "jinx": 7, "ezreal": -9, "xayah": -9, "fiora": -10, "thresh": -8, "sett": -9 },
+    "synergies": { "kaisa": 15, "viego": 12, "varus": 11, "xayah": 11, "syndra": 11 },
+    "counterReasons": { "soraka": "Trava direto na curandeira", "lux": "Ignora poke entrando de E", "jinx": "Sem escape contra stuns" },
+    "synergyReasons": { "kaisa": "Burst absurdo com plasma", "viego": "Alvo travado = reset", "xayah": "Enraíza dentro das penas" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "convergencia_de_zeke", "label": "All-in Padrão", "tacticalReason": "Slow e dano no combo nível 5", "triggerWhen": "default" },
+        { "itemId": "armadura_de_espinhos", "label": "Anti-Cura Cedo", "tacticalReason": "Trava Soraka/ADC com vamp", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["voto_do_protetor"],
+      "branches": [
+        { "id": "engage", "label": "Frontline Pura", "items": ["armadura_de_espinhos", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "peel", "label": "Anti-Crítico", "items": ["pressagio_de_randuin", "coracao_congelado", "forca_da_natureza"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "leona_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "pressagio_de_randuin", "coracao_congelado"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "medalhao",
+    "defaultRunes": {
+      "keystone": "pos_choque",
+      "primaryTree": "resolve",
+      "primary": ["fonte_da_vida", "osso_revestido", "crescimento_excessivo"],
+      "secondary": "hextec"
+    },
+    "timeline": {
+      "lane": "Respeita nível 1; no nível 2 pune qualquer passo errado com E+Q.",
+      "objective": "Limpa visão do Dragão e força engage antes do rival se alinhar.",
+      "teamfight": "Avalia travar o carry deles ou colar fazendo peel pro seu ADC."
+    },
+    "loseCondition": "Dar E através dos minions fora de alcance do próprio ADC."
+  },
+  {
+    "id": "lulu",
+    "name": "Lulu",
+    "ddragonKey": "Lulu",
+    "title": "A Fada Feiticeira",
+    "lanes": ["support"],
+    "primaryLane": "support",
+    "damageType": "utility",
+    "combatRole": "enchanter",
+    "tier": "S+",
+    "baseMetaScore": 87,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["peel", "shields", "anti_dive", "cc"],
+    "threats": ["shields", "hard_cc"],
+    "counters": { "khazix": 13, "zed": 13, "lee_sin": 9, "vi": 9, "viego": 10, "nautilus": -6, "lux": -6, "orianna": -6 },
+    "synergies": { "jinx": 16, "darius": 12, "aatrox": 11, "yasuo": 12, "xayah": 10, "ezreal": 10 },
+    "counterReasons": { "khazix": "Polimorfia desliga assassino", "zed": "R + escudo anula Marca", "vi": "Corta burst pós-ult", "viego": "Impede o 1º reset" },
+    "synergyReasons": { "jinx": "Dupla imbatível no late", "darius": "Speed + HP pro reset", "yasuo": "Ult dá knock-up grátis" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "turibulo_ardente", "label": "Buff Hipercarry", "tacticalReason": "Liga DPS de ADC de AA", "triggerWhen": "default" },
+        { "itemId": "eco_harmonico", "label": "Sustain / Poke", "tacticalReason": "Cura extra contra desgaste", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["cajado_de_aguas_fluviais"],
+      "branches": [
+        { "id": "peel", "label": "Peel Completo", "items": ["eco_harmonico", "mandato_imperial", "morellonomicon"] },
+        { "id": "anti_burst", "label": "Anti-Cura/Dive", "items": ["morellonomicon", "eco_harmonico", "voto_do_protetor"], "activateWhen": { "minHealing": 1 } }
+      ],
+      "earlyAlerts": [
+        { "id": "lulu_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["voto_do_protetor", "morellonomicon", "mandato_imperial"]
+    },
+    "defaultBoot": "botas_da_lucidez",
+    "defaultEnchant": "repulsor",
+    "defaultRunes": {
+      "keystone": "invocar_aery",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "manto_de_nimbus"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Cutuca melee de AA sem tomar hook; guarda W pra engage inimigo.",
+      "objective": "Gruda no carry mais forte do time no Dragão/Arauto.",
+      "teamfight": "Guarda Polimorfia (W) só pro assassino/dive — ela decide a luta."
+    },
+    "loseCondition": "Morrer wardando sozinha ou gastar W em aliado com assassino vivo."
+  },
+  {
+    "id": "soraka",
+    "name": "Soraka",
+    "ddragonKey": "Soraka",
+    "title": "A Filha das Estrelas",
+    "lanes": ["support"],
+    "primaryLane": "support",
+    "damageType": "utility",
+    "combatRole": "enchanter",
+    "tier": "S",
+    "baseMetaScore": 84,
+    "difficulty": 1,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["healing", "peel", "cc"],
+    "threats": ["healing", "poke"],
+    "counters": { "ezreal": 6, "karma": 5, "leona": -12, "nautilus": -9, "khazix": -12, "evelynn": -12, "varus": -10, "lux": -9, "syndra": -9 },
+    "synergies": { "jinx": 12, "aatrox": 12, "darius": 9, "sett": 9 },
+    "counterReasons": { "ezreal": "Anula poke na rota", "karma": "Cura mais que o desgaste" },
+    "synergyReasons": { "aatrox": "Sustain imoral em fight longa", "jinx": "Mantém barra alta pro reset" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_harmonico", "label": "Cura Máxima", "tacticalReason": "Explode sustentação em área", "triggerWhen": "default" },
+        { "itemId": "cajado_de_aguas_fluviais", "label": "Aceleração AP", "tacticalReason": "Mais curas e buff pro mid", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["turibulo_ardente"],
+      "branches": [
+        { "id": "peel", "label": "Sustentação Pura", "items": ["cajado_de_aguas_fluviais", "armadura_de_warmog", "mandato_imperial"] },
+        { "id": "anti_burst", "label": "Sobrevivência", "items": ["voto_do_protetor", "armadura_de_warmog", "morellonomicon"], "activateWhen": { "minBurstOrStealth": 1 } }
+      ],
+      "earlyAlerts": [
+        { "id": "soraka_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) se rival tiver cura", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["morellonomicon", "voto_do_protetor", "armadura_de_warmog"]
+    },
+    "defaultBoot": "botas_da_lucidez",
+    "defaultEnchant": "medalhao",
+    "defaultRunes": {
+      "keystone": "invocar_aery",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "celeridade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Joga atrás dos minions, acerta Q e guarda silêncio E pra combo.",
+      "objective": "Olha minimapa a cada 5s pro Desejo (R nível 5) global.",
+      "teamfight": "Você é o alvo nº 1: posiciona atrás do ADC e nega dive no E."
+    },
+    "loseCondition": "Ficar exposta à frente do próprio ADC e morrer primeiro."
+  },
+  {
+    "id": "thresh",
+    "name": "Thresh",
+    "ddragonKey": "Thresh",
+    "title": "O Guardião das Correntes",
+    "lanes": ["support"],
+    "primaryLane": "support",
+    "damageType": "tank",
+    "combatRole": "engage",
+    "tier": "S+",
+    "baseMetaScore": 88,
+    "difficulty": 3,
+    "isFrontline": true,
+    "isSquishy": false,
+    "range": "ranged",
+    "provides": ["frontline", "engage", "peel", "cc", "anti_dive", "shields"],
+    "threats": ["hard_cc", "armor_stack", "shields"],
+    "counters": { "leona": 9, "lee_sin": 6, "vi": 6, "nautilus": 4, "ezreal": -8, "karma": -6 },
+    "synergies": { "jinx": 14, "kaisa": 12, "caitlyn": 11, "varus": 11, "xayah": 11, "viego": 11 },
+    "counterReasons": { "leona": "Esfolar cancela dash do E", "lee_sin": "Empurra 2º Q com E", "vi": "Cancela Q carregado fácil" },
+    "synergyReasons": { "jinx": "Lanterna resolve mobilidade", "kaisa": "Hook ativa plasma rápido", "caitlyn": "E+Q puxa pra armadilha" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "voto_do_protetor", "label": "Peel / Padrão", "tacticalReason": "Protege carry contra engage/dive", "triggerWhen": "default" },
+        { "itemId": "armadilha_yordle", "label": "Pickoff / Ouro", "tacticalReason": "Bônus de ouro em cada hook", "triggerWhen": "poke" }
+      ],
+      "anchorItems": ["convergencia_de_zeke"],
+      "branches": [
+        { "id": "peel", "label": "Peel & Controle", "items": ["armadura_de_espinhos", "forca_da_natureza", "armadura_de_warmog"] },
+        { "id": "engage", "label": "Anti-Crítico", "items": ["pressagio_de_randuin", "coracao_congelado", "forca_da_natureza"], "activateWhen": { "minBurstOrStealth": 2 } }
+      ],
+      "earlyAlerts": [
+        { "id": "thresh_gw", "itemId": "colete_espinhoso", "label": "Colete Espinhoso (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["armadura_de_warmog", "coracao_congelado", "pressagio_de_randuin"]
+    },
+    "defaultBoot": "botas_blindadas",
+    "defaultEnchant": "medalhao",
+    "defaultRunes": {
+      "keystone": "aprimoramento_glacial",
+      "primaryTree": "inspiration",
+      "primary": ["explorador", "hextec", "celeridade"],
+      "secondary": "osso_revestido"
+    },
+    "timeline": {
+      "lane": "Caminha e usa E antes do hook; lanterna nível 3 traz gank seguro.",
+      "objective": "Disputa visão no rio; A Caixa (R nível 5) tranca passagem.",
+      "teamfight": "Prioriza peel com E+W+R — nunca dá 2º cast suicida."
+    },
+    "loseCondition": "Dar o 2º cast do Q dentro de 5 inimigos sem time perto."
+  },
+  {
+    "id": "karma",
+    "name": "Karma",
+    "ddragonKey": "Karma",
+    "title": "A Iluminada",
+    "lanes": ["support", "mid"],
+    "primaryLane": "support",
+    "damageType": "ap",
+    "combatRole": "enchanter",
+    "tier": "S+",
+    "baseMetaScore": 87,
+    "difficulty": 2,
+    "isFrontline": false,
+    "isSquishy": true,
+    "range": "ranged",
+    "provides": ["poke", "shields", "peel", "cc", "dps_ap"],
+    "threats": ["poke", "shields", "hard_cc"],
+    "counters": { "thresh": 7, "nautilus": 5, "leona": 5, "soraka": -5, "orianna": -6 },
+    "synergies": { "caitlyn": 13, "ezreal": 13, "varus": 13, "darius": 11, "aatrox": 10, "garen": 10 },
+    "counterReasons": { "thresh": "Poke e escudo punem hook", "nautilus": "Speed desvia de âncoras", "leona": "Pressão forte antes do 2" },
+    "synergyReasons": { "caitlyn": "Domina placas cedo", "ezreal": "Poke imparável na rota", "varus": "Trava farm inimigo", "darius": "Speed entrega engage" },
+    "buildTree": {
+      "starterChoices": [
+        { "itemId": "eco_harmonico", "label": "Suporte Padrão", "tacticalReason": "Cura e escudo em área", "triggerWhen": "default" },
+        { "itemId": "mandato_imperial", "label": "Poke Agressivo", "tacticalReason": "Amplifica burst no Q/R", "triggerWhen": "tanks" }
+      ],
+      "anchorItems": ["cajado_de_aguas_fluviais"],
+      "branches": [
+        { "id": "peel", "label": "Enchanter Tempo", "items": ["mandato_imperial", "turibulo_ardente", "morellonomicon"] },
+        { "id": "ap_flex", "label": "AP Dano (Flex)", "items": ["malevolencia", "orbe_do_infinito", "tridente_oceanico"], "activateWhen": { "missingAp": true } }
+      ],
+      "earlyAlerts": [
+        { "id": "karma_gw", "itemId": "orbe_do_oblivio", "label": "Orbe do Oblívio (800g) vs cura cedo", "triggerThreats": ["healing"] }
+      ],
+      "seventhSlotCandidates": ["morellonomicon", "tridente_oceanico", "turibulo_ardente"]
+    },
+    "defaultBoot": "botas_da_lucidez",
+    "defaultEnchant": "medalhao",
+    "defaultRunes": {
+      "keystone": "invocar_aery",
+      "primaryTree": "inspiration",
+      "primary": ["faixa_de_fluxo_de_mana", "transcendencia", "celeridade"],
+      "secondary": "chamuscamento"
+    },
+    "timeline": {
+      "lane": "Pressiona muito nível 1–4 com Mantra+Q garantindo prio no rio.",
+      "objective": "Escudo em área acelera rotação pro Dragão; R puxa em área.",
+      "teamfight": "Guarda Abraço Transcendente (R WR) pra contra-engage no objetivo."
+    },
+    "loseCondition": "Tentar dar dano corpo-a-corpo pra acertar W e explodir no CC."
+  }
+]

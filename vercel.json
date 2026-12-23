@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
+    {
+      "source": "/((?!api/|assets/|icons/|manifest\\.webmanifest|sw\\.js|workbox-.*|registerSW\\.js|favicon\\.svg).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
