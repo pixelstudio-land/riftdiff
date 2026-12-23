@@ -17,7 +17,6 @@ import { BRAND, getChampionSplashUrl } from '../config/brand';
 import { CHAMPION_BY_ID } from '../data';
 import {
   COMBAT_ROLE_LABELS,
-  RUNE_TREE_LABELS,
   type BuildBranchId,
   type DraftState,
   type ReactiveBuild,
@@ -112,10 +111,13 @@ export function MatchHUD({
     });
   }
   if (enchant.enchant.id !== inspected?.id && (enchant.isAdapted || enchant.triggeredBy.length > 0)) {
+    const cleanedReason = enchant.reason
+      .replace(new RegExp(`^${enchant.enchant.name}\\s+`, 'i'), '')
+      .trim();
     criticalLines.push({
       id: 'enchant-line',
       tag: enchant.enchant.name,
-      text: enchant.reason,
+      text: cleanedReason,
       triggeredBy: enchant.triggeredBy,
       iconUrl: enchant.enchant.iconUrl,
     });
@@ -133,7 +135,9 @@ export function MatchHUD({
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-[center_20%] opacity-45"
-          style={{ backgroundImage: `url(${getChampionSplashUrl(champion.ddragonKey)})` }}
+          style={{
+            backgroundImage: `url(${champion.splashUrl || getChampionSplashUrl(champion.ddragonKey)})`,
+          }}
         />
         <div
           aria-hidden="true"
@@ -536,8 +540,8 @@ export function MatchHUD({
           {/* VISUAL RUNES ROW (Circular Real Icons — wraps cleanly on mobile, single row on desktop) */}
           <div className="pro-surface rounded-xl px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              {/* Keystone Larger */}
-              <div className="flex items-center gap-2">
+              {/* Keystone Larger — with short name below for symmetry */}
+              <div className="flex flex-col items-center gap-0.5 shrink-0" title={runes.keystone.name}>
                 <div className="p-0.5 rounded-full ring-2 ring-[#D4A94E] bg-[#08090C]">
                   <MediaIcon
                     src={runes.keystone.iconUrl}
@@ -547,14 +551,15 @@ export function MatchHUD({
                     className="w-11 h-11"
                   />
                 </div>
-                <div className="leading-tight hidden md:block">
-                  <div className="text-xs font-bold text-[#F8FAFC] whitespace-nowrap">
-                    {runes.keystone.name}
-                  </div>
-                  <div className="text-[10px] text-slate-400">
-                    {RUNE_TREE_LABELS[runes.primaryTree]}
-                  </div>
-                </div>
+                <span className="text-[10px] font-bold text-[#F8FAFC] max-w-[78px] truncate text-center leading-tight">
+                  {runes.keystone.name
+                    .replace('Aprimoramento ', '')
+                    .replace('Aperto dos Mortos-Vivos', 'Aperto')
+                    .replace('Cometa Arcano', 'Cometa')
+                    .replace('Invocar ', '')
+                    .replace('Agilidade nos Pés', 'Agilidade')
+                    .replace('Primeiro Ataque', '1º Ataque')}
+                </span>
               </div>
 
               <div className="w-px h-8 bg-white/10" />

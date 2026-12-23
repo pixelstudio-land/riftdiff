@@ -288,7 +288,7 @@ function chooseEnchant(champ: Champion, analysis: CompAnalysis): ReactiveEnchant
     const enchant = ENCHANT_BY_ID['estase']!;
     return {
       enchant,
-      reason: `Estase vs burst de ${shortNames(burstIds)}`,
+      reason: `vs burst de ${shortNames(burstIds)}`,
       triggeredBy: burstIds.slice(0, 3),
       isAdapted: enchant.id !== defaultEnchant.id,
     };

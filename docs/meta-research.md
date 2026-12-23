@@ -64,3 +64,14 @@ Ao acumular **1.000 pontos de missão** em ações da rota atribuída (farm, pla
 - **Itens/Botas/Runas compartilhados**: Riot Data Dragon `16.24.1` (`/img/item/{id}.png` e `/cdn/img/perk-images/...`).
 - **Itens, Encantamentos e Runas exclusivos do Wild Rift**: `https://www.wildriftfire.com/images/items/{slug}.png` e `.../images/runes/{slug}.png` (todos os 8 encantamentos confirmados HTTP 200: `stasis`, `quicksilver`, `gargoyle`, `repulsor`, `locket`, `protobelt`, `glorious`, `teleport`).
 - Script de auditoria contínua: `scripts/verifyAssets.ts` (executar com `npm.cmd run verify-assets`).
+
+---
+
+## 4. Elenco Completo Oficial (144 Campeões — Dezembro 2026)
+
+- **Fonte oficial de elenco**: `https://game.gtimg.cn/images/lgamem/act/lrlib/js/heroList/hero_list.js` — **144 campeões oficiais do Wild Rift** até o Patch 7.3 (dezembro/2026), garantindo zero campeões exclusivos do LoL de PC.
+- **Fonte oficial de meta CN**: `https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2` (stats ranqueados `dtstatdate: 20261221`, média Diamond+/Master+ para `winRateBase`, `pickRateCN`, `banRateCN`, `tier` e `baseMetaScore`).
+- **Atualização por patch**: rodar `npm.cmd run sync-meta` (`scripts/syncMetaCN.ts`), que atualiza apenas os números de meta preservando todas as `buildTrees`, `counters`, `synergies` e `timeline` calibrados.
+- **Mídia de campeão exclusivo Wild Rift**: `Norra` (`10166`) utiliza `avatarUrl` e `splashUrl` oficiais do CDN da Tencent (`game.gtimg.cn`); os outros 143 campeões usam Riot Data Dragon `16.24.1` (PT-BR).
+- **Distribuição por rota principal**: Barão `31` · Selva `30` · Meio `37` · Dragão `23` · Suporte `23`.
+

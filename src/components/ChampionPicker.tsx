@@ -16,6 +16,14 @@ interface ChampionPickerProps {
   onClose: () => void;
 }
 
+function normalizeSearch(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '');
+}
+
 export function ChampionPicker({
   activeSlot,
   draft,
@@ -50,11 +58,14 @@ export function ChampionPicker({
   const poolSet = useMemo(() => new Set(pool), [pool]);
 
   const filtered = useMemo(() => {
-    const q = search.trim().toLowerCase();
+    const q = normalizeSearch(search.trim());
     return CHAMPIONS.filter((c) => {
       if (laneFilter !== 'all' && !c.lanes.includes(laneFilter)) return false;
       if (!q) return true;
-      return c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q);
+      const nName = normalizeSearch(c.name);
+      const nId = normalizeSearch(c.id);
+      const nKey = normalizeSearch(c.ddragonKey);
+      return nName.includes(q) || nId.includes(q) || nKey.includes(q);
     }).sort((a, b) => {
       const aPrimary = laneFilter !== 'all' && a.primaryLane === laneFilter ? 1 : 0;
       const bPrimary = laneFilter !== 'all' && b.primaryLane === laneFilter ? 1 : 0;
@@ -177,7 +188,7 @@ export function ChampionPicker({
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-3.5 safe-bottom">
+            <div className="flex-1 overflow-y-auto p-3.5 safe-bottom overscroll-contain">
               {filtered.length === 0 ? (
                 <p className="text-center text-sm text-slate-500 py-8">
                   Nenhum campeão para "{search}".
@@ -193,7 +204,8 @@ export function ChampionPicker({
                         key={champ.id}
                         type="button"
                         onClick={() => onPick(champ.id)}
-                        className={`relative flex flex-col items-center gap-1 p-1.5 rounded-lg border transition active:scale-95 ${
+                        style={{ contentVisibility: 'auto', containIntrinsicSize: '78px 98px' }}
+                        className={`relative flex flex-col items-center gap-1 p-1.5 rounded-lg border transition active:scale-95 touch-manipulation ${
                           isCurrent
                             ? 'border-[#D4A94E] bg-[#D4A94E]/15'
                             : isPicked

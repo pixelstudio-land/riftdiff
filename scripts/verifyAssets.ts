@@ -27,12 +27,16 @@ for (const c of champions) {
   checks.push({
     group: 'portrait',
     id: c.id,
-    url: `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.ddragonKey}.png`,
+    url:
+      c.avatarUrl ||
+      `https://ddragon.leagueoflegends.com/cdn/${DDRAGON_VERSION}/img/champion/${c.ddragonKey}.png`,
   });
   checks.push({
     group: 'splash',
     id: c.id,
-    url: `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.ddragonKey}_0.jpg`,
+    url:
+      c.splashUrl ||
+      `https://ddragon.leagueoflegends.com/cdn/img/champion/splash/${c.ddragonKey}_0.jpg`,
   });
 }
 
@@ -49,17 +53,49 @@ for (const r of runes) {
   checks.push({ group: 'rune', id: r.id, url: r.iconUrl });
 }
 
-async function checkUrl(entry: AssetCheck): Promise<{ entry: AssetCheck; ok: boolean; status: number }> {
+async function checkUrl(
+  entry: AssetCheck,
+  attempts = 3,
+): Promise<{ entry: AssetCheck; ok: boolean; status: number }> {
   const headers = { 'User-Agent': 'Mozilla/5.0 (compatible; RiftDiffAssetCheck/1.0)' };
-  try {
-    let res = await fetch(entry.url, { method: 'HEAD', headers, signal: AbortSignal.timeout(8000) });
-    if (!res.ok && (res.status === 405 || res.status === 403)) {
-      res = await fetch(entry.url, { method: 'GET', headers, signal: AbortSignal.timeout(8000) });
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    if (attempt > 0) {
+      await new Promise((resolve) => setTimeout(resolve, 600 * attempt));
     }
-    return { entry, ok: res.ok, status: res.status };
-  } catch {
-    return { entry, ok: false, status: 0 };
+    try {
+      let res = await fetch(entry.url, {
+        method: 'HEAD',
+        headers,
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!res.ok && (res.status === 405 || res.status === 403 || res.status === 502 || res.status === 503)) {
+        res = await fetch(entry.url, {
+          method: 'GET',
+          headers,
+          signal: AbortSignal.timeout(15000),
+        });
+        await res.body?.cancel();
+      }
+      if (res.ok) return { entry, ok: true, status: res.status };
+      if (attempt === attempts - 1) return { entry, ok: false, status: res.status };
+    } catch {
+      if (attempt === attempts - 1) {
+        try {
+          const res = await fetch(entry.url, {
+            method: 'GET',
+            headers,
+            signal: AbortSignal.timeout(15000),
+          });
+          await res.body?.cancel();
+          if (res.ok) return { entry, ok: true, status: res.status };
+          return { entry, ok: false, status: res.status };
+        } catch {
+          return { entry, ok: false, status: 0 };
+        }
+      }
+    }
   }
+  return { entry, ok: false, status: 0 };
 }
 
 async function main() {
@@ -69,8 +105,16 @@ async function main() {
 
   for (let i = 0; i < checks.length; i += concurrency) {
     const batch = checks.slice(i, i + concurrency);
-    const out = await Promise.all(batch.map(checkUrl));
+    const out = await Promise.all(batch.map((entry) => checkUrl(entry, 2)));
     results.push(...out);
+  }
+
+  // Re-testa sequencialmente eventuais resets transitórios de CDN (ex: game.gtimg.cn)
+  for (let i = 0; i < results.length; i++) {
+    if (!results[i].ok) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      results[i] = await checkUrl(results[i].entry, 3);
+    }
   }
 
   const failures = results.filter((r) => !r.ok);

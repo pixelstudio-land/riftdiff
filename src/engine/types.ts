@@ -178,6 +178,11 @@ export interface Champion {
   id: string;
   name: string;
   ddragonKey: string;
+  avatarUrl?: string;
+  splashUrl?: string;
+  winRateBase?: number;
+  pickRateCN?: number;
+  banRateCN?: number;
   title: string;
   lanes: Lane[];
   primaryLane: Lane;

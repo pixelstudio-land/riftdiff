@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validateData.ts",
     "verify-assets": "tsx scripts/verifyAssets.ts",
+    "sync-meta": "tsx scripts/syncMetaCN.ts",
     "icons": "node scripts/generateIcons.mjs"
   },
   "dependencies": {

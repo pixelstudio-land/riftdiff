@@ -633,5 +633,136 @@
     "goldCost": 2500,
     "countersThreats": ["tanks"],
     "tacticalReason": "Estoura alvos marcados por CC"
+  },
+  {
+    "id": "bastao_das_eras",
+    "name": "Bastão das Eras",
+    "iconUrl": "https://www.wildriftfire.com/images/items/rod-of-ages.png",
+    "category": "ap_bruiser",
+    "goldCost": 2800,
+    "countersThreats": ["burst_ad", "burst_ap"],
+    "tacticalReason": "Escala HP, mana e AP cedo"
+  },
+  {
+    "id": "cajado_do_arcanjo",
+    "name": "Abraço de Seraph",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3040.png",
+    "category": "ap_mage",
+    "goldCost": 3000,
+    "passiveGroup": "lifeline",
+    "countersThreats": ["burst_ad", "burst_ap"],
+    "tacticalReason": "Mana infinita e escudo Salva-Vidas"
+  },
+  {
+    "id": "aproximacao_invernal",
+    "name": "Aproximação Invernal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3121.png",
+    "category": "tank",
+    "goldCost": 2600,
+    "countersThreats": ["burst_ad", "burst_ap"],
+    "tacticalReason": "Escudo ao aplicar CC/slow"
+  },
+  {
+    "id": "mascara_abissal",
+    "name": "Máscara Abissal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/8020.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": ["burst_ap", "mr_stack"],
+    "tacticalReason": "MR e amplifica dano mágico perto"
+  },
+  {
+    "id": "amaranto",
+    "name": "Proteção de Amaranto",
+    "iconUrl": "https://www.wildriftfire.com/images/items/amaranths-twinguard.png",
+    "category": "tank",
+    "goldCost": 3200,
+    "countersThreats": ["burst_ad", "burst_ap", "dive"],
+    "tacticalReason": "Armadura e MR extras na luta"
+  },
+  {
+    "id": "manopla_dos_glacinatas",
+    "name": "Manopla dos Glacinatas",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6662.png",
+    "category": "tank",
+    "goldCost": 2700,
+    "passiveGroup": "spellblade",
+    "countersThreats": ["burst_ad", "crit_aa", "dive"],
+    "tacticalReason": "Armadura e zona de slow no AA"
+  },
+  {
+    "id": "quebracascos",
+    "name": "Quebracascos",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3181.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "countersThreats": ["splitpush"],
+    "tacticalReason": "Pressão brutal isolado na side"
+  },
+  {
+    "id": "hidra_titanica",
+    "name": "Hidra Titânica",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "passiveGroup": "hydra",
+    "countersThreats": ["tanks"],
+    "tacticalReason": "Converte HP em waveclear e dano"
+  },
+  {
+    "id": "adagas_rapidas_navori",
+    "name": "Adagas Rápidas Navori",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6675.png",
+    "category": "ad_crit",
+    "goldCost": 2900,
+    "countersThreats": [],
+    "tacticalReason": "Reduz recarga em cada crítico"
+  },
+  {
+    "id": "impeto_cosmico",
+    "name": "Ímpeto Cósmico",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4629.png",
+    "category": "ap_mage",
+    "goldCost": 2800,
+    "countersThreats": ["dive"],
+    "tacticalReason": "Aceleração e velocidade pra kiting"
+  },
+  {
+    "id": "foco_do_horizonte",
+    "name": "Foco do Horizonte",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4628.png",
+    "category": "ap_mage",
+    "goldCost": 2800,
+    "countersThreats": ["poke"],
+    "tacticalReason": "Mais dano em skillshots longas"
+  },
+  {
+    "id": "redencao",
+    "name": "Redenção",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3107.png",
+    "category": "support",
+    "goldCost": 2600,
+    "countersThreats": ["poke"],
+    "tacticalReason": "Cura em área contínua na luta"
+  },
+  {
+    "id": "lembrancas_do_lorde_dominik",
+    "name": "Lorde Dominik",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3036.png",
+    "category": "ad_crit",
+    "goldCost": 3100,
+    "passiveGroup": "last_whisper",
+    "countersThreats": ["tanks", "armor_stack"],
+    "tacticalReason": "Crítico e pen. vs muita armadura",
+    "armorPen": true
+  },
+  {
+    "id": "ecos_de_helia",
+    "name": "Ecos de Helia",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6620.png",
+    "category": "support",
+    "goldCost": 2500,
+    "countersThreats": ["poke"],
+    "tacticalReason": "Converte poke em cura no aliado"
   }
 ]

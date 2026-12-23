@@ -170,7 +170,9 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
 
     let metaAndWR = champ.baseMetaScore;
     if (communityWR !== null && communityMatches > 0) {
-      const anchorWR = 45 + (champ.baseMetaScore - 70) * 0.45;
+      // Anchor at CN winRateBase (when available) or derived meta anchor
+      const anchorWR =
+        champ.winRateBase ?? 45 + (champ.baseMetaScore - 70) * 0.45;
       const weight = communityMatches / (communityMatches + 8);
       const blendedWR = anchorWR * (1 - weight) + communityWR * weight;
       metaAndWR = clamp(50 + (blendedWR - 50) * 3.1 + (champ.baseMetaScore - 75) * 0.5, 25, 99);

@@ -127,7 +127,7 @@ export function RecommendationsPanel({
                 aria-hidden="true"
                 className="absolute inset-y-0 right-0 w-[62%] bg-cover bg-top opacity-[0.22] group-hover:opacity-[0.32] transition-opacity pointer-events-none"
                 style={{
-                  backgroundImage: `url(${getChampionSplashUrl(rec.champion.ddragonKey)})`,
+                  backgroundImage: `url(${rec.champion.splashUrl || getChampionSplashUrl(rec.champion.ddragonKey)})`,
                 }}
               />
               <div

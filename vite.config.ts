@@ -2,7 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const isGhPages = process.env.DEPLOY_TARGET === 'gh-pages';
+const basePath = isGhPages ? '/riftdiff/' : '/';
+
 export default defineConfig({
+  base: basePath,
   plugins: [
     react(),
     VitePWA({
@@ -12,27 +16,27 @@ export default defineConfig({
         name: 'RiftDiff — Draft & Build Tática para Wild Rift',
         short_name: 'RiftDiff',
         description: 'Vença o draft de Wild Rift em menos de 15 segundos. Picks, builds reativas, runas e plano de jogo 100% determinístico.',
-        theme_color: '#090D16',
-        background_color: '#090D16',
+        theme_color: '#08090C',
+        background_color: '#08090C',
         display: 'standalone',
         orientation: 'portrait',
-        scope: '/',
-        start_url: '/',
+        scope: basePath,
+        start_url: basePath,
         lang: 'pt-BR',
         categories: ['games', 'utilities'],
         icons: [
           {
-            src: '/icons/icon-192.png',
+            src: 'icons/icon-192.png',
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/icons/icon-512.png',
+            src: 'icons/icon-512.png',
             sizes: '512x512',
             type: 'image/png',
           },
           {
-            src: '/icons/icon-maskable-512.png',
+            src: 'icons/icon-maskable-512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -43,12 +47,12 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/ddragon\.leagueoflegends\.com\/cdn\/.*\/img\/champion\/.*\.png$/i,
+            urlPattern: /^https:\/\/(ddragon\.leagueoflegends\.com|game\.gtimg\.cn|www\.wildriftfire\.com)\/.*\.(png|jpg|webp)$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'champion-avatars-cache',
+              cacheName: 'riftdiff-media-cache',
               expiration: {
-                maxEntries: 160,
+                maxEntries: 400,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
               },
               cacheableResponse: {
