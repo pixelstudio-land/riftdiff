@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, Star, Trash2, X } from 'lucide-react';
+import { Search, Star, Swords, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CHAMPIONS } from '../data';
+import { CHAMPION_BY_ID, CHAMPIONS } from '../data';
 import { COMBAT_ROLE_LABELS, LANE_META, LANES_ORDER, type DraftState, type Lane } from '../engine/types';
 import { ChampionAvatar } from './ChampionAvatar';
 import type { ActiveSlot } from './DraftBoard';
@@ -12,6 +12,7 @@ interface ChampionPickerProps {
   draft: DraftState;
   pool: string[];
   onPick: (championId: string) => void;
+  onOpenHud?: (championId: string) => void;
   onClearSlot: () => void;
   onClose: () => void;
 }
@@ -29,6 +30,7 @@ export function ChampionPicker({
   draft,
   pool,
   onPick,
+  onOpenHud,
   onClearSlot,
   onClose,
 }: ChampionPickerProps) {
@@ -142,6 +144,21 @@ export function ChampionPicker({
                 </button>
               </div>
             </div>
+
+            {activeSlot.side === 'allies' &&
+              activeSlot.lane === draft.myLane &&
+              currentChampId &&
+              CHAMPION_BY_ID[currentChampId] &&
+              onOpenHud && (
+                <button
+                  type="button"
+                  onClick={() => onOpenHud(currentChampId)}
+                  className="mx-4 mt-2.5 px-3 py-2 rounded-lg bg-[#D4A94E] hover:bg-[#E5C170] text-[#08090C] text-xs font-bold flex items-center justify-center gap-1.5 transition touch-manipulation"
+                >
+                  <Swords className="w-3.5 h-3.5" />
+                  Ver Build &amp; Plano de {CHAMPION_BY_ID[currentChampId].name} →
+                </button>
+              )}
 
             <div className="px-4 py-2.5 space-y-2 border-b border-white/[0.06] bg-[#08090C]/40">
               <div className="relative">

@@ -3367,8 +3367,7 @@
     ],
     "threats": [
       "poke",
-      "hard_cc",
-      "healing"
+      "hard_cc"
     ],
     "counters": {
       "soraka": 10,
@@ -3413,14 +3412,13 @@
           "triggerWhen": "default"
         }
       ],
-      "anchorItems": [
-        "lamina_da_furia_de_guinsoo"
-      ],
+      "anchorItems": [],
       "branches": [
         {
           "id": "on_hit_anti_tank",
           "label": "On-Hit / DPS",
           "items": [
+            "lamina_da_furia_de_guinsoo",
             "terminus",
             "furacao_de_runaan",
             "limite_da_razao"

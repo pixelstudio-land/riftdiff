@@ -128,6 +128,10 @@ export function App() {
         draft={state.draft}
         pool={state.profile.championPool}
         onPick={handlePickFromSheet}
+        onOpenHud={(championId) => {
+          setActiveSlot(null);
+          state.openMatchHUD(championId);
+        }}
         onClearSlot={handleClearActiveSlot}
         onClose={() => setActiveSlot(null)}
       />

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
-import { ChevronRight, Globe2, Star, Trophy } from 'lucide-react';
+import { ChevronRight, Globe2, Lock, Star, Swords, Trophy } from 'lucide-react';
 import { getChampionSplashUrl } from '../config/brand';
+import { CHAMPION_BY_ID } from '../data';
 import { COMBAT_ROLE_LABELS, LANE_META, type DraftState, type Recommendation } from '../engine/types';
 import type { RecTab } from '../hooks/useAppState';
 import { ChampionAvatar } from './ChampionAvatar';
@@ -37,16 +38,91 @@ export function RecommendationsPanel({
   onOpenPool,
   onQuickPickEnemy,
 }: RecommendationsPanelProps) {
+  const lockedChampionId = draft.allies[draft.myLane];
+  const lockedChampion = lockedChampionId ? CHAMPION_BY_ID[lockedChampionId] ?? null : null;
+  const enemyLanerId = draft.enemies[draft.myLane];
+  const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] ?? null : null;
+
   return (
     <section className="space-y-3">
+      {/* Locked Own Pick CTA (First Pick / Already Selected) */}
+      {lockedChampion && (
+        <motion.button
+          key={`locked-${lockedChampion.id}`}
+          type="button"
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.14 }}
+          onClick={() => onSelectChampion(lockedChampion.id)}
+          className="w-full text-left rounded-xl overflow-hidden relative group transition active:scale-[0.995] bg-[#111318] border border-[#D4A94E]/65 hover:border-[#D4A94E] touch-manipulation"
+        >
+          <div
+            aria-hidden="true"
+            className="absolute inset-y-0 right-0 w-[68%] bg-cover bg-[center_20%] opacity-30 group-hover:opacity-40 transition-opacity pointer-events-none"
+            style={{
+              backgroundImage: `url(${lockedChampion.splashUrl || getChampionSplashUrl(lockedChampion.ddragonKey)})`,
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#111318] via-[#111318]/90 to-[#111318]/35 pointer-events-none"
+          />
+
+          <div className="relative z-10 p-3.5 sm:p-4 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
+            <div className="flex items-center gap-3 min-w-0">
+              <ChampionAvatar
+                champion={lockedChampion}
+                size="xl"
+                ring="gold"
+                className="w-14 h-14 sm:w-[68px] sm:h-[68px]"
+              />
+              <div className="min-w-0 space-y-1">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#D4A94E]/20 border border-[#D4A94E]/50 text-[#E5C170] text-[10px] font-bold uppercase tracking-wider">
+                    <Lock className="w-2.5 h-2.5" />
+                    Seu Pick
+                  </span>
+                  {enemyLaner && (
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#F43F5E]/15 border border-[#F43F5E]/40 text-[#FB7185] text-[10px] font-bold">
+                      <ChampionAvatar champion={enemyLaner} size="xs" />
+                      vs {enemyLaner.name}
+                    </span>
+                  )}
+                </div>
+                <div className="font-telemetry font-extrabold text-2xl sm:text-[28px] text-[#F8FAFC] leading-none uppercase truncate">
+                  {lockedChampion.name}
+                </div>
+                <p className="text-[11px] text-slate-300 font-medium">
+                  {enemyCount > 0
+                    ? 'Build reativa, runas e plano pro draft atual'
+                    : 'Marque inimigos pra adaptar ou abra o plano base'}
+                </p>
+              </div>
+            </div>
+
+            <span className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-[#D4A94E] group-hover:bg-[#E5C170] text-[#08090C] font-bold text-xs uppercase tracking-wide transition">
+              <Swords className="w-3.5 h-3.5" />
+              Ver Build &amp; Plano
+              <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+            </span>
+          </div>
+        </motion.button>
+      )}
+
       {/* Compact Header + Tabs */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-baseline gap-2">
           <h2 className="font-telemetry font-extrabold text-[26px] text-[#F8FAFC] leading-none uppercase">
-            {enemyCount > 0 ? 'Melhores Picks' : 'Blind Picks'}
+            {lockedChampion
+              ? 'Alternativas'
+              : enemyCount > 0
+                ? 'Melhores Picks'
+                : 'Blind Picks'}
           </h2>
           <span className="text-xs font-semibold text-slate-400">
-            {LANE_META[draft.myLane].label}
+            {lockedChampion
+              ? `Caso troque · ${LANE_META[draft.myLane].label}`
+              : LANE_META[draft.myLane].label}
           </span>
         </div>
 

@@ -65,6 +65,7 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
   let squishyCount = 0;
   let ccCount = 0;
   let healingCount = 0;
+  let teamHealingCount = 0;
 
   const allyProvided = {} as Record<CompTrait, number>;
   for (const t of ALL_TRAITS) {
@@ -83,6 +84,7 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
     if (c.isSquishy) squishyCount += 1;
     if (c.provides.includes('engage')) engageCount += 1;
     if (c.provides.includes('cc')) ccCount += 1;
+    if (c.provides.includes('healing')) teamHealingCount += 1;
     if (c.provides.includes('healing') || c.threats.includes('healing')) healingCount += 1;
 
     for (const tr of c.provides) {
@@ -130,7 +132,7 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
   const missingEngage = allies.length >= 3 && engageCount === 0;
   const fragileVsAssassin =
     (squishyCount >= 2 && enemyBurstOrStealth >= 1) || squishyCount >= 3;
-  const healDependent = healingCount >= 2;
+  const healDependent = teamHealingCount >= 2 || healingCount >= 3;
 
   const alerts: CompAlert[] = [];
 
