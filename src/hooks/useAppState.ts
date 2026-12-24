@@ -13,7 +13,10 @@ import {
   type ReactiveBuild,
   type UserProfile,
 } from '../engine';
-import { claimReferralBonus } from '../lib/apiClient';
+import {
+  claimReferralBonus,
+} from '../lib/apiClient';
+import { buildShareableDraftUrl, decodeDraftParam } from '../lib/draftUrl';
 import {
   aggregateLocalStats,
   fetchRemoteCommunityStats,
@@ -62,9 +65,21 @@ export function useAppState() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  // Capture ?ref=CODE
+  // Capture ?ref=CODE and optional ?d=DRAFT on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const shared = params.get('d');
+    if (shared) {
+      const decoded = decodeDraftParam(shared);
+      if (decoded) {
+        setDraft(decoded.draft);
+        if (decoded.hudChampionId) {
+          setSelectedHudChampionId(decoded.hudChampionId);
+        }
+        showToast('Draft compartilhado carregado!');
+      }
+    }
+
     const ref = params.get('ref');
     if (ref && ref.trim().length >= 4) {
       const code = ref.trim().toUpperCase();
@@ -293,6 +308,7 @@ export function useAppState() {
       setDraft((prev) => {
         const nextAllies = { ...prev.allies };
         const nextEnemies = { ...prev.enemies };
+        let nextBans = prev.bans ?? [];
         if (championId) {
           for (const k of Object.keys(nextAllies) as Lane[]) {
             if (nextAllies[k] === championId) nextAllies[k] = null;
@@ -300,13 +316,67 @@ export function useAppState() {
           for (const k of Object.keys(nextEnemies) as Lane[]) {
             if (nextEnemies[k] === championId) nextEnemies[k] = null;
           }
+          nextBans = nextBans.filter((b) => b !== championId);
         }
         if (side === 'allies') nextAllies[lane] = championId;
         else nextEnemies[lane] = championId;
-        return { ...prev, allies: nextAllies, enemies: nextEnemies };
+        return { ...prev, allies: nextAllies, enemies: nextEnemies, bans: nextBans };
       });
     },
     []
+  );
+
+  const toggleBanChampion = useCallback((championId: string) => {
+    setDraft((prev) => {
+      const exists = (prev.bans ?? []).includes(championId);
+      if (exists) {
+        return { ...prev, bans: prev.bans.filter((id) => id !== championId) };
+      }
+      if ((prev.bans ?? []).length >= 10) return prev;
+      const nextAllies = { ...prev.allies };
+      const nextEnemies = { ...prev.enemies };
+      for (const k of Object.keys(nextAllies) as Lane[]) {
+        if (nextAllies[k] === championId) nextAllies[k] = null;
+      }
+      for (const k of Object.keys(nextEnemies) as Lane[]) {
+        if (nextEnemies[k] === championId) nextEnemies[k] = null;
+      }
+      return {
+        ...prev,
+        allies: nextAllies,
+        enemies: nextEnemies,
+        bans: [...(prev.bans ?? []), championId],
+      };
+    });
+  }, []);
+
+  const clearBans = useCallback(() => {
+    setDraft((prev) => ({ ...prev, bans: [] }));
+  }, []);
+
+  const swapLanes = useCallback((side: 'allies' | 'enemies', laneA: Lane, laneB: Lane) => {
+    if (laneA === laneB) return;
+    setDraft((prev) => {
+      const slots = { ...prev[side] };
+      const tmp = slots[laneA];
+      slots[laneA] = slots[laneB];
+      slots[laneB] = tmp;
+      return { ...prev, [side]: slots };
+    });
+    showToast('Rotas trocadas!');
+  }, [showToast]);
+
+  const copyShareDraftLink = useCallback(
+    async (hudChampionId: string | null = selectedHudChampionId) => {
+      const url = buildShareableDraftUrl(draft, hudChampionId);
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast('Link do draft copiado pro Duo!');
+      } catch {
+        showToast('Link pronto na barra de endereço.');
+      }
+    },
+    [draft, selectedHudChampionId, showToast]
   );
 
   const resetDraft = useCallback(() => {
@@ -437,6 +507,10 @@ export function useAppState() {
     setDuoLane,
     toggleFiveStack,
     setDraftSlot,
+    toggleBanChampion,
+    clearBans,
+    swapLanes,
+    copyShareDraftLink,
     resetDraft,
     togglePoolChampion,
     openMatchHUD,

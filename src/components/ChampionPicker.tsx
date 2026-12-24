@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Search, Star, Swords, Trash2, X } from 'lucide-react';
+import { Ban, Search, Star, Swords, Trash2, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CHAMPION_BY_ID, CHAMPIONS } from '../data';
 import { COMBAT_ROLE_LABELS, LANE_META, LANES_ORDER, type DraftState, type Lane } from '../engine/types';
@@ -12,6 +12,7 @@ interface ChampionPickerProps {
   draft: DraftState;
   pool: string[];
   onPick: (championId: string) => void;
+  onToggleBan: (championId: string) => void;
   onOpenHud?: (championId: string) => void;
   onClearSlot: () => void;
   onClose: () => void;
@@ -30,6 +31,7 @@ export function ChampionPicker({
   draft,
   pool,
   onPick,
+  onToggleBan,
   onOpenHud,
   onClearSlot,
   onClose,
@@ -38,9 +40,11 @@ export function ChampionPicker({
   const [laneFilter, setLaneFilter] = useState<Lane | 'all'>('all');
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const isBanMode = activeSlot?.side === 'bans';
+
   useEffect(() => {
     if (activeSlot) {
-      setLaneFilter(activeSlot.lane);
+      setLaneFilter(activeSlot.side === 'bans' ? 'all' : activeSlot.lane);
       setSearch('');
       setTimeout(() => {
         if (window.innerWidth >= 1024) inputRef.current?.focus();
@@ -57,6 +61,7 @@ export function ChampionPicker({
     return set;
   }, [draft]);
 
+  const bannedSet = useMemo(() => new Set(draft.bans ?? []), [draft.bans]);
   const poolSet = useMemo(() => new Set(pool), [pool]);
 
   const filtered = useMemo(() => {
@@ -76,11 +81,12 @@ export function ChampionPicker({
     });
   }, [search, laneFilter]);
 
-  const currentChampId = activeSlot
-    ? activeSlot.side === 'allies'
-      ? draft.allies[activeSlot.lane]
-      : draft.enemies[activeSlot.lane]
-    : null;
+  const currentChampId =
+    activeSlot && activeSlot.side !== 'bans'
+      ? activeSlot.side === 'allies'
+        ? draft.allies[activeSlot.lane]
+        : draft.enemies[activeSlot.lane]
+      : null;
 
   return (
     <AnimatePresence>
@@ -106,21 +112,30 @@ export function ChampionPicker({
           >
             <div className="px-4 py-3 border-b border-white/[0.07] flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    activeSlot.side === 'allies' ? 'bg-[#10B981]' : 'bg-[#F43F5E]'
-                  }`}
-                />
-                <span
-                  className={activeSlot.side === 'allies' ? 'text-[#34D399]' : 'text-[#FB7185]'}
-                >
-                  {activeSlot.side === 'allies' ? 'Aliado' : 'Inimigo'}
-                </span>
-                <span className="text-slate-600">·</span>
-                <span className="text-[#F8FAFC] flex items-center gap-1">
-                  <LaneIcon lane={activeSlot.lane} className="w-3.5 h-3.5 text-[#D4A94E]" />
-                  {LANE_META[activeSlot.lane].label}
-                </span>
+                {isBanMode ? (
+                  <>
+                    <Ban className="w-3.5 h-3.5 text-[#FB7185]" />
+                    <span className="text-[#FB7185]">Banir no Lobby ({bannedSet.size}/10)</span>
+                  </>
+                ) : (
+                  <>
+                    <span
+                      className={`w-2 h-2 rounded-full ${
+                        activeSlot.side === 'allies' ? 'bg-[#10B981]' : 'bg-[#F43F5E]'
+                      }`}
+                    />
+                    <span
+                      className={activeSlot.side === 'allies' ? 'text-[#34D399]' : 'text-[#FB7185]'}
+                    >
+                      {activeSlot.side === 'allies' ? 'Aliado' : 'Inimigo'}
+                    </span>
+                    <span className="text-slate-600">·</span>
+                    <span className="text-[#F8FAFC] flex items-center gap-1">
+                      <LaneIcon lane={activeSlot.lane} className="w-3.5 h-3.5 text-[#D4A94E]" />
+                      {LANE_META[activeSlot.lane].label}
+                    </span>
+                  </>
+                )}
               </div>
 
               <div className="flex items-center gap-1">
@@ -132,6 +147,15 @@ export function ChampionPicker({
                     className="p-1.5 rounded-md bg-[#F43F5E]/15 text-[#FB7185] hover:bg-[#F43F5E]/25"
                   >
                     <Trash2 className="w-4 h-4" />
+                  </button>
+                )}
+                {isBanMode && (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="px-2.5 py-1 rounded-md bg-[#F8FAFC] text-[#08090C] text-[11px] font-bold"
+                  >
+                    Concluir
                   </button>
                 )}
                 <button
@@ -170,7 +194,7 @@ export function ChampionPicker({
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Buscar campeão..."
+                  placeholder={isBanMode ? 'Buscar campeão pra banir...' : 'Buscar campeão...'}
                   className="w-full pl-9 pr-3 py-2 rounded-lg bg-[#181B22] border border-white/[0.08] focus:border-[#D4A94E] focus:outline-none text-sm text-[#F8FAFC] placeholder:text-slate-500"
                 />
               </div>
@@ -214,35 +238,44 @@ export function ChampionPicker({
                 <div className="grid grid-cols-4 gap-2">
                   {filtered.map((champ) => {
                     const isPicked = pickedSet.has(champ.id) && champ.id !== currentChampId;
+                    const isBanned = bannedSet.has(champ.id);
                     const isCurrent = champ.id === currentChampId;
                     const inPool = poolSet.has(champ.id);
+
                     return (
                       <button
                         key={champ.id}
                         type="button"
-                        onClick={() => onPick(champ.id)}
+                        onClick={() => (isBanMode ? onToggleBan(champ.id) : onPick(champ.id))}
                         style={{ contentVisibility: 'auto', containIntrinsicSize: '78px 98px' }}
                         className={`relative flex flex-col items-center gap-1 p-1.5 rounded-lg border transition active:scale-95 touch-manipulation ${
-                          isCurrent
-                            ? 'border-[#D4A94E] bg-[#D4A94E]/15'
-                            : isPicked
-                              ? 'border-white/[0.04] bg-[#08090C]/40 opacity-35 hover:opacity-75'
-                              : 'border-white/[0.06] bg-[#181B22] hover:border-white/25'
+                          isBanMode && isBanned
+                            ? 'border-[#F43F5E] bg-[#F43F5E]/20'
+                            : isCurrent
+                              ? 'border-[#D4A94E] bg-[#D4A94E]/15'
+                              : isBanned
+                                ? 'border-[#F43F5E]/25 bg-[#08090C]/40 opacity-35 hover:opacity-65'
+                                : isPicked
+                                  ? 'border-white/[0.04] bg-[#08090C]/40 opacity-35 hover:opacity-75'
+                                  : 'border-white/[0.06] bg-[#181B22] hover:border-white/25'
                         }`}
                       >
                         <ChampionAvatar
                           champion={champ}
                           size="lg"
-                          ring={isCurrent ? 'gold' : inPool ? 'edge' : 'none'}
+                          ring={isCurrent ? 'gold' : isBanned ? 'danger' : inPool ? 'edge' : 'none'}
                         />
                         <span className="text-[11px] font-semibold text-[#F8FAFC] truncate w-full text-center">
                           {champ.name}
                         </span>
                         <span className="text-[9px] text-slate-400 truncate w-full text-center">
-                          {COMBAT_ROLE_LABELS[champ.combatRole]}
+                          {isBanned ? 'Banido' : COMBAT_ROLE_LABELS[champ.combatRole]}
                         </span>
-                        {inPool && (
+                        {inPool && !isBanned && (
                           <Star className="w-3 h-3 text-[#D4A94E] fill-[#D4A94E] absolute top-1 right-1" />
+                        )}
+                        {isBanned && (
+                          <Ban className="w-3 h-3 text-[#FB7185] absolute top-1 right-1" />
                         )}
                       </button>
                     );

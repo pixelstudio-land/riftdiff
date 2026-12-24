@@ -108,6 +108,24 @@ export interface Boot {
   tier3Summary: string;
 }
 
+export type SkillKey = 'Q' | 'W' | 'E';
+
+export interface SummonerSpell {
+  id: string;
+  name: string;
+  iconUrl: string;
+  cooldown: string;
+  countersThreats: ThreatTag[];
+  tacticalReason: string;
+}
+
+export interface ReactiveSpellChoice {
+  spell: SummonerSpell;
+  reason: string;
+  triggeredBy: string[];
+  isAdapted: boolean;
+}
+
 export interface Rune {
   id: string;
   name: string;
@@ -197,6 +215,9 @@ export interface Champion {
   buildTree: BuildTree;
   defaultBoot: string;
   defaultRunes: RuneLoadout;
+  defaultSpells: [string, string];
+  skillOrder: [SkillKey, SkillKey, SkillKey];
+  lvl1Skill: SkillKey;
   timeline: MatchTimeline;
   loseCondition: string;
 }
@@ -207,6 +228,7 @@ export interface DraftState {
   myLane: Lane;
   allies: DraftSlots;
   enemies: DraftSlots;
+  bans: string[];
   duoMode: boolean;
   duoLane: Lane | null;
   fiveStack: boolean;
@@ -321,6 +343,7 @@ export interface ReactiveBuild {
   champion: Champion;
   items: ReactiveItemSlot[];
   boot: ReactiveBootChoice;
+  spells: ReactiveSpellChoice[];
   runes: ReactiveRuneChoice;
   selectedBranchId: BuildBranchId;
   autoBranchId: BuildBranchId;

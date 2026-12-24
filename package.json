@@ -11,6 +11,7 @@
     "validate": "tsx scripts/validateData.ts",
     "verify-assets": "tsx scripts/verifyAssets.ts",
     "sync-meta": "tsx scripts/syncMetaCN.ts",
+    "test": "vitest run",
     "icons": "node scripts/generateIcons.mjs"
   },
   "dependencies": {
@@ -33,6 +34,7 @@
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^5.4.11",
-    "vite-plugin-pwa": "^0.21.1"
+    "vite-plugin-pwa": "^0.21.1",
+    "vitest": "^2.1.8"
   }
 }

@@ -3,6 +3,7 @@ import {
   CHAMPION_BY_ID,
   ITEM_BY_ID,
   RUNE_BY_ID,
+  SPELL_BY_ID,
 } from '../data';
 import { analyzeComp, HEAVY_HEALERS } from './compAnalyzer';
 import {
@@ -18,6 +19,7 @@ import {
   type ReactiveBuild,
   type ReactiveItemSlot,
   type ReactiveRuneChoice,
+  type ReactiveSpellChoice,
   type ResolvedEarlyAlert,
   type StarterChoice,
   type ThreatTag,
@@ -355,6 +357,144 @@ function chooseRunes(
   };
 }
 
+function chooseSpells(
+  champ: Champion,
+  draft: DraftState,
+  enemyLaner: Champion | null,
+  analysis: CompAnalysis
+): ReactiveSpellChoice[] {
+  const [def1Id, def2Id] = champ.defaultSpells ?? ['flash', 'incendiar'];
+  const spell1 = SPELL_BY_ID[def1Id] ?? SPELL_BY_ID['flash']!;
+  const def2 = SPELL_BY_ID[def2Id] ?? SPELL_BY_ID['barreira']!;
+
+  const primaryChoice: ReactiveSpellChoice = {
+    spell: spell1,
+    reason: spell1.tacticalReason,
+    triggeredBy: [],
+    isAdapted: false,
+  };
+
+  if (draft.myLane === 'jungle') {
+    const smite = SPELL_BY_ID['golpear']!;
+    return [
+      primaryChoice,
+      {
+        spell: smite,
+        reason: smite.tacticalReason,
+        triggeredBy: [],
+        isAdapted: def2.id !== 'golpear',
+      },
+    ];
+  }
+
+  const ccIds = analysis.enemyThreats.hard_cc.championIds;
+  const burstIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap', 'stealth']);
+  const diveIds = analysis.enemyThreats.dive.championIds;
+  const heavyHeals = analysis.enemyThreats.healing.championIds.filter((id) =>
+    HEAVY_HEALERS.has(id)
+  );
+
+  // Cleanse vs heavy hard CC for carries/control mages
+  if (
+    ccIds.length >= 2 &&
+    (champ.combatRole === 'marksman' || champ.combatRole === 'control_mage') &&
+    SPELL_BY_ID['purificar']
+  ) {
+    const cleanse = SPELL_BY_ID['purificar']!;
+    return [
+      primaryChoice,
+      {
+        spell: cleanse,
+        reason: `Limpa CC de ${shortNames(ccIds)}`,
+        triggeredBy: ccIds.slice(0, 3),
+        isAdapted: def2.id !== cleanse.id,
+      },
+    ];
+  }
+
+  // Exhaust vs hard assassin/dive when squishy or Enchanter
+  const hasAssassin = burstIds.some((id) => CHAMPION_BY_ID[id]?.combatRole === 'assassin');
+  if (
+    (hasAssassin || diveIds.length >= 2) &&
+    (champ.combatRole === 'enchanter' ||
+      champ.combatRole === 'marksman' ||
+      champ.combatRole === 'engage') &&
+    SPELL_BY_ID['exaustao']
+  ) {
+    const exhaust = SPELL_BY_ID['exaustao']!;
+    const threatList = hasAssassin ? burstIds : diveIds;
+    return [
+      primaryChoice,
+      {
+        spell: exhaust,
+        reason: `Corta burst de ${shortNames(threatList)}`,
+        triggeredBy: threatList.slice(0, 3),
+        isAdapted: def2.id !== exhaust.id,
+      },
+    ];
+  }
+
+  // Ignite vs heavy healer in same lane
+  const sameLaneHeal =
+    enemyLaner && HEAVY_HEALERS.has(enemyLaner.id)
+      ? [enemyLaner.id]
+      : draft.myLane === 'dragon' &&
+          draft.enemies.support &&
+          HEAVY_HEALERS.has(draft.enemies.support)
+        ? [draft.enemies.support]
+        : draft.myLane === 'support' &&
+            draft.enemies.dragon &&
+            HEAVY_HEALERS.has(draft.enemies.dragon)
+          ? [draft.enemies.dragon]
+          : [];
+
+  if (
+    sameLaneHeal.length > 0 &&
+    champ.combatRole !== 'marksman' &&
+    SPELL_BY_ID['incendiar']
+  ) {
+    const ignite = SPELL_BY_ID['incendiar']!;
+    return [
+      primaryChoice,
+      {
+        spell: ignite,
+        reason: `Corta cura de ${shortNames(sameLaneHeal)} na troca`,
+        triggeredBy: sameLaneHeal,
+        isAdapted: def2.id !== ignite.id,
+      },
+    ];
+  }
+
+  // Teleport option in Baron vs heavy splitpushers when champion uses Teleport/Ignite
+  if (
+    draft.myLane === 'baron' &&
+    heavyHeals.length === 0 &&
+    analysis.enemyThreats.splitpush.intensity >= 1 &&
+    def2.id === 'teleporte'
+  ) {
+    const tp = SPELL_BY_ID['teleporte']!;
+    return [
+      primaryChoice,
+      {
+        spell: tp,
+        reason: `Responde split de ${shortNames(analysis.enemyThreats.splitpush.championIds)}`,
+        triggeredBy: analysis.enemyThreats.splitpush.championIds.slice(0, 2),
+        isAdapted: false,
+      },
+    ];
+  }
+
+  return [
+    primaryChoice,
+    {
+      spell: def2,
+      reason: def2.tacticalReason,
+      triggeredBy: [],
+      isAdapted: false,
+    },
+  ];
+}
+
 function buildReactiveGameplan(
   champ: Champion,
   draft: DraftState,
@@ -381,6 +521,8 @@ function buildReactiveGameplan(
   const enemyJgl = draft.enemies.jungle ? CHAMPION_BY_ID[draft.enemies.jungle] ?? null : null;
   const enemySup = draft.enemies.support ? CHAMPION_BY_ID[draft.enemies.support] ?? null : null;
   const enemyAdc = draft.enemies.dragon ? CHAMPION_BY_ID[draft.enemies.dragon] ?? null : null;
+  const allySup = draft.allies.support ? CHAMPION_BY_ID[draft.allies.support] ?? null : null;
+  const allyAdc = draft.allies.dragon ? CHAMPION_BY_ID[draft.allies.dragon] ?? null : null;
 
   const stealthIds = analysis.enemyThreats.stealth.championIds;
   const assassinIds = enemies.filter((e) => e.combatRole === 'assassin').map((e) => e.id);
@@ -392,10 +534,20 @@ function buildReactiveGameplan(
     .filter((e) => e.provides.includes('hypercarry'))
     .map((e) => e.id);
 
-  // 1. Nível 1–5 (Lane specific!)
+  // 1. Nível 1–5 (2v2 Bot Duo aware + Lane specific!)
   let laneLine = champ.timeline.lane;
   if (enemyLaner) {
     const specificReason = champ.counterReasons[enemyLaner.id];
+    const allyBotPartner =
+      draft.myLane === 'dragon' && allySup && allySup.id !== champ.id
+        ? allySup
+        : draft.myLane === 'support' && allyAdc && allyAdc.id !== champ.id
+          ? allyAdc
+          : null;
+    const duoSynergyNote = allyBotPartner
+      ? champ.synergyReasons[allyBotPartner.id] ?? allyBotPartner.synergyReasons[champ.id]
+      : undefined;
+
     const duoLabel =
       draft.myLane === 'dragon' && enemySup
         ? `${enemyLaner.name}/${enemySup.name}`
@@ -403,7 +555,9 @@ function buildReactiveGameplan(
           ? `${enemyLaner.name}/${enemyAdc.name}`
           : enemyLaner.name;
 
-    if (specificReason) {
+    if (allyBotPartner && duoSynergyNote) {
+      laneLine = `${champ.name}+${allyBotPartner.name} vs ${duoLabel}: ${duoSynergyNote.charAt(0).toLowerCase() + duoSynergyNote.slice(1)}; busque pico nível 5.`;
+    } else if (specificReason) {
       laneLine = `Vs ${duoLabel}: ${specificReason.charAt(0).toLowerCase() + specificReason.slice(1)}; use pico do nível 5 pra forçar vantagem.`;
     } else if (enemyLaner.provides.includes('hypercarry')) {
       laneLine = `Pressione ${duoLabel} antes de escalar stacks/itens; corte wave ou puna no nível 5 pra não deixar farm livre.`;
@@ -706,6 +860,7 @@ export function buildReactivePlan(
   }
 
   const boot = chooseBoot(champ, enemyLaner, analysis);
+  const spells = chooseSpells(champ, draft, enemyLaner, analysis);
   const runes = chooseRunes(champ, enemyLaner, analysis);
   const gameplan = buildReactiveGameplan(champ, draft, enemyLaner, analysis);
 
@@ -713,6 +868,7 @@ export function buildReactivePlan(
     champion: champ,
     items,
     boot,
+    spells,
     runes,
     selectedBranchId: activeBranch.id,
     autoBranchId: autoBranch.id,

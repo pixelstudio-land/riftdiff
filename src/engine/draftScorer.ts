@@ -57,13 +57,13 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
   const analysis = analyzeComp(draft);
   const { pool, communityStats = [], tab, mode = 'auto', limit = 3 } = options;
 
-  // STRICT RULE: Never recommend any champion already picked in ANY slot (ally OR enemy).
-  const pickedIds = new Set<string>();
+  // STRICT RULE: Never recommend any champion already picked or banned in the draft.
+  const excludedIds = new Set<string>(draft.bans ?? []);
   for (const lane of LANES_ORDER) {
     const enemy = draft.enemies[lane];
-    if (enemy) pickedIds.add(enemy);
+    if (enemy) excludedIds.add(enemy);
     const ally = draft.allies[lane];
-    if (ally) pickedIds.add(ally);
+    if (ally) excludedIds.add(ally);
   }
 
   const enemyLanerId = draft.enemies[draft.myLane];
@@ -88,7 +88,7 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
     .slice(0, 14);
 
   let candidates: Champion[] = CHAMPIONS.filter(
-    (c) => c.lanes.includes(draft.myLane) && !pickedIds.has(c.id)
+    (c) => c.lanes.includes(draft.myLane) && !excludedIds.has(c.id)
   );
 
   if (tab === 'pool') {

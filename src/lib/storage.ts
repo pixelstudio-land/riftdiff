@@ -105,6 +105,7 @@ export const DEFAULT_DRAFT: DraftState = {
     dragon: null,
     support: null,
   },
+  bans: [],
   duoMode: false,
   duoLane: 'support',
   fiveStack: false,
@@ -120,6 +121,7 @@ export function loadDraft(): DraftState {
       ...parsed,
       allies: { ...DEFAULT_DRAFT.allies, ...(parsed.allies ?? {}) },
       enemies: { ...DEFAULT_DRAFT.enemies, ...(parsed.enemies ?? {}) },
+      bans: Array.isArray(parsed.bans) ? parsed.bans : [],
     };
   } catch {
     return DEFAULT_DRAFT;

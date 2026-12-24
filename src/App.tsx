@@ -1,19 +1,34 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
-import { AuthModal } from './components/AuthModal';
-import { ChampionPicker } from './components/ChampionPicker';
+import { lazy, Suspense, useState } from 'react';
 import { DraftBoard, type ActiveSlot } from './components/DraftBoard';
 import { Header } from './components/Header';
-import { HistoryModal } from './components/HistoryModal';
-import { MatchHUD } from './components/MatchHUD';
-import { PaywallModal } from './components/PaywallModal';
-import { PoolDrawer } from './components/PoolDrawer';
 import { RecommendationsPanel } from './components/RecommendationsPanel';
-import { ReferralModal } from './components/ReferralModal';
 import { WebViewBanner } from './components/WebViewBanner';
 import { CHAMPIONS } from './data';
 import { LANES_ORDER, type Lane } from './engine/types';
 import { useAppState } from './hooks/useAppState';
+
+const ChampionPicker = lazy(() =>
+  import('./components/ChampionPicker').then((m) => ({ default: m.ChampionPicker }))
+);
+const MatchHUD = lazy(() =>
+  import('./components/MatchHUD').then((m) => ({ default: m.MatchHUD }))
+);
+const PoolDrawer = lazy(() =>
+  import('./components/PoolDrawer').then((m) => ({ default: m.PoolDrawer }))
+);
+const AuthModal = lazy(() =>
+  import('./components/AuthModal').then((m) => ({ default: m.AuthModal }))
+);
+const PaywallModal = lazy(() =>
+  import('./components/PaywallModal').then((m) => ({ default: m.PaywallModal }))
+);
+const ReferralModal = lazy(() =>
+  import('./components/ReferralModal').then((m) => ({ default: m.ReferralModal }))
+);
+const HistoryModal = lazy(() =>
+  import('./components/HistoryModal').then((m) => ({ default: m.HistoryModal }))
+);
 
 export function App() {
   const state = useAppState();
@@ -29,7 +44,7 @@ export function App() {
   ).length;
 
   const handlePickFromSheet = (championId: string) => {
-    if (!activeSlot) return;
+    if (!activeSlot || activeSlot.side === 'bans') return;
     const { side, lane } = activeSlot;
     state.setDraftSlot(side, lane, championId);
 
@@ -47,7 +62,7 @@ export function App() {
   };
 
   const handleClearActiveSlot = () => {
-    if (!activeSlot) return;
+    if (!activeSlot || activeSlot.side === 'bans') return;
     state.setDraftSlot(activeSlot.side, activeSlot.lane, null);
   };
 
@@ -85,26 +100,39 @@ export function App() {
               draft={state.draft}
               analysis={state.compAnalysis}
               activeSlot={activeSlot}
-              onSlotClick={(side, lane) => setActiveSlot({ side, lane })}
+              onSlotClick={(slot) => setActiveSlot(slot)}
               onClearSlot={(side, lane) => state.setDraftSlot(side, lane, null)}
+              onSwapLanes={state.swapLanes}
+              onToggleBan={state.toggleBanChampion}
+              onClearBans={state.clearBans}
+              onCopyShareLink={() => state.copyShareDraftLink(state.selectedHudChampionId)}
               onReset={state.resetDraft}
             />
           </div>
 
           <div className="lg:col-span-7 min-w-0">
             {state.reactiveBuild ? (
-              <MatchHUD
-                build={state.reactiveBuild}
-                draft={state.draft}
-                isPaywalled={state.isHudPaywalled}
-                onBack={state.closeMatchHUD}
-                onSelectBranch={state.setBranchOverrideId}
-                onSelectStarter={state.setStarterOverrideId}
-                onToggleRoleQuest={() => state.setRoleQuestActive((v) => !v)}
-                onOpenPaywall={() => setPaywallOpen(true)}
-                onOpenReferral={() => setReferralOpen(true)}
-                onRecordResult={state.recordMatchResult}
-              />
+              <Suspense
+                fallback={
+                  <div className="pro-surface rounded-2xl p-8 text-center text-xs text-slate-400">
+                    Carregando HUD tático...
+                  </div>
+                }
+              >
+                <MatchHUD
+                  build={state.reactiveBuild}
+                  draft={state.draft}
+                  isPaywalled={state.isHudPaywalled}
+                  onBack={state.closeMatchHUD}
+                  onSelectBranch={state.setBranchOverrideId}
+                  onSelectStarter={state.setStarterOverrideId}
+                  onToggleRoleQuest={() => state.setRoleQuestActive((v) => !v)}
+                  onSharePlan={() => state.copyShareDraftLink(state.selectedHudChampionId)}
+                  onOpenPaywall={() => setPaywallOpen(true)}
+                  onOpenReferral={() => setReferralOpen(true)}
+                  onRecordResult={state.recordMatchResult}
+                />
+              </Suspense>
             ) : (
               <RecommendationsPanel
                 draft={state.draft}
@@ -125,54 +153,57 @@ export function App() {
         </div>
       </main>
 
-      <ChampionPicker
-        activeSlot={activeSlot}
-        draft={state.draft}
-        pool={state.profile.championPool}
-        onPick={handlePickFromSheet}
-        onOpenHud={(championId) => {
-          setActiveSlot(null);
-          state.openMatchHUD(championId);
-        }}
-        onClearSlot={handleClearActiveSlot}
-        onClose={() => setActiveSlot(null)}
-      />
+      <Suspense fallback={null}>
+        <ChampionPicker
+          activeSlot={activeSlot}
+          draft={state.draft}
+          pool={state.profile.championPool}
+          onPick={handlePickFromSheet}
+          onToggleBan={state.toggleBanChampion}
+          onOpenHud={(championId) => {
+            setActiveSlot(null);
+            state.openMatchHUD(championId);
+          }}
+          onClearSlot={handleClearActiveSlot}
+          onClose={() => setActiveSlot(null)}
+        />
 
-      <PoolDrawer
-        open={poolOpen}
-        pool={state.profile.championPool}
-        initialLane={state.draft.myLane}
-        onToggleChampion={state.togglePoolChampion}
-        onClose={() => setPoolOpen(false)}
-      />
+        <PoolDrawer
+          open={poolOpen}
+          pool={state.profile.championPool}
+          initialLane={state.draft.myLane}
+          onToggleChampion={state.togglePoolChampion}
+          onClose={() => setPoolOpen(false)}
+        />
 
-      <AuthModal
-        open={authOpen}
-        profile={state.profile}
-        onClose={() => setAuthOpen(false)}
-        onDemoSignIn={state.signInDemo}
-        onSignOut={state.signOut}
-      />
+        <AuthModal
+          open={authOpen}
+          profile={state.profile}
+          onClose={() => setAuthOpen(false)}
+          onDemoSignIn={state.signInDemo}
+          onSignOut={state.signOut}
+        />
 
-      <PaywallModal
-        open={paywallOpen}
-        profile={state.profile}
-        isVip={state.isVip}
-        onClose={() => setPaywallOpen(false)}
-        onPaymentApproved={state.grantVipForPlan}
-      />
+        <PaywallModal
+          open={paywallOpen}
+          profile={state.profile}
+          isVip={state.isVip}
+          onClose={() => setPaywallOpen(false)}
+          onPaymentApproved={state.grantVipForPlan}
+        />
 
-      <ReferralModal
-        open={referralOpen}
-        profile={state.profile}
-        onClose={() => setReferralOpen(false)}
-      />
+        <ReferralModal
+          open={referralOpen}
+          profile={state.profile}
+          onClose={() => setReferralOpen(false)}
+        />
 
-      <HistoryModal
-        open={historyOpen}
-        logs={state.matchLogs}
-        onClose={() => setHistoryOpen(false)}
-      />
+        <HistoryModal
+          open={historyOpen}
+          logs={state.matchLogs}
+          onClose={() => setHistoryOpen(false)}
+        />
+      </Suspense>
 
       <AnimatePresence>
         {state.toast && (

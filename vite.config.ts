@@ -64,6 +64,24 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normId = id.replace(/\\/g, '/');
+          if (normId.includes('node_modules')) {
+            if (normId.includes('@supabase')) return 'vendor-supabase';
+            if (normId.includes('framer-motion')) return 'vendor-motion';
+            if (normId.includes('lucide-react') || normId.includes('qrcode')) return 'vendor-ui';
+            if (normId.includes('react')) return 'vendor-react';
+            return 'vendor-misc';
+          }
+          if (normId.includes('src/data/champions.json')) return 'game-roster';
+          if (normId.includes('src/data/')) return 'game-catalog';
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     host: true,

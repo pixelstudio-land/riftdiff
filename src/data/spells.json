@@ -1,0 +1,74 @@
+[
+  {
+    "id": "flash",
+    "name": "Flash",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/flash.png",
+    "cooldown": "150s",
+    "countersThreats": [],
+    "tacticalReason": "Reposicionamento, escape e playmaker"
+  },
+  {
+    "id": "barreira",
+    "name": "Barreira",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/barrier.png",
+    "cooldown": "90s",
+    "countersThreats": ["burst_ad", "burst_ap", "poke"],
+    "tacticalReason": "Escudo imediato contra burst e poke"
+  },
+  {
+    "id": "purificar",
+    "name": "Purificar",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/cleanse.png",
+    "cooldown": "110s",
+    "countersThreats": ["hard_cc"],
+    "tacticalReason": "Limpa CC travado e garante DPS livre"
+  },
+  {
+    "id": "exaustao",
+    "name": "Exaustão",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/exhaust.png",
+    "cooldown": "100s",
+    "countersThreats": ["burst_ad", "dive", "crit_aa"],
+    "tacticalReason": "Corta 35% do burst e slow no assassino"
+  },
+  {
+    "id": "incendiar",
+    "name": "Incendiar",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/ignite.png",
+    "cooldown": "90s",
+    "countersThreats": ["healing"],
+    "tacticalReason": "Pressão de abate + corta-cura 60%"
+  },
+  {
+    "id": "curar",
+    "name": "Curar",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/heal.png",
+    "cooldown": "120s",
+    "countersThreats": ["poke"],
+    "tacticalReason": "Sustain e speed dupla no 2v2"
+  },
+  {
+    "id": "fantasma",
+    "name": "Fantasma",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/ghost.png",
+    "cooldown": "90s",
+    "countersThreats": ["tanks"],
+    "tacticalReason": "Mobilidade contínua e reset de kiting"
+  },
+  {
+    "id": "golpear",
+    "name": "Golpear",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/smite.png",
+    "cooldown": "15s",
+    "countersThreats": [],
+    "tacticalReason": "Controle obrigatório da selva e dragões"
+  },
+  {
+    "id": "teleporte",
+    "name": "Teleporte",
+    "iconUrl": "https://www.wildriftfire.com/images/summoners/teleport.png",
+    "cooldown": "180s",
+    "countersThreats": ["splitpush"],
+    "tacticalReason": "Responde side e chega rápido nos objetivos"
+  }
+]

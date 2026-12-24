@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Boot, Champion, Item, Rune } from '../src/engine/types.ts';
+import type { Boot, Champion, Item, Rune, SummonerSpell } from '../src/engine/types.ts';
 
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 
@@ -12,6 +12,7 @@ const champions = loadJson<Champion[]>('champions.json');
 const items = loadJson<Item[]>('items.json');
 const boots = loadJson<Boot[]>('boots.json');
 const runes = loadJson<Rune[]>('runes.json');
+const spells = loadJson<SummonerSpell[]>('spells.json');
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -20,6 +21,7 @@ const champIds = new Set(champions.map((c) => c.id));
 const itemMap = new Map(items.map((i) => [i.id, i]));
 const bootIds = new Set(boots.map((b) => b.id));
 const runeMap = new Map(runes.map((r) => [r.id, r]));
+const spellIds = new Set(spells.map((s) => s.id));
 
 function checkDuplicates(label: string, list: { id: string }[]) {
   const seen = new Set<string>();
@@ -33,6 +35,7 @@ checkDuplicates('champions', champions);
 checkDuplicates('items', items);
 checkDuplicates('boots', boots);
 checkDuplicates('runes', runes);
+checkDuplicates('spells', spells);
 
 // Forbidden PC LoL errors
 const rawChampText = JSON.stringify(champions).toLowerCase();
@@ -55,6 +58,9 @@ for (const b of boots) {
 }
 for (const r of runes) {
   if (!r.iconUrl?.startsWith('https://')) errors.push(`[runes] iconUrl inválido em "${r.id}"`);
+}
+for (const s of spells) {
+  if (!s.iconUrl?.startsWith('https://')) errors.push(`[spells] iconUrl inválido em "${s.id}"`);
 }
 
 // Validate every champion
@@ -115,6 +121,17 @@ for (const c of champions) {
 
   if (!bootIds.has(c.defaultBoot)) errors.push(`[${c.id}] defaultBoot inválido: "${c.defaultBoot}"`);
 
+  if (!Array.isArray(c.skillOrder) || c.skillOrder.length !== 3) {
+    errors.push(`[${c.id}] skillOrder deve ter 3 habilidades.`);
+  }
+  if (!Array.isArray(c.defaultSpells) || c.defaultSpells.length !== 2) {
+    errors.push(`[${c.id}] defaultSpells deve ter 2 feitiços.`);
+  } else {
+    for (const sp of c.defaultSpells) {
+      if (!spellIds.has(sp)) errors.push(`[${c.id}] defaultSpell inválido: "${sp}"`);
+    }
+  }
+
   // Runes integrity
   const ks = runeMap.get(c.defaultRunes.keystone);
   if (!ks || ks.tree !== 'keystone') errors.push(`[${c.id}] keystone inválida: "${c.defaultRunes.keystone}"`);
@@ -148,7 +165,7 @@ const laneCounts: Record<string, number> = { baron: 0, jungle: 0, mid: 0, dragon
 for (const c of champions) laneCounts[c.primaryLane] = (laneCounts[c.primaryLane] ?? 0) + 1;
 
 console.log('=== RiftDiff Data Validator (Patch 7.3) ===');
-console.log(`Campeões: ${champions.length} | Itens: ${items.length} | Botas: ${boots.length} | Runas: ${runes.length}`);
+console.log(`Campeões: ${champions.length} | Itens: ${items.length} | Botas: ${boots.length} | Runas: ${runes.length} | Feitiços: ${spells.length}`);
 console.log('Distribuição:', laneCounts);
 
 if (warnings.length > 0) {

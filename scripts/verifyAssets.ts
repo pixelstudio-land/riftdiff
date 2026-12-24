@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Boot, Champion, Item, Rune } from '../src/engine/types.ts';
+import type { Boot, Champion, Item, Rune, SummonerSpell } from '../src/engine/types.ts';
 
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 const DDRAGON_VERSION = '16.24.1';
@@ -13,6 +13,7 @@ const champions = loadJson<Champion[]>('champions.json');
 const items = loadJson<Item[]>('items.json');
 const boots = loadJson<Boot[]>('boots.json');
 const runes = loadJson<Rune[]>('runes.json');
+const spells = loadJson<SummonerSpell[]>('spells.json');
 
 interface AssetCheck {
   group: string;
@@ -48,6 +49,9 @@ for (const b of boots) {
 }
 for (const r of runes) {
   checks.push({ group: 'rune', id: r.id, url: r.iconUrl });
+}
+for (const s of spells) {
+  checks.push({ group: 'spell', id: s.id, url: s.iconUrl });
 }
 
 async function checkUrl(
