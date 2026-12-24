@@ -39,7 +39,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 bg-[#08090C]/95 backdrop-blur-sm border-b border-white/[0.07]">
-      <div className="max-w-[1360px] mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div className="max-w-[1360px] mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-2">
         {/* Left: Brand Emblem + Always-Visible Watermark Name */}
         <div className="flex items-center gap-2 shrink-0">
           <div className="w-7 h-7 rounded bg-[#181B22] border border-[#D4A94E]/60 flex items-center justify-center shrink-0">
@@ -47,15 +47,15 @@ export function Header({
               {BRAND.name.slice(0, 1)}
             </span>
           </div>
-          <span className="font-telemetry font-extrabold text-[18px] sm:text-[22px] tracking-wide text-[#F8FAFC] leading-none whitespace-nowrap">
+          <span className="font-telemetry font-extrabold text-[17px] sm:text-[21px] tracking-wide text-[#F8FAFC] leading-none whitespace-nowrap">
             {BRAND.name}
           </span>
         </div>
 
-        {/* Center: 5 Clean Lane Tabs (desktop inline, mobile compact icons) */}
+        {/* Center: 5 Clean Lane Tabs — never clips at any viewport width */}
         <nav
           aria-label="Minha Rota"
-          className="flex items-center gap-0.5 bg-[#111318] p-0.5 sm:p-1 rounded-lg border border-white/[0.06]"
+          className="flex items-center gap-0.5 bg-[#111318] p-0.5 sm:p-1 rounded-lg border border-white/[0.06] shrink-0"
         >
           {LANES_ORDER.map((lane) => {
             const active = draft.myLane === lane;
@@ -65,14 +65,17 @@ export function Header({
                 type="button"
                 onClick={() => onSelectLane(lane)}
                 title={LANE_META[lane].description}
-                className={`flex items-center gap-1.5 px-1.5 sm:px-2.5 py-1.5 rounded-md text-xs font-semibold transition ${
+                className={`flex items-center gap-1.5 px-1.5 sm:px-2 xl:px-2.5 py-1.5 rounded-md text-xs font-semibold transition touch-manipulation ${
                   active
                     ? 'bg-[#F8FAFC] text-[#08090C]'
                     : 'text-slate-400 hover:text-[#F8FAFC] hover:bg-white/[0.05]'
                 }`}
               >
-                <LaneIcon lane={lane} className="w-3.5 h-3.5" />
-                <span className="hidden md:inline">{LANE_META[lane].label}</span>
+                <LaneIcon lane={lane} className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden md:inline xl:hidden font-telemetry tracking-wide">
+                  {LANE_META[lane].short}
+                </span>
+                <span className="hidden xl:inline">{LANE_META[lane].label}</span>
               </button>
             );
           })}

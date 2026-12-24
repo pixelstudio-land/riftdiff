@@ -4,7 +4,7 @@ import {
   ITEM_BY_ID,
   RUNE_BY_ID,
 } from '../data';
-import { analyzeComp } from './compAnalyzer';
+import { analyzeComp, HEAVY_HEALERS } from './compAnalyzer';
 import {
   LANES_ORDER,
   type BuildBranch,
@@ -355,6 +355,133 @@ function chooseRunes(
   };
 }
 
+function buildReactiveGameplan(
+  champ: Champion,
+  draft: DraftState,
+  enemyLaner: Champion | null,
+  analysis: CompAnalysis
+): {
+  reactiveTimeline: Champion['timeline'];
+  reactiveLoseCondition: string;
+  loseConditionTriggeredBy: string[];
+} {
+  if (analysis.enemyCount === 0) {
+    return {
+      reactiveTimeline: champ.timeline,
+      reactiveLoseCondition: champ.loseCondition,
+      loseConditionTriggeredBy: [],
+    };
+  }
+
+  const enemies = LANES_ORDER.map((l) => draft.enemies[l])
+    .filter(Boolean)
+    .map((id) => CHAMPION_BY_ID[id!]!)
+    .filter(Boolean);
+
+  const enemyJgl = draft.enemies.jungle ? CHAMPION_BY_ID[draft.enemies.jungle] ?? null : null;
+  const enemySup = draft.enemies.support ? CHAMPION_BY_ID[draft.enemies.support] ?? null : null;
+  const enemyAdc = draft.enemies.dragon ? CHAMPION_BY_ID[draft.enemies.dragon] ?? null : null;
+
+  const stealthIds = analysis.enemyThreats.stealth.championIds;
+  const assassinIds = enemies.filter((e) => e.combatRole === 'assassin').map((e) => e.id);
+  const ccIds = analysis.enemyThreats.hard_cc.championIds;
+  const diveIds = analysis.enemyThreats.dive.championIds;
+  const burstIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap']);
+  const healIds = analysis.enemyThreats.healing.championIds;
+  const hypercarryIds = enemies
+    .filter((e) => e.provides.includes('hypercarry'))
+    .map((e) => e.id);
+
+  // 1. Nível 1–5 (Lane specific!)
+  let laneLine = champ.timeline.lane;
+  if (enemyLaner) {
+    const specificReason = champ.counterReasons[enemyLaner.id];
+    const duoLabel =
+      draft.myLane === 'dragon' && enemySup
+        ? `${enemyLaner.name}/${enemySup.name}`
+        : draft.myLane === 'support' && enemyAdc
+          ? `${enemyLaner.name}/${enemyAdc.name}`
+          : enemyLaner.name;
+
+    if (specificReason) {
+      laneLine = `Vs ${duoLabel}: ${specificReason.charAt(0).toLowerCase() + specificReason.slice(1)}; use pico do nível 5 pra forçar vantagem.`;
+    } else if (enemyLaner.provides.includes('hypercarry')) {
+      laneLine = `Pressione ${duoLabel} antes de escalar stacks/itens; corte wave ou puna no nível 5 pra não deixar farm livre.`;
+    } else if (enemyLaner.threats.includes('poke')) {
+      laneLine = `Gerencie wave vs poke de ${duoLabel} e guarde troca pro nível 5 sem gastar Flash à toa.`;
+    } else if (enemyLaner.threats.includes('dive') || enemyLaner.threats.includes('hard_cc')) {
+      laneLine = `Respeite distância e CC de ${duoLabel} até o nível 5; só compre all-in após gastar habilidades-chave deles.`;
+    } else if (enemyLaner.threats.includes('healing')) {
+      laneLine = `Troca curta vs ${duoLabel} até cortar a cura no 1º recall; busque pickoff a partir do nível 5.`;
+    }
+  }
+
+  // 2. 1º Objetivo (Jungle + team threats!)
+  let objectiveLine = champ.timeline.objective;
+  const objThreats: string[] = [];
+  if (enemyJgl) objThreats.push(`gank/smite de ${enemyJgl.name}`);
+  if (ccIds.length > 0 && objThreats.length === 0) objThreats.push(`pickoff de ${shortNames(ccIds)}`);
+  if (healIds.length >= 2) objThreats.push(`corta-cura pra ${shortNames(healIds)}`);
+
+  if (objThreats.length > 0) {
+    objectiveLine =
+      champ.combatRole === 'marksman' || champ.combatRole === 'control_mage'
+        ? `Garanta visão de rio contra ${objThreats.join(' e ')} antes de contestar Dragão/Arauto.`
+        : champ.isFrontline || champ.combatRole === 'engage'
+          ? `Controle entrada do rio e trave ${shortNames(hypercarryIds.length ? hypercarryIds : enemies.slice(0, 2).map((e) => e.id))} no 1º objetivo.`
+          : `Jogue pelo tempo do objetivo cobrindo ${objThreats.join(' e ')}.`;
+  }
+
+  // 3. Teamfight (Real enemy targets/threats)
+  let teamfightLine = champ.timeline.teamfight;
+  const dangerFront = diveIds.length > 0 ? diveIds : ccIds.length > 0 ? ccIds : burstIds;
+  if (champ.isSquishy && dangerFront.length > 0) {
+    teamfightLine =
+      champ.combatRole === 'marksman'
+        ? `Posicione atrás da frontline e espere ${shortNames(dangerFront)} gastar combo/CC antes de avançar DPS.`
+        : `Controle distância de ${shortNames(dangerFront)} e foque alvo isolado ou quem tentar entrar.`;
+  } else if ((champ.isFrontline || champ.combatRole === 'engage') && hypercarryIds.length > 0) {
+    teamfightLine = `Negue espaço para ${shortNames(hypercarryIds)} bater livre e proteja os carries na transição.`;
+  }
+
+  // 4. Condição de Derrota (100% grounded on actual enemy draft — NEVER invent invisible assassins!)
+  let reactiveLoseCondition = champ.loseCondition;
+  let loseConditionTriggeredBy: string[] = [];
+
+  if (stealthIds.length > 0 && champ.isSquishy) {
+    loseConditionTriggeredBy = stealthIds.slice(0, 3);
+    reactiveLoseCondition = `Avançar sem Sentinela de Controle ou Flash exposto ao stealth de ${shortNames(stealthIds)}.`;
+  } else if ((assassinIds.length > 0 || diveIds.length > 0) && champ.isSquishy) {
+    const diverPool = assassinIds.length > 0 ? assassinIds : diveIds;
+    loseConditionTriggeredBy = diverPool.slice(0, 3);
+    reactiveLoseCondition = `Ficar isolado fora do peel e tomar dive direto de ${shortNames(diverPool)}.`;
+  } else if (hypercarryIds.length > 0 && ccIds.length > 0) {
+    const combined = Array.from(new Set([...hypercarryIds.slice(0, 2), ...ccIds.slice(0, 2)])).slice(0, 3);
+    loseConditionTriggeredBy = combined;
+    reactiveLoseCondition = `Deixar ${shortNames(hypercarryIds)} escalar grátis e cair no controle de ${shortNames(ccIds)} sem posição.`;
+  } else if (ccIds.length > 0 && burstIds.length > 0) {
+    const combined = Array.from(new Set([...ccIds.slice(0, 2), ...burstIds.slice(0, 2)])).slice(0, 3);
+    loseConditionTriggeredBy = combined;
+    reactiveLoseCondition = `Ser pego no controle de ${shortNames(ccIds)} e explodido pelo burst de ${shortNames(burstIds)}.`;
+  } else if (healIds.length >= 2) {
+    loseConditionTriggeredBy = healIds.slice(0, 3);
+    reactiveLoseCondition = `Forçar lutas longas sem Corta-Cura e deixar ${shortNames(healIds)} sustentarem a fight.`;
+  } else if (enemyLaner) {
+    loseConditionTriggeredBy = [enemyLaner.id];
+    reactiveLoseCondition = `Perder controle de wave cedo e entregar pressão grátis para ${enemyLaner.name}.`;
+  }
+
+  return {
+    reactiveTimeline: {
+      lane: laneLine,
+      objective: objectiveLine,
+      teamfight: teamfightLine,
+    },
+    reactiveLoseCondition,
+    loseConditionTriggeredBy,
+  };
+}
+
 export interface BuildPlanOptions {
   branchOverrideId?: BuildBranchId | null;
   starterOverrideId?: string | null;
@@ -554,8 +681,12 @@ export function buildReactivePlan(
     if (!item) continue;
 
     const inUserLaneIds = triggeredBy.filter((id) => laneThreatSet.has(id));
-    const isSameLaneThreat = inUserLaneIds.length > 0;
-    const focusIds = isSameLaneThreat ? inUserLaneIds : triggeredBy;
+    const heavyInLane = inUserLaneIds.some((id) => HEAVY_HEALERS.has(id));
+    const hasAnyHeavy = triggeredBy.some((id) => HEAVY_HEALERS.has(id));
+    if (item.antiHeal && !hasAnyHeavy && triggeredBy.length < 2) continue;
+
+    const isSameLaneThreat = inUserLaneIds.length > 0 && (item.antiHeal ? heavyInLane : true);
+    const focusIds = inUserLaneIds.length > 0 ? inUserLaneIds : triggeredBy;
 
     const dynamicLabel = item.antiHeal
       ? isSameLaneThreat
@@ -576,6 +707,7 @@ export function buildReactivePlan(
 
   const boot = chooseBoot(champ, enemyLaner, analysis);
   const runes = chooseRunes(champ, enemyLaner, analysis);
+  const gameplan = buildReactiveGameplan(champ, draft, enemyLaner, analysis);
 
   return {
     champion: champ,
@@ -599,5 +731,8 @@ export function buildReactivePlan(
     roleQuestActive,
     blockedPassiveConflicts,
     threatHighlights: analysis.topThreats,
+    reactiveTimeline: gameplan.reactiveTimeline,
+    reactiveLoseCondition: gameplan.reactiveLoseCondition,
+    loseConditionTriggeredBy: gameplan.loseConditionTriggeredBy,
   };
 }

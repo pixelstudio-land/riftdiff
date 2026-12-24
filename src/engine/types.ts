@@ -330,6 +330,9 @@ export interface ReactiveBuild {
   roleQuestActive: boolean;
   blockedPassiveConflicts: string[];
   threatHighlights: ThreatSource[];
+  reactiveTimeline: MatchTimeline;
+  reactiveLoseCondition: string;
+  loseConditionTriggeredBy: string[];
 }
 
 export interface MatchLog {

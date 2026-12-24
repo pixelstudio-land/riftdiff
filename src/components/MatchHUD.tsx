@@ -6,10 +6,13 @@ import {
   ArrowRight,
   CheckCircle2,
   Crown,
+  Flame,
   Gift,
   Lock,
   Plus,
+  Shield,
   ShieldCheck,
+  Swords,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
@@ -78,7 +81,18 @@ export function MatchHUD({
   const [loggedResult, setLoggedResult] = useState<'win' | 'loss' | null>(null);
   const [inspected, setInspected] = useState<InspectedSlot | null>(null);
 
-  const { champion, items, boot, runes, availableBranches, starterChoices, earlyAlerts } = build;
+  const {
+    champion,
+    items,
+    boot,
+    runes,
+    availableBranches,
+    starterChoices,
+    earlyAlerts,
+    reactiveTimeline,
+    reactiveLoseCondition,
+    loseConditionTriggeredBy,
+  } = build;
   const enemyLanerId = draft.enemies[draft.myLane];
   const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] : null;
   const enemyCount = LANES_ORDER.filter((l) => Boolean(draft.enemies[l])).length;
@@ -640,33 +654,67 @@ export function MatchHUD({
             </div>
           </div>
 
-          {/* 15-SECOND TIMELINE + Lose Condition */}
+          {/* 15-SECOND REACTIVE TIMELINE + Reactive Lose Condition */}
           <div className="pro-surface rounded-xl overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06]">
               {[
-                { label: 'Nível 1–5', text: champion.timeline.lane, accent: 'text-[#D4A94E]' },
-                { label: '1º Objetivo', text: champion.timeline.objective, accent: 'text-[#10B981]' },
-                { label: 'Teamfight', text: champion.timeline.teamfight, accent: 'text-[#F8FAFC]' },
-              ].map((col) => (
-                <div key={col.label} className="p-3 space-y-1">
-                  <div
-                    className={`font-telemetry font-extrabold text-sm uppercase tracking-wider ${col.accent}`}
-                  >
-                    {col.label}
+                {
+                  label: 'Nível 1–5',
+                  text: reactiveTimeline.lane,
+                  accent: 'text-[#D4A94E]',
+                  Icon: Swords,
+                },
+                {
+                  label: '1º Objetivo',
+                  text: reactiveTimeline.objective,
+                  accent: 'text-[#10B981]',
+                  Icon: Flame,
+                },
+                {
+                  label: 'Teamfight',
+                  text: reactiveTimeline.teamfight,
+                  accent: 'text-[#F8FAFC]',
+                  Icon: Shield,
+                },
+              ].map((col) => {
+                const ColIcon = col.Icon;
+                return (
+                  <div key={col.label} className="p-3.5 space-y-1.5">
+                    <div
+                      className={`font-telemetry font-extrabold text-sm uppercase tracking-wider flex items-center gap-1.5 ${col.accent}`}
+                    >
+                      <ColIcon className="w-3.5 h-3.5 shrink-0" />
+                      {col.label}
+                    </div>
+                    <p className="text-xs text-slate-300 leading-relaxed">{col.text}</p>
                   </div>
-                  <p className="text-xs text-slate-300 leading-relaxed">{col.text}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
-            <div className="bg-[#F43F5E]/12 border-t border-[#F43F5E]/30 px-3.5 py-2.5 flex items-center gap-2.5">
-              <AlertOctagon className="w-4 h-4 text-[#FB7185] shrink-0" />
-              <div className="text-xs leading-snug">
-                <strong className="text-[#FB7185] uppercase font-telemetry tracking-wide mr-1.5 text-[13px]">
-                  Como você perde essa lane:
-                </strong>
-                <span className="text-[#F8FAFC]">{champion.loseCondition}</span>
+            <div className="bg-[#F43F5E]/12 border-t border-[#F43F5E]/30 px-3.5 py-2.5 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <AlertOctagon className="w-4 h-4 text-[#FB7185] shrink-0" />
+                <div className="text-xs leading-snug">
+                  <strong className="text-[#FB7185] uppercase font-telemetry tracking-wide mr-1.5 text-[13px]">
+                    {enemyCount > 0 ? 'Condição de Derrota:' : 'Como você perde essa lane:'}
+                  </strong>
+                  <span className="text-[#F8FAFC]">{reactiveLoseCondition}</span>
+                </div>
               </div>
+              {loseConditionTriggeredBy.length > 0 && (
+                <div className="flex items-center -space-x-1.5 shrink-0">
+                  {loseConditionTriggeredBy.map((eid) => (
+                    <ChampionAvatar
+                      key={eid}
+                      championId={eid}
+                      size="sm"
+                      ring="danger"
+                      rounded="circle"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 

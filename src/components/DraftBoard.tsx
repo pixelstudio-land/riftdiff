@@ -67,16 +67,33 @@ export function DraftBoard({
                 side === 'allies' ? 'text-[#10B981]' : 'text-[#F43F5E]'
               }`}
             />
-            <span>{LANE_META[lane].short}</span>
+            <span className={isMySlot ? 'text-[#D4A94E]' : isEnemyLane ? 'text-[#FB7185]' : undefined}>
+              {LANE_META[lane].short}
+            </span>
           </div>
 
           {champ ? (
-            <ChampionAvatar
-              champion={champ}
-              size="lg"
-              ring={side === 'allies' ? 'edge' : 'danger'}
-              className="w-10 h-10 sm:w-12 sm:h-12"
-            />
+            <div className="relative">
+              <ChampionAvatar
+                champion={champ}
+                size="lg"
+                ring={side === 'allies' ? (isMySlot ? 'gold' : 'edge') : 'danger'}
+                className="w-10 h-10 sm:w-12 sm:h-12"
+              />
+              {(isMySlot || isEnemyLane || isDuo) && (
+                <span
+                  className={`absolute -bottom-1 left-1/2 -translate-x-1/2 px-1 rounded text-[7px] font-extrabold uppercase tracking-wider leading-tight border ${
+                    isMySlot
+                      ? 'bg-[#D4A94E] text-[#08090C] border-[#08090C]'
+                      : isEnemyLane
+                        ? 'bg-[#F43F5E] text-white border-[#08090C]'
+                        : 'bg-[#10B981] text-[#08090C] border-[#08090C]'
+                  }`}
+                >
+                  {isMySlot ? 'Você' : isEnemyLane ? 'Rival' : 'Duo'}
+                </span>
+              )}
+            </div>
           ) : (
             <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-md border border-dashed border-white/15 bg-[#08090C]/60 flex items-center justify-center text-slate-500">
               <Plus className="w-4 h-4" />

@@ -43,6 +43,26 @@ const ALL_THREATS: ThreatTag[] = [
   'mr_stack',
 ];
 
+export const HEAVY_HEALERS = new Set([
+  'soraka',
+  'yuumi',
+  'aatrox',
+  'dr_mundo',
+  'vladimir',
+  'warwick',
+  'swain',
+  'sona',
+  'nami',
+  'milio',
+  'sylas',
+  'briar',
+  'fiora',
+  'irelia',
+  'olaf',
+  'zac',
+  'kayn',
+]);
+
 export function getSelectedChampions(slots: DraftState['allies']): Champion[] {
   const result: Champion[] = [];
   for (const lane of LANES_ORDER) {
@@ -103,7 +123,8 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
   }
 
   let enemyArmorStackers = 0;
-  let enemyBurstOrStealth = 0;
+  let enemyAssassinsOrDivers = 0;
+  let enemyHeavyHealers = 0;
 
   for (const e of enemies) {
     for (const tag of e.threats) {
@@ -117,11 +138,14 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
       enemyArmorStackers += 1;
     }
     if (
-      e.threats.includes('burst_ad') ||
-      e.threats.includes('burst_ap') ||
-      e.threats.includes('stealth')
+      e.combatRole === 'assassin' ||
+      e.threats.includes('stealth') ||
+      (e.threats.includes('dive') && (e.threats.includes('burst_ad') || e.threats.includes('burst_ap')))
     ) {
-      enemyBurstOrStealth += 1;
+      enemyAssassinsOrDivers += 1;
+    }
+    if (HEAVY_HEALERS.has(e.id)) {
+      enemyHeavyHealers += 1;
     }
   }
 
@@ -131,7 +155,8 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
   const missingFrontline = allies.length >= 2 && frontlineCount === 0;
   const missingEngage = allies.length >= 3 && engageCount === 0;
   const fragileVsAssassin =
-    (squishyCount >= 2 && enemyBurstOrStealth >= 1) || squishyCount >= 3;
+    enemyAssassinsOrDivers >= 1 &&
+    ((squishyCount >= 2 && frontlineCount < 2) || (squishyCount >= 3 && frontlineCount <= 1));
   const healDependent = teamHealingCount >= 2 || healingCount >= 3;
 
   const alerts: CompAlert[] = [];
@@ -168,7 +193,7 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
     });
   }
 
-  if (fragileVsAssassin && enemyBurstOrStealth > 0) {
+  if (fragileVsAssassin) {
     alerts.push({
       id: 'fragile_vs_assassin',
       severity: 'critical',
@@ -185,10 +210,11 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
   }
 
   if (enemyThreats.healing.intensity >= 1) {
+    const needsRush = enemyHeavyHealers >= 2 || (enemyHeavyHealers >= 1 && enemyThreats.healing.intensity >= 2);
     alerts.push({
       id: 'enemy_healing',
-      severity: enemyThreats.healing.intensity >= 2 ? 'critical' : 'info',
-      label: enemyThreats.healing.intensity >= 2 ? 'Anti-cura 800g' : 'Cura inimiga',
+      severity: needsRush ? 'critical' : 'info',
+      label: needsRush ? 'Anti-cura 800g' : 'Cura inimiga',
     });
   }
 

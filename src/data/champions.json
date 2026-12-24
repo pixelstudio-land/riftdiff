@@ -3390,7 +3390,7 @@
       "objective": "Desgasta inimigos no Q antes do Dragão pra tirar contestação.",
       "teamfight": "Fica atrás do tanque e guarda R pra travar quem mergulhar."
     },
-    "loseCondition": "Ficar adiantado sem Flash contra assassino invisível.",
+    "loseCondition": "Ficar avançado sem visão ou Flash exposto contra engage e pickoff.",
     "winRateBase": 49.66,
     "pickRateCN": 4.96,
     "banRateCN": 0.33
@@ -11620,7 +11620,7 @@
       "objective": "Flecha de Cristal (R nível 5) cria pickoff global antes do Dragão.",
       "teamfight": "Aplica lentidão eterna e controla visão do mapa inteiro."
     },
-    "loseCondition": "Andar sem Flash contra assassino invisível ou errar R à queima-roupa.",
+    "loseCondition": "Andar adiantado sem Flash ou errar R à queima-roupa no engage inimigo.",
     "winRateBase": 50.95,
     "pickRateCN": 6.49,
     "banRateCN": 0.17
@@ -19155,7 +19155,7 @@
       "objective": "Pico forte de 2 itens com dano contínuo no Dragão.",
       "teamfight": "Kiting fino na fronteira da fight mantendo distância máxima."
     },
-    "loseCondition": "Ser pega sem escape contra dive/assassino invisível.",
+    "loseCondition": "Ser pega sem escape exposta contra dive e controle rápido.",
     "winRateBase": 50.4,
     "pickRateCN": 8.09,
     "banRateCN": 4.25
@@ -19559,7 +19559,7 @@
       "objective": "Usa R nível 5 pra zonear o corredor inteiro do Dragão/Arauto.",
       "teamfight": "Mantém pressão segura na backline punindo quem entrar no portal."
     },
-    "loseCondition": "Jogar sem visão avançada contra assassino invisível ou engage rápido.",
+    "loseCondition": "Jogar sem visão avançada contra ganks e engage rápido.",
     "winRateBase": 49.54,
     "pickRateCN": 1.04,
     "banRateCN": 4.93
