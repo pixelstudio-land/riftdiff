@@ -1,10 +1,10 @@
-import { Shield, Sparkles, Swords, Zap } from 'lucide-react';
+import { Shield, Swords, Zap } from 'lucide-react';
 import { useState } from 'react';
 
 interface MediaIconProps {
   src: string;
   alt: string;
-  category?: 'item' | 'boot' | 'enchant' | 'rune';
+  category?: 'item' | 'boot' | 'rune';
   className?: string;
   rounded?: 'square' | 'circle';
 }
@@ -22,13 +22,7 @@ export function MediaIcon({
 
   if (failed || !src) {
     const FallbackIcon =
-      category === 'boot'
-        ? Zap
-        : category === 'enchant'
-          ? Sparkles
-          : category === 'rune'
-            ? Shield
-            : Swords;
+      category === 'boot' ? Zap : category === 'rune' ? Shield : Swords;
     return (
       <div
         className={`${className} ${shape} bg-[#181B22] border border-white/10 flex items-center justify-center text-[#D4A94E] shrink-0`}

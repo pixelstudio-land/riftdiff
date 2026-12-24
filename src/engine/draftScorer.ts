@@ -20,16 +20,42 @@ function scoreToGrade(score: number): Tier {
   return 'B';
 }
 
+const VOLATILE_FIRST_PICKS = new Set([
+  'rammus',
+  'malphite',
+  'vayne',
+  'katarina',
+  'kassadin',
+  'kayle',
+  'master_yi',
+  'nasus',
+  'yasuo',
+  'amumu',
+  'blitzcrank',
+  'dr_mundo',
+  'kog_maw',
+  'nilah',
+  'samira',
+  'tryndamere',
+  'yuumi',
+  'teemo',
+  'singed',
+  'zed',
+]);
+
+export type DraftScoreMode = 'auto' | 'first_pick';
+
 export interface RankOptions {
   pool: string[];
   communityStats?: CommunityStatEntry[];
   tab: 'pool' | 'global';
+  mode?: DraftScoreMode;
   limit?: number;
 }
 
 export function rankRecommendations(draft: DraftState, options: RankOptions): Recommendation[] {
   const analysis = analyzeComp(draft);
-  const { pool, communityStats = [], tab, limit = 3 } = options;
+  const { pool, communityStats = [], tab, mode = 'auto', limit = 3 } = options;
 
   // STRICT RULE: Never recommend any champion already picked in ANY slot (ally OR enemy).
   const pickedIds = new Set<string>();
@@ -47,10 +73,19 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
     .map((l) => draft.allies[l])
     .filter(Boolean) as string[];
 
+  const isBlindPick = mode === 'first_pick' || enemyIds.length === 0;
+
   const duoAllyId =
     draft.duoMode && draft.duoLane && draft.duoLane !== draft.myLane
       ? draft.allies[draft.duoLane]
       : null;
+
+  // Meta competitors in user's lane to evaluate First Pick / Blind safety
+  const laneMetaPeers = CHAMPIONS.filter(
+    (c) => c.lanes.includes(draft.myLane) && c.baseMetaScore >= 72
+  )
+    .sort((a, b) => b.baseMetaScore - a.baseMetaScore)
+    .slice(0, 14);
 
   let candidates: Champion[] = CHAMPIONS.filter(
     (c) => c.lanes.includes(draft.myLane) && !pickedIds.has(c.id)
@@ -69,88 +104,118 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
   const scored: Recommendation[] = candidates.map((champ) => {
     const reasons: string[] = [];
 
-    // 1. Direct matchup (35%) — prioritize same lane (or duo bot counterpart for ADC/Sup)
+    // 0. First Pick / Blind Safety calculation (always computed so First Pick mode works anytime)
+    let hardCounters = 0;
+    let softCounters = 0;
+    for (const opp of laneMetaPeers) {
+      if (opp.id === champ.id) continue;
+      const directDisadvantage = champ.counters[opp.id] ?? 0;
+      const oppAdvantage = opp.counters[champ.id] ?? 0;
+      const edge = directDisadvantage !== 0 ? directDisadvantage : -oppAdvantage;
+      if (edge <= -7) hardCounters += 1;
+      else if (edge <= -4) softCounters += 1;
+    }
+
+    const isVolatileBlind = VOLATILE_FIRST_PICKS.has(champ.id);
+    const blindSafetyRaw = clamp(
+      72 -
+        hardCounters * 8.5 -
+        softCounters * 3 -
+        (isVolatileBlind ? 12 : 0) +
+        (champ.lanes.length >= 2 && champ.primaryLane === draft.myLane ? 5 : 0) +
+        (champ.provides.includes('waveclear') ? 5 : 0) +
+        (champ.provides.includes('anti_dive') || champ.provides.includes('peel') ? 6 : 0) +
+        (champ.isFrontline || champ.range === 'ranged' ? 4 : 0) -
+        (champ.difficulty === 3 && hardCounters >= 2 ? 6 : 0),
+      25,
+      97
+    );
+
+    // 1. Direct matchup (35% in Adaptive mode)
     let matchupRaw = 55;
     let laneCounterTag: { name: string; value: number } | null = null;
     let diveResponseTag: { name: string; value: number } | null = null;
 
-    if (enemyLaner) {
-      const directVal = champ.counters[enemyLaner.id] ?? 0;
-      const reverseVal = -(enemyLaner.counters[champ.id] ?? 0);
-      const laneEdge =
-        directVal !== 0 ? directVal * 0.75 + reverseVal * 0.25 : reverseVal * 0.8;
-      matchupRaw = clamp(55 + laneEdge * 2.6, 15, 98);
-      if (laneEdge >= 4) {
-        laneCounterTag = { name: enemyLaner.name, value: laneEdge };
+    if (!isBlindPick) {
+      if (enemyLaner) {
+        const directVal = champ.counters[enemyLaner.id] ?? 0;
+        const reverseVal = -(enemyLaner.counters[champ.id] ?? 0);
+        const laneEdge =
+          directVal !== 0 ? directVal * 0.75 + reverseVal * 0.25 : reverseVal * 0.8;
+        matchupRaw = clamp(55 + laneEdge * 2.6, 15, 98);
+        if (laneEdge >= 4) {
+          laneCounterTag = { name: enemyLaner.name, value: laneEdge };
+        }
+      } else if (draft.myLane === 'dragon' || draft.myLane === 'support') {
+        const altLane = draft.myLane === 'dragon' ? 'support' : 'dragon';
+        const oppDuo = draft.enemies[altLane] ? CHAMPION_BY_ID[draft.enemies[altLane]!] : null;
+        if (oppDuo) {
+          const edge = champ.counters[oppDuo.id] ?? -(oppDuo.counters[champ.id] ?? 0);
+          matchupRaw = clamp(55 + edge * 1.9, 25, 92);
+          if (edge >= 5) {
+            laneCounterTag = { name: oppDuo.name, value: edge };
+          }
+        }
       }
-    } else if (draft.myLane === 'dragon' || draft.myLane === 'support') {
-      const altLane = draft.myLane === 'dragon' ? 'support' : 'dragon';
-      const oppDuo = draft.enemies[altLane] ? CHAMPION_BY_ID[draft.enemies[altLane]!] : null;
-      if (oppDuo) {
-        const edge = champ.counters[oppDuo.id] ?? -(oppDuo.counters[champ.id] ?? 0);
-        matchupRaw = clamp(55 + edge * 1.9, 25, 92);
-        if (edge >= 5) {
-          laneCounterTag = { name: oppDuo.name, value: edge };
+
+      if (!laneCounterTag && (draft.myLane === 'dragon' || draft.myLane === 'support')) {
+        const altLane = draft.myLane === 'dragon' ? 'support' : 'dragon';
+        const oppDuo = draft.enemies[altLane] ? CHAMPION_BY_ID[draft.enemies[altLane]!] : null;
+        if (oppDuo) {
+          const edge = champ.counters[oppDuo.id] ?? -(oppDuo.counters[champ.id] ?? 0);
+          if (edge >= 6) {
+            laneCounterTag = { name: oppDuo.name, value: edge };
+          }
         }
       }
     }
 
-    // Check opposing duo laner counter tag too for botlane when primary laner isn't countered strongly
-    if (!laneCounterTag && (draft.myLane === 'dragon' || draft.myLane === 'support')) {
-      const altLane = draft.myLane === 'dragon' ? 'support' : 'dragon';
-      const oppDuo = draft.enemies[altLane] ? CHAMPION_BY_ID[draft.enemies[altLane]!] : null;
-      if (oppDuo) {
-        const edge = champ.counters[oppDuo.id] ?? -(oppDuo.counters[champ.id] ?? 0);
-        if (edge >= 6) {
-          laneCounterTag = { name: oppDuo.name, value: edge };
+    // 2. Enemy threat response (25% in Adaptive mode)
+    let threatScore = isBlindPick ? blindSafetyRaw : 52;
+    if (!isBlindPick) {
+      for (const eId of enemyIds) {
+        const enemy = CHAMPION_BY_ID[eId];
+        if (!enemy) continue;
+        if (eId !== enemyLanerId) {
+          const edge = champ.counters[eId] ?? -(enemy.counters[champ.id] ?? 0) * 0.6;
+          threatScore += edge * 1.05;
+          const isAssassinOrDiveThreat =
+            enemy.combatRole === 'assassin' ||
+            enemy.threats.includes('stealth') ||
+            (enemy.threats.includes('dive') && enemy.primaryLane === 'jungle');
+          if (isAssassinOrDiveThreat && edge >= 7 && (!diveResponseTag || edge > diveResponseTag.value)) {
+            diveResponseTag = { name: enemy.name, value: edge };
+          }
         }
       }
-    }
 
-    // 2. Enemy threat response (25%) — score all enemies, but only surface tag for assassin/dive/stealth threats
-    let threatScore = 52;
-    for (const eId of enemyIds) {
-      const enemy = CHAMPION_BY_ID[eId];
-      if (!enemy) continue;
-      if (eId !== enemyLanerId) {
-        const edge = champ.counters[eId] ?? -(enemy.counters[champ.id] ?? 0) * 0.6;
-        threatScore += edge * 1.05;
-        const isAssassinOrDiveThreat =
-          enemy.combatRole === 'assassin' ||
-          enemy.threats.includes('stealth') ||
-          (enemy.threats.includes('dive') && enemy.primaryLane === 'jungle');
-        if (isAssassinOrDiveThreat && edge >= 7 && (!diveResponseTag || edge > diveResponseTag.value)) {
-          diveResponseTag = { name: enemy.name, value: edge };
+      if (analysis.enemyThreats.dive.intensity > 0 || analysis.enemyThreats.stealth.intensity > 0) {
+        if (champ.provides.includes('anti_dive')) threatScore += 10;
+        if (champ.provides.includes('peel')) threatScore += 8;
+        if (champ.isFrontline) threatScore += 5;
+        if (
+          champ.isSquishy &&
+          !champ.provides.includes('anti_dive') &&
+          !champ.provides.includes('peel')
+        ) {
+          threatScore -= 6;
         }
       }
+      if (analysis.enemyThreats.tanks.intensity >= 2) {
+        if (['fiora', 'viego', 'kaisa', 'aatrox', 'sett', 'varus', 'vayne'].includes(champ.id)) {
+          threatScore += 9;
+        }
+      }
+      if (analysis.enemyThreats.poke.intensity >= 2) {
+        if (champ.provides.includes('healing') || champ.provides.includes('engage')) threatScore += 7;
+      }
+      if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
+        threatScore += 11;
+      }
+      threatScore = clamp(threatScore, 15, 98);
     }
 
-    if (analysis.enemyThreats.dive.intensity > 0 || analysis.enemyThreats.stealth.intensity > 0) {
-      if (champ.provides.includes('anti_dive')) threatScore += 10;
-      if (champ.provides.includes('peel')) threatScore += 8;
-      if (champ.isFrontline) threatScore += 5;
-      if (
-        champ.isSquishy &&
-        !champ.provides.includes('anti_dive') &&
-        !champ.provides.includes('peel')
-      ) {
-        threatScore -= 6;
-      }
-    }
-    if (analysis.enemyThreats.tanks.intensity >= 2) {
-      if (['fiora', 'viego', 'kaisa', 'aatrox', 'sett', 'varus'].includes(champ.id)) {
-        threatScore += 9;
-      }
-    }
-    if (analysis.enemyThreats.poke.intensity >= 2) {
-      if (champ.provides.includes('healing') || champ.provides.includes('engage')) threatScore += 7;
-    }
-    if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
-      threatScore += 11;
-    }
-    threatScore = clamp(threatScore, 15, 98);
-
-    // 3. Meta base + Community WR blend (20%)
+    // 3. Meta base + CN/Community WR blend (20% adaptive, 30% First Pick)
     const champMatches = communityStats.filter((s) => s.championId === champ.id);
     const totalGames = champMatches.reduce((acc, s) => acc + s.total, 0);
     const totalWins = champMatches.reduce((acc, s) => acc + s.wins, 0);
@@ -168,17 +233,16 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
       communityMatches = totalGames;
     }
 
-    let metaAndWR = champ.baseMetaScore;
+    const pickRateBonus = champ.pickRateCN ? Math.min(7, champ.pickRateCN * 0.45) : 0;
+    let metaAndWR = clamp(champ.baseMetaScore + (isBlindPick ? pickRateBonus : 0), 25, 99);
     if (communityWR !== null && communityMatches > 0) {
-      // Anchor at CN winRateBase (when available) or derived meta anchor
-      const anchorWR =
-        champ.winRateBase ?? 45 + (champ.baseMetaScore - 70) * 0.45;
+      const anchorWR = champ.winRateBase ?? 45 + (champ.baseMetaScore - 70) * 0.45;
       const weight = communityMatches / (communityMatches + 8);
       const blendedWR = anchorWR * (1 - weight) + communityWR * weight;
       metaAndWR = clamp(50 + (blendedWR - 50) * 3.1 + (champ.baseMetaScore - 75) * 0.5, 25, 99);
     }
 
-    // 4. Ally comp hole coverage (10%)
+    // 4. Ally comp hole coverage
     let coverageScore = 50;
     const coverageReasons: string[] = [];
 
@@ -210,7 +274,7 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
     }
     coverageScore = clamp(coverageScore, 20, 100);
 
-    // 5. Synergy with Duo / allies (10%)
+    // 5. Synergy with Duo / allies
     let synergyScore = 50;
     let bestSynergy: { name: string; value: number } | null = null;
 
@@ -228,57 +292,91 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
     }
     synergyScore = clamp(synergyScore, 30, 100);
 
-    const primaryBonus = champ.primaryLane === draft.myLane ? 2.5 : 0;
+    const primaryBonus = isBlindPick
+      ? champ.primaryLane === draft.myLane
+        ? 6
+        : -6
+      : champ.primaryLane === draft.myLane
+        ? 2.5
+        : 0;
 
-    const totalScore = clamp(
-      matchupRaw * 0.35 +
-        threatScore * 0.25 +
-        metaAndWR * 0.2 +
-        coverageScore * 0.1 +
-        synergyScore * 0.1 +
-        primaryBonus,
-      0,
-      99
-    );
+    const totalScore = isBlindPick
+      ? clamp(
+          blindSafetyRaw * 0.42 +
+            metaAndWR * 0.3 +
+            coverageScore * 0.14 +
+            synergyScore * 0.14 +
+            primaryBonus,
+          0,
+          99
+        )
+      : clamp(
+          matchupRaw * 0.35 +
+            threatScore * 0.25 +
+            metaAndWR * 0.2 +
+            coverageScore * 0.1 +
+            synergyScore * 0.1 +
+            primaryBonus,
+          0,
+          99
+        );
 
-    // Tag priority: (1) own-lane matchup OR assassin/dive response, (2) team/Duo synergy, (3) comp hole
-    if (laneCounterTag) {
-      reasons.push(`Anula ${laneCounterTag.name}`);
-    } else if (diveResponseTag) {
-      reasons.push(`Segura ${diveResponseTag.name}`);
-    } else if (
-      (analysis.enemyThreats.dive.intensity > 0 || analysis.enemyThreats.stealth.intensity > 0) &&
-      (champ.provides.includes('anti_dive') || champ.provides.includes('peel'))
-    ) {
-      reasons.push('Anti-dive seguro');
-    }
+    if (isBlindPick) {
+      if (hardCounters === 0) reasons.push('Blind seguro');
+      else if (hardCounters === 1) reasons.push('Poucos counters');
+      else if (champ.provides.includes('waveclear')) reasons.push('Waveclear seguro');
+      else reasons.push('Padrão meta');
 
-    if (bestSynergy && reasons.length < 2) {
-      reasons.push(`Sinergia c/ ${bestSynergy.name}`);
-    }
-    if (coverageReasons.length > 0 && reasons.length < 2) {
-      reasons.push(coverageReasons[0]);
-    }
-    if (reasons.length < 2) {
-      if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
-        reasons.push('Corta cura nativo');
-      } else if (champ.combatRole === 'skirmisher') {
-        reasons.push('Duelista melee forte');
-      } else if (champ.provides.includes('engage')) {
-        reasons.push('Engage no nível 5');
-      } else if (champ.provides.includes('anti_dive')) {
-        reasons.push('Anti-dive seguro');
-      } else if (champ.tier === 'S+') {
-        reasons.push('Tier S+ no meta');
+      if (bestSynergy) {
+        reasons.push(`Sinergia c/ ${bestSynergy.name}`);
+      } else if (coverageReasons.length > 0) {
+        reasons.push(coverageReasons[0]);
+      } else if (champ.lanes.length >= 2) {
+        reasons.push(`Flex ${champ.lanes.length} rotas`);
+      } else if (champ.provides.includes('anti_dive') || champ.provides.includes('peel')) {
+        reasons.push('Escape / Anti-dive');
+      } else if (champ.tier === 'S+' || champ.tier === 'S') {
+        reasons.push(`Tier ${champ.tier} CN`);
       }
-    }
-    if (reasons.length < 2) {
-      if (champ.provides.includes('shields')) reasons.push('Escudo e peel');
-      else if (champ.provides.includes('cc')) reasons.push('Controle de grupo');
-      else if (champ.provides.includes('hypercarry')) reasons.push('Escala no late');
-      else if (champ.provides.includes('burst')) reasons.push('Burst alto');
-      else if (champ.provides.includes('poke')) reasons.push('Pressão de poke');
-      else reasons.push(`Tier ${champ.tier} sólido`);
+    } else {
+      if (laneCounterTag) {
+        reasons.push(`Anula ${laneCounterTag.name}`);
+      } else if (diveResponseTag) {
+        reasons.push(`Segura ${diveResponseTag.name}`);
+      } else if (
+        (analysis.enemyThreats.dive.intensity > 0 || analysis.enemyThreats.stealth.intensity > 0) &&
+        (champ.provides.includes('anti_dive') || champ.provides.includes('peel'))
+      ) {
+        reasons.push('Anti-dive seguro');
+      }
+
+      if (bestSynergy && reasons.length < 2) {
+        reasons.push(`Sinergia c/ ${bestSynergy.name}`);
+      }
+      if (coverageReasons.length > 0 && reasons.length < 2) {
+        reasons.push(coverageReasons[0]);
+      }
+      if (reasons.length < 2) {
+        if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
+          reasons.push('Corta cura nativo');
+        } else if (champ.combatRole === 'skirmisher') {
+          reasons.push('Duelista melee forte');
+        } else if (champ.provides.includes('engage')) {
+          reasons.push('Engage no nível 5');
+        } else if (champ.provides.includes('anti_dive')) {
+          reasons.push('Anti-dive seguro');
+        } else if (champ.tier === 'S+') {
+          reasons.push('Tier S+ no meta');
+        }
+      }
+      if (reasons.length < 2) {
+        if (champ.provides.includes('shields')) reasons.push('Escudo e peel');
+        else if (champ.provides.includes('cc')) reasons.push('Controle de grupo');
+        else if (champ.provides.includes('hypercarry')) reasons.push('Escala no late');
+        else if (champ.provides.includes('burst')) reasons.push('Burst alto');
+        else if (champ.provides.includes('poke')) reasons.push('Pressão de poke');
+        else reasons.push(`Tier ${champ.tier} sólido`);
+      }
     }
 
     const advantageIndex = Math.round(clamp(44 + (totalScore - 42) * 0.56, 44, 72));
@@ -289,11 +387,13 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
       advantageIndex,
       grade: scoreToGrade(totalScore),
       inPool: poolSet.has(champ.id),
+      isBlindPick,
+      blindSafety: Math.round(blindSafetyRaw),
       reasons: reasons.slice(0, 2),
       communityWR: communityWR !== null ? Math.round(communityWR) : null,
       communityMatches,
       breakdown: {
-        matchup: Math.round(matchupRaw),
+        matchup: Math.round(isBlindPick ? blindSafetyRaw : matchupRaw),
         threatResponse: Math.round(threatScore),
         metaAndWR: Math.round(metaAndWR),
         compCoverage: Math.round(coverageScore),

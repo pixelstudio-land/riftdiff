@@ -12,13 +12,14 @@ export type CombatRole =
   | 'engage';
 
 export type PassiveGroup =
+  | 'active'
   | 'lifeline'
   | 'spellblade'
   | 'last_whisper'
   | 'grievous'
-  | 'energized'
   | 'hydra'
-  | 'quicksilver';
+  | 'tear'
+  | 'support_quest';
 
 export type Tier = 'S+' | 'S' | 'A' | 'B';
 
@@ -63,7 +64,7 @@ export type ItemCategory =
   | 'support'
   | 'component';
 
-export type RuneTree = 'domination' | 'precision' | 'resolve' | 'inspiration';
+export type RuneTree = 'domination' | 'precision' | 'resolve' | 'sorcery';
 
 export type BuildBranchId =
   | 'standard'
@@ -85,6 +86,7 @@ export interface Item {
   passiveGroup?: PassiveGroup;
   countersThreats: ThreatTag[];
   tacticalReason: string;
+  isActive?: boolean;
   antiHeal?: boolean;
   antiShield?: boolean;
   armorPen?: boolean;
@@ -100,18 +102,10 @@ export interface Boot {
   goldCost: number;
   countersThreats: ThreatTag[];
   tacticalReason: string;
-}
-
-export interface Enchant {
-  id: string;
-  name: string;
-  iconUrl: string;
-  activeCooldown: string;
-  goldCost: number;
-  passiveGroup?: PassiveGroup;
-  countersThreats: ThreatTag[];
-  recommendedFor: CombatRole[];
-  tacticalReason: string;
+  tier3Name: string;
+  tier3IconUrl: string;
+  tier3GoldCost: number;
+  tier3Summary: string;
 }
 
 export interface Rune {
@@ -202,7 +196,6 @@ export interface Champion {
   synergyReasons: Record<string, string>;
   buildTree: BuildTree;
   defaultBoot: string;
-  defaultEnchant: string;
   defaultRunes: RuneLoadout;
   timeline: MatchTimeline;
   loseCondition: string;
@@ -277,6 +270,8 @@ export interface Recommendation {
   advantageIndex: number;
   grade: Tier;
   inPool: boolean;
+  isBlindPick: boolean;
+  blindSafety: number;
   reasons: string[];
   communityWR: number | null;
   communityMatches: number;
@@ -307,13 +302,6 @@ export interface ReactiveBootChoice {
   isAdapted: boolean;
 }
 
-export interface ReactiveEnchantChoice {
-  enchant: Enchant;
-  reason: string;
-  triggeredBy: string[];
-  isAdapted: boolean;
-}
-
 export interface ReactiveRuneChoice {
   keystone: Rune;
   primaryTree: RuneTree;
@@ -333,7 +321,6 @@ export interface ReactiveBuild {
   champion: Champion;
   items: ReactiveItemSlot[];
   boot: ReactiveBootChoice;
-  enchant: ReactiveEnchantChoice;
   runes: ReactiveRuneChoice;
   selectedBranchId: BuildBranchId;
   autoBranchId: BuildBranchId;
@@ -413,5 +400,5 @@ export const RUNE_TREE_LABELS: Record<RuneTree, string> = {
   domination: 'Dominação',
   precision: 'Precisão',
   resolve: 'Determinação',
-  inspiration: 'Inspiração',
+  sorcery: 'Feitiçaria',
 };

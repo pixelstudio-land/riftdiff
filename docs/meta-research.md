@@ -75,3 +75,18 @@ Ao acumular **1.000 pontos de missão** em ações da rota atribuída (farm, pla
 - **Mídia de campeão exclusivo Wild Rift**: `Norra` (`10166`) utiliza `avatarUrl` e `splashUrl` oficiais do CDN da Tencent (`game.gtimg.cn`); os outros 143 campeões usam Riot Data Dragon `16.24.1` (PT-BR).
 - **Distribuição por rota principal**: Barão `31` · Selva `30` · Meio `37` · Dragão `23` · Suporte `23`.
 
+---
+
+## 5. Atualização Completa para o Patch 7.3 Real (Dezembro 2026)
+
+Após cruzar os arquivos oficiais da Tencent de **03/12/2026** (`equip.js` e `rune.js` v7.3) com os 144 guias ativos do **WildRiftFire Patch 7.3i**, todo o catálogo foi alinhado ao jogo ao vivo:
+
+- **Botas Tier 3 + Itens Ativos Independentes (Patch 7.2 → 7.3)**:
+  - As **7 botas** (`boots.json`) agora evoluem aos **10 minutos para Botas Noxianas Tier 3** (*Botas Blindadas Noxianas*, *Esmagador Acorrentado*, *Lucidez Escarlate*, *Botas da Psicomancia*, *Botas Imortais*, *Grevas de Canhão*, *Quebra-Armadura*).
+  - Os antigos encantamentos migraram para **11 Itens Ativos independentes** em `items.json` (`Ampulheta de Zhonya`, `Força do Vendaval`, `Quebrapassos`, `Hemodrenário`, `Cimitarra Mercurial`, `Placa Gargolítica`, `Protocinturão Hextec`, `Medalhão dos Solari`, `Redenção`, `Hino Bélico de Shurelya`, `Bênção de Mikael`) protegidos por `passiveGroup: "active"` (máximo de 1 ativo por build).
+- **Novos Itens & Runas Patch 7.3**:
+  - Catálogo expandido para **111 itens** (incluindo `Flechatroz de Yun Tal`, `Hexópticos C44`, `Virolas Caça-Demônios`, `Tocha de Fogo Negro`, `Ímpeto Tempestuoso`, `Crepúsculo e Alvorada`, `Florescer Sombrio`, `Diadema das Canções`, `Ecos de Helia`, `Resplendor Vazio`, `Desespero Eterno`, `Cota de Sangue do Suserano`, `Virtude Radiante`, `Manto da 12ª Hora`, `Maldição do Sangue`, `Eclipse`, `Céu Dividido`, `Mata-Cráquens`) e **51 runas** nas 4 árvores oficiais (`Precisão`, `Dominação`, `Determinação`, `Feitiçaria` + **13 Runas Essenciais** incluindo `Empoderamento`, `Colheita Sombria`, `Ímpeto Gradual`, `Soberano Glacial`, `Guardião`).
+- **Modo First Pick (Blind) + Transparência de Telemetria**:
+  - `draftScorer.ts` agora avalia `blindSafety` (ausência de hard counters, flex multi-rota, waveclear/anti-dive/peel e presença no meta CN) quando `enemyCount === 0` ou o usuário ativa o toggle **`First Pick`**.
+  - Cards exibem rótulo explícito (`Blind Safe` / `Vantagem`) sob a porcentagem e **`WR Meta`** real do servidor CN junto ao arquétipo.
+

@@ -5,8 +5,10 @@
     "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3123.png",
     "category": "component",
     "goldCost": 800,
-    "countersThreats": ["healing"],
-    "tacticalReason": "Corta cura cedo no 1º recall",
+    "countersThreats": [
+      "healing"
+    ],
+    "tacticalReason": "Corta-cura cedo AD",
     "antiHeal": true,
     "isComponent": true
   },
@@ -16,8 +18,10 @@
     "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3916.png",
     "category": "component",
     "goldCost": 800,
-    "countersThreats": ["healing"],
-    "tacticalReason": "Corta cura AP no 1º recall",
+    "countersThreats": [
+      "healing"
+    ],
+    "tacticalReason": "Corta-cura cedo AP",
     "antiHeal": true,
     "isComponent": true
   },
@@ -26,428 +30,610 @@
     "name": "Colete Espinhoso",
     "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3076.png",
     "category": "component",
-    "goldCost": 800,
-    "countersThreats": ["healing", "crit_aa"],
-    "tacticalReason": "Corta cura no 1º recall (Tank)",
+    "goldCost": 1000,
+    "countersThreats": [
+      "healing",
+      "crit_aa"
+    ],
+    "tacticalReason": "Armadura + corta-cura cedo",
     "antiHeal": true,
     "isComponent": true
   },
   {
-    "id": "mata_craquens",
-    "name": "Mata-Cráquens",
-    "iconUrl": "https://www.wildriftfire.com/images/items/kraken-slayer.png",
+    "id": "espada_do_rei_destruido",
+    "name": "Espada do Rei Destruído",
+    "iconUrl": "https://www.wildriftfire.com/images/items/blade-of-the-ruined-king.png",
     "category": "ad_onhit",
     "goldCost": 3100,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Pico 1º item em troca estendida"
-  },
-  {
-    "id": "faca_de_statikk",
-    "name": "Faca de Statikk",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3087.png",
-    "category": "ad_onhit",
-    "goldCost": 2900,
-    "passiveGroup": "energized",
-    "countersThreats": [],
-    "tacticalReason": "Waveclear rápido + dano híbrido on-hit"
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Derrete % HP de frontline"
   },
   {
     "id": "lamina_da_furia_de_guinsoo",
     "name": "Lâmina da Fúria de Guinsoo",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3124.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/guinsoos-rageblade.png",
     "category": "ad_onhit",
-    "goldCost": 3100,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Duplica efeitos on-hit no 3º golpe"
+    "goldCost": 3000,
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Duplica efeitos on-hit"
   },
   {
     "id": "terminus",
     "name": "Terminus",
     "iconUrl": "https://www.wildriftfire.com/images/items/terminus.png",
     "category": "ad_onhit",
-    "goldCost": 3200,
-    "countersThreats": ["tanks", "armor_stack", "mr_stack"],
-    "tacticalReason": "Pen. híbrida e defesa vs frontline",
+    "goldCost": 3000,
+    "countersThreats": [
+      "tanks",
+      "armor_stack",
+      "mr_stack"
+    ],
+    "tacticalReason": "Penetração dupla + defesas",
     "armorPen": true,
     "magicPen": true
+  },
+  {
+    "id": "mata_craquens",
+    "name": "Mata-Cráquens",
+    "iconUrl": "https://www.wildriftfire.com/images/items/kraken-slayer.png",
+    "category": "ad_onhit",
+    "goldCost": 2900,
+    "countersThreats": [
+      "tanks",
+      "armor_stack"
+    ],
+    "tacticalReason": "Dano verdadeiro no 3º hit"
+  },
+  {
+    "id": "faca_de_statikk",
+    "name": "Faca de Statikk",
+    "iconUrl": "https://www.wildriftfire.com/images/items/statikk-shiv.png",
+    "category": "ad_crit",
+    "goldCost": 2900,
+    "countersThreats": [],
+    "tacticalReason": "Waveclear rápido e burst mágico"
+  },
+  {
+    "id": "limite_da_razao",
+    "name": "Limite da Razão",
+    "iconUrl": "https://www.wildriftfire.com/images/items/wits-end.png",
+    "category": "ad_onhit",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ap",
+      "mr_stack"
+    ],
+    "tacticalReason": "Vel. ataque + MR anti-AP"
+  },
+  {
+    "id": "furacao_de_runaan",
+    "name": "Furacão de Runaan",
+    "iconUrl": "https://www.wildriftfire.com/images/items/runaans-hurricane.png",
+    "category": "ad_onhit",
+    "goldCost": 2650,
+    "countersThreats": [],
+    "tacticalReason": "Multiplica DPS em teamfight"
+  },
+  {
+    "id": "forca_da_trindade",
+    "name": "Força da Trindade",
+    "iconUrl": "https://www.wildriftfire.com/images/items/trinity-force.png",
+    "category": "ad_bruiser",
+    "goldCost": 3333,
+    "passiveGroup": "spellblade",
+    "countersThreats": [],
+    "tacticalReason": "Pico completo de Fulgor e tempo"
+  },
+  {
+    "id": "ruptor_divino",
+    "name": "Ruptor Divino",
+    "iconUrl": "https://www.wildriftfire.com/images/items/divine-sunderer.png",
+    "category": "ad_bruiser",
+    "goldCost": 3300,
+    "passiveGroup": "spellblade",
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Dreno % HP vs tanques"
+  },
+  {
+    "id": "eclipse",
+    "name": "Eclipse",
+    "iconUrl": "https://www.wildriftfire.com/images/items/eclipse.png",
+    "category": "ad_bruiser",
+    "goldCost": 2900,
+    "countersThreats": [
+      "tanks",
+      "burst_ad"
+    ],
+    "tacticalReason": "Escudo rápido e dano % HP"
   },
   {
     "id": "ceu_dividido",
     "name": "Céu Dividido",
     "iconUrl": "https://www.wildriftfire.com/images/items/sundered-sky.png",
     "category": "ad_bruiser",
-    "goldCost": 3100,
-    "countersThreats": [],
-    "tacticalReason": "Crítico garantido e cura na troca"
+    "goldCost": 2900,
+    "countersThreats": [
+      "dive",
+      "burst_ad"
+    ],
+    "tacticalReason": "Crítico + cura no 1º golpe"
+  },
+  {
+    "id": "cutelo_negro",
+    "name": "Cutelo Negro",
+    "iconUrl": "https://www.wildriftfire.com/images/items/black-cleaver.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "countersThreats": [
+      "armor_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Retira armadura pro time todo",
+    "armorPen": true
   },
   {
     "id": "lanca_de_shojin",
     "name": "Lança de Shojin",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3161.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/spear-of-shojin.png",
     "category": "ad_bruiser",
     "goldCost": 3100,
     "countersThreats": [],
-    "tacticalReason": "Mais rotações e dano de skill"
+    "tacticalReason": "Aceleração absurda em lutas"
+  },
+  {
+    "id": "danca_da_morte",
+    "name": "Dança da Morte",
+    "iconUrl": "https://www.wildriftfire.com/images/items/deaths-dance.png",
+    "category": "ad_bruiser",
+    "goldCost": 3300,
+    "countersThreats": [
+      "burst_ad",
+      "dive"
+    ],
+    "tacticalReason": "Atasa burst físico na briga"
+  },
+  {
+    "id": "sinal_de_sterak",
+    "name": "Sinal de Sterak",
+    "iconUrl": "https://www.wildriftfire.com/images/items/steraks-gage.png",
+    "category": "ad_bruiser",
+    "goldCost": 3200,
+    "passiveGroup": "lifeline",
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap",
+      "hard_cc"
+    ],
+    "tacticalReason": "Escudo gigante + tenacidade"
+  },
+  {
+    "id": "mandibula_de_malmortius",
+    "name": "Mandíbula de Malmortius",
+    "iconUrl": "https://www.wildriftfire.com/images/items/maw-of-malmortius.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "passiveGroup": "lifeline",
+    "countersThreats": [
+      "burst_ap"
+    ],
+    "tacticalReason": "Escudo anti-AP + vamp mágico"
+  },
+  {
+    "id": "quebracascos",
+    "name": "Quebracascos",
+    "iconUrl": "https://www.wildriftfire.com/images/items/hullbreaker.png",
+    "category": "ad_bruiser",
+    "goldCost": 3100,
+    "countersThreats": [
+      "splitpush"
+    ],
+    "tacticalReason": "Destrói torres e side isolada"
+  },
+  {
+    "id": "hidra_titanica",
+    "name": "Hidra Titânica",
+    "iconUrl": "https://www.wildriftfire.com/images/items/titanic-hydra.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "passiveGroup": "hydra",
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Converte HP alto em dano e clear"
+  },
+  {
+    "id": "cota_de_sangue_do_suserano",
+    "name": "Cota de Sangue do Suserano",
+    "iconUrl": "https://www.wildriftfire.com/images/items/overlords-bloodmail.png",
+    "category": "ad_bruiser",
+    "goldCost": 3200,
+    "countersThreats": [],
+    "tacticalReason": "Converte HP bônus em AD massivo"
+  },
+  {
+    "id": "espada_serrilhada_quimiopunk",
+    "name": "Serrespada Quimiopunk",
+    "iconUrl": "https://www.wildriftfire.com/images/items/chempunk-chainsword.png",
+    "category": "ad_bruiser",
+    "goldCost": 2800,
+    "passiveGroup": "grievous",
+    "countersThreats": [
+      "healing"
+    ],
+    "tacticalReason": "Corta-cura AD com HP extra",
+    "antiHeal": true
+  },
+  {
+    "id": "placa_hextec",
+    "name": "Placa Hextec Experimental",
+    "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_zlgb.png",
+    "category": "ad_bruiser",
+    "goldCost": 3000,
+    "countersThreats": [],
+    "tacticalReason": "Vel. ataque e move após ultar"
+  },
+  {
+    "id": "manamune",
+    "name": "Manamune / Muramana",
+    "iconUrl": "https://www.wildriftfire.com/images/items/muramana.png",
+    "category": "ad_crit",
+    "goldCost": 2900,
+    "passiveGroup": "tear",
+    "countersThreats": [],
+    "tacticalReason": "Explode dano de skills com mana"
+  },
+  {
+    "id": "gume_do_infinito",
+    "name": "Gume do Infinito",
+    "iconUrl": "https://www.wildriftfire.com/images/items/infinity-edge.png",
+    "category": "ad_crit",
+    "goldCost": 3400,
+    "countersThreats": [],
+    "tacticalReason": "Multiplica dano crítico de 200%"
+  },
+  {
+    "id": "sedenta_por_sangue",
+    "name": "Sedenta por Sangue",
+    "iconUrl": "https://www.wildriftfire.com/images/items/bloodthirster.png",
+    "category": "ad_crit",
+    "goldCost": 3200,
+    "countersThreats": [
+      "poke",
+      "burst_ad"
+    ],
+    "tacticalReason": "Roubo de vida + sobrecura defensiva"
+  },
+  {
+    "id": "arco_escudo_imortal",
+    "name": "Arco-Escudo Imortal",
+    "iconUrl": "https://www.wildriftfire.com/images/items/immortal-shieldbow.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "passiveGroup": "lifeline",
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap",
+      "dive",
+      "stealth"
+    ],
+    "tacticalReason": "Escudo salva-vidas vs assassino"
+  },
+  {
+    "id": "colhedor_de_essencia",
+    "name": "Colhedor de Essência",
+    "iconUrl": "https://www.wildriftfire.com/images/items/essence-reaver.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "countersThreats": [],
+    "tacticalReason": "Crítico + aceleração e mana infinita"
+  },
+  {
+    "id": "coletora",
+    "name": "A Coletora",
+    "iconUrl": "https://www.wildriftfire.com/images/items/the-collector.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "countersThreats": [],
+    "tacticalReason": "Letalidade + execução abaixo de 5%"
+  },
+  {
+    "id": "tempestade_de_laminas",
+    "name": "Tempestade de Lâminas",
+    "iconUrl": "https://www.wildriftfire.com/images/items/stormrazor.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Burst energizado + slow pra kiting"
+  },
+  {
+    "id": "canhao_fumegante",
+    "name": "Canhão Fumegante",
+    "iconUrl": "https://www.wildriftfire.com/images/items/rapid-firecannon.png",
+    "category": "ad_crit",
+    "goldCost": 2650,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Estende alcance seguro do ataque"
+  },
+  {
+    "id": "dancarina_fantasma",
+    "name": "Dançarina Fantasma",
+    "iconUrl": "https://www.wildriftfire.com/images/items/phantom-dancer.png",
+    "category": "ad_crit",
+    "goldCost": 2650,
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Kiting veloz e AS em duelo"
+  },
+  {
+    "id": "adagas_rapidas_navori",
+    "name": "Adagas Rápidas Navori",
+    "iconUrl": "https://www.wildriftfire.com/images/items/navori-quickblades.png",
+    "category": "ad_crit",
+    "goldCost": 2650,
+    "countersThreats": [],
+    "tacticalReason": "Reseta skills a cada crítico"
+  },
+  {
+    "id": "lembrete_mortal",
+    "name": "Lembrete Mortal",
+    "iconUrl": "https://www.wildriftfire.com/images/items/mortal-reminder.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "passiveGroup": "last_whisper",
+    "countersThreats": [
+      "healing",
+      "armor_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Penetração + corta cura juntos",
+    "antiHeal": true,
+    "armorPen": true
+  },
+  {
+    "id": "lembrancas_do_lorde_dominik",
+    "name": "Lembranças do Lorde Dominik",
+    "iconUrl": "https://www.wildriftfire.com/images/items/lord-dominiks-regard.png",
+    "category": "ad_crit",
+    "goldCost": 3300,
+    "passiveGroup": "last_whisper",
+    "countersThreats": [
+      "tanks",
+      "armor_stack"
+    ],
+    "tacticalReason": "Penetração máxima vs tanques",
+    "armorPen": true
+  },
+  {
+    "id": "flechatroz_de_yun_tal",
+    "name": "Flechatroz de Yun Tal",
+    "iconUrl": "https://www.wildriftfire.com/images/items/yun-tal-wildarrows.png",
+    "category": "ad_crit",
+    "goldCost": 3000,
+    "countersThreats": [],
+    "tacticalReason": "Escala crítico rápido no rush"
+  },
+  {
+    "id": "hexopticos_c44",
+    "name": "Hexópticos C44",
+    "iconUrl": "https://www.wildriftfire.com/images/items/hexoptics-c44.png",
+    "category": "ad_crit",
+    "goldCost": 2900,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Dano bônus à distância e pós-abate"
+  },
+  {
+    "id": "virolas_caca_demonios",
+    "name": "Virolas Caça-Demônios",
+    "iconUrl": "https://www.wildriftfire.com/images/items/fiendhunter-bolts.png",
+    "category": "ad_crit",
+    "goldCost": 2650,
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Forte mobilidade crítica e recarga"
+  },
+  {
+    "id": "anjo_guardiao",
+    "name": "Anjo Guardião",
+    "iconUrl": "https://www.wildriftfire.com/images/items/guardian-angel.png",
+    "category": "ad_bruiser",
+    "goldCost": 3200,
+    "countersThreats": [
+      "burst_ad",
+      "dive",
+      "stealth"
+    ],
+    "tacticalReason": "Ressuscita contra burst letal"
+  },
+  {
+    "id": "lamina_fantasma_de_youmuu",
+    "name": "Lâmina Fantasma de Youmuu",
+    "iconUrl": "https://www.wildriftfire.com/images/items/youmuus-ghostblade.png",
+    "category": "ad_lethality",
+    "goldCost": 2900,
+    "countersThreats": [],
+    "tacticalReason": "Roam veloz e burst físico cedo"
+  },
+  {
+    "id": "crepusculo_de_draktharr",
+    "name": "Crepúsculo de Draktharr",
+    "iconUrl": "https://www.wildriftfire.com/images/items/duskblade-of-draktharr.png",
+    "category": "ad_lethality",
+    "goldCost": 3000,
+    "countersThreats": [],
+    "tacticalReason": "Burst no 1º golpe + invisibilidade"
+  },
+  {
+    "id": "limiar_da_noite",
+    "name": "Limiar da Noite",
+    "iconUrl": "https://www.wildriftfire.com/images/items/edge-of-night.png",
+    "category": "ad_lethality",
+    "goldCost": 3000,
+    "countersThreats": [
+      "hard_cc",
+      "burst_ap"
+    ],
+    "tacticalReason": "Bloqueia 1ª skill de controle"
+  },
+  {
+    "id": "presa_da_serpente",
+    "name": "Presa da Serpente",
+    "iconUrl": "https://www.wildriftfire.com/images/items/serpents-fang.png",
+    "category": "ad_lethality",
+    "goldCost": 2800,
+    "countersThreats": [
+      "shields"
+    ],
+    "tacticalReason": "Destrói escudos enormes no combo",
+    "antiShield": true
+  },
+  {
+    "id": "rancor_de_serylda",
+    "name": "Rancor de Serylda",
+    "iconUrl": "https://www.wildriftfire.com/images/items/seryldas-grudge.png",
+    "category": "ad_lethality",
+    "goldCost": 3100,
+    "passiveGroup": "last_whisper",
+    "countersThreats": [
+      "armor_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Perfura armadura + slow nas skills",
+    "armorPen": true
+  },
+  {
+    "id": "eco_de_luden",
+    "name": "Eco de Luden",
+    "iconUrl": "https://www.wildriftfire.com/images/items/ludens-echo.png",
+    "category": "ap_mage",
+    "goldCost": 2800,
+    "countersThreats": [],
+    "tacticalReason": "Explosão de poke e waveclear"
   },
   {
     "id": "malevolencia",
     "name": "Malevolência",
     "iconUrl": "https://www.wildriftfire.com/images/items/malignance.png",
     "category": "ap_mage",
-    "goldCost": 2800,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Reduz recarga e queima na ult"
-  },
-  {
-    "id": "armadilha_yordle",
-    "name": "Armadilha Yordle",
-    "iconUrl": "https://www.wildriftfire.com/images/items/yordle-trap.png",
-    "category": "support",
-    "goldCost": 2600,
-    "countersThreats": [],
-    "tacticalReason": "Ouro extra e buff no puxão"
-  },
-  {
-    "id": "projetor_psiquico",
-    "name": "Projetor Psíquico",
-    "iconUrl": "https://www.wildriftfire.com/images/items/psychic-projector.png",
-    "category": "ap_bruiser",
-    "goldCost": 3000,
-    "countersThreats": ["burst_ad", "burst_ap"],
-    "tacticalReason": "Converte vida em AP e escudo"
-  },
-  {
-    "id": "forca_da_trindade",
-    "name": "Força da Trindade",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3078.png",
-    "category": "ad_bruiser",
-    "goldCost": 3333,
-    "passiveGroup": "spellblade",
-    "countersThreats": [],
-    "tacticalReason": "Spike de duelo e mobilidade rápida"
-  },
-  {
-    "id": "cutelo_negro",
-    "name": "Cutelo Negro",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3071.png",
-    "category": "ad_bruiser",
-    "goldCost": 3000,
-    "countersThreats": ["tanks", "armor_stack"],
-    "tacticalReason": "Fatia armadura da frontline inimiga",
-    "armorPen": true
-  },
-  {
-    "id": "ruptor_divino",
-    "name": "Ruptor Divino",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6632.png",
-    "category": "ad_bruiser",
-    "goldCost": 3450,
-    "passiveGroup": "spellblade",
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Cura e derrete vida máxima inimiga"
-  },
-  {
-    "id": "eclipse",
-    "name": "Eclipse",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6692.png",
-    "category": "ad_bruiser",
-    "goldCost": 2900,
-    "countersThreats": ["tanks", "burst_ad"],
-    "tacticalReason": "Troca curta com escudo rápido"
-  },
-  {
-    "id": "danca_da_morte",
-    "name": "Dança da Morte",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6333.png",
-    "category": "ad_bruiser",
-    "goldCost": 3000,
-    "countersThreats": ["burst_ad", "dive"],
-    "tacticalReason": "Segura burst AD e reseta cura"
-  },
-  {
-    "id": "sinal_de_sterak",
-    "name": "Sinal de Sterak",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png",
-    "category": "ad_bruiser",
-    "goldCost": 3100,
-    "passiveGroup": "lifeline",
-    "countersThreats": ["burst_ad", "burst_ap", "hard_cc", "dive"],
-    "tacticalReason": "Salva-Vidas + tenacidade contra burst"
-  },
-  {
-    "id": "mandibula_de_malmortius",
-    "name": "Mandíbula de Malmortius",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3156.png",
-    "category": "ad_bruiser",
-    "goldCost": 3000,
-    "passiveGroup": "lifeline",
-    "countersThreats": ["burst_ap", "poke"],
-    "tacticalReason": "Escudo Salva-Vidas contra burst AP"
-  },
-  {
-    "id": "limite_da_razao",
-    "name": "Limite da Razão",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3091.png",
-    "category": "ad_onhit",
     "goldCost": 2700,
-    "countersThreats": ["burst_ap", "tanks"],
-    "tacticalReason": "MR ofensiva contra dano mágico"
-  },
-  {
-    "id": "espada_do_rei_destruido",
-    "name": "Espada do Rei Destruído",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3153.png",
-    "category": "ad_onhit",
-    "goldCost": 3200,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Derrete vida atual e sustenta"
-  },
-  {
-    "id": "lembrete_mortal",
-    "name": "Lembrete Mortal",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3033.png",
-    "category": "ad_crit",
-    "goldCost": 3300,
-    "passiveGroup": "last_whisper",
-    "countersThreats": ["healing", "tanks", "armor_stack"],
-    "tacticalReason": "Pen. armadura + corta cura",
-    "antiHeal": true,
-    "armorPen": true
-  },
-  {
-    "id": "rancor_de_serylda",
-    "name": "Rancor de Serylda",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6694.png",
-    "category": "ad_lethality",
-    "goldCost": 3000,
-    "passiveGroup": "last_whisper",
-    "countersThreats": ["tanks", "armor_stack"],
-    "tacticalReason": "Fura armadura e trava fuga",
-    "armorPen": true
-  },
-  {
-    "id": "presa_da_serpente",
-    "name": "Presa da Serpente",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6695.png",
-    "category": "ad_lethality",
-    "goldCost": 2800,
-    "countersThreats": ["shields"],
-    "tacticalReason": "Quebra escudos de suporte/Sterak",
-    "antiShield": true
-  },
-  {
-    "id": "lamina_fantasma_de_youmuu",
-    "name": "Lâmina Fantasma de Youmuu",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3142.png",
-    "category": "ad_lethality",
-    "goldCost": 2900,
     "countersThreats": [],
-    "tacticalReason": "Acelera roaming e pico cedo"
+    "tacticalReason": "Acelera ult e queima na zona"
   },
   {
-    "id": "crepusculo_de_draktharr",
-    "name": "Crepúsculo de Draktharr",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6691.png",
-    "category": "ad_lethality",
-    "goldCost": 3000,
-    "countersThreats": [],
-    "tacticalReason": "Burst saindo da visão inimiga"
-  },
-  {
-    "id": "limiar_da_noite",
-    "name": "Limiar da Noite",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3814.png",
-    "category": "ad_lethality",
-    "goldCost": 3000,
-    "countersThreats": ["hard_cc", "poke"],
-    "tacticalReason": "Bloqueia 1º CC na entrada"
-  },
-  {
-    "id": "espada_serrilhada_quimiopunk",
-    "name": "Serrespada Quimiopunk",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6609.png",
-    "category": "ad_bruiser",
-    "goldCost": 2800,
-    "passiveGroup": "grievous",
-    "countersThreats": ["healing"],
-    "tacticalReason": "Corta cura sem perder vida",
-    "antiHeal": true
-  },
-  {
-    "id": "manamune",
-    "name": "Manamune / Muramana",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3004.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "countersThreats": [],
-    "tacticalReason": "Spike massivo após completar Lágrima"
-  },
-  {
-    "id": "gume_do_infinito",
-    "name": "Gume do Infinito",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
-    "category": "ad_crit",
-    "goldCost": 3400,
-    "countersThreats": [],
-    "tacticalReason": "Multiplica crítico no 2º/3º item"
-  },
-  {
-    "id": "sedenta_por_sangue",
-    "name": "Sedenta por Sangue",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3072.png",
-    "category": "ad_crit",
-    "goldCost": 3300,
-    "countersThreats": ["poke", "dive"],
-    "tacticalReason": "Roubo de vida contra poke"
-  },
-  {
-    "id": "arco_escudo_imortal",
-    "name": "Arco-Escudo Imortal",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6673.png",
-    "category": "ad_crit",
-    "goldCost": 3200,
-    "passiveGroup": "lifeline",
-    "countersThreats": ["burst_ad", "burst_ap", "dive", "stealth"],
-    "tacticalReason": "Escudo Salva-Vidas contra assassino"
-  },
-  {
-    "id": "canhao_fumegante",
-    "name": "Canhão Fumegante",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3094.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "passiveGroup": "energized",
-    "countersThreats": ["poke", "hard_cc"],
-    "tacticalReason": "Alcance seguro fora do CC"
-  },
-  {
-    "id": "tempestade_de_laminas",
-    "name": "Chuva de Lâminas",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3095.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "countersThreats": ["dive"],
-    "tacticalReason": "Lentidão e troca forte cedo"
-  },
-  {
-    "id": "furacao_de_runaan",
-    "name": "Furacão de Runaan",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3085.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Dano em área na teamfight"
-  },
-  {
-    "id": "dancarina_fantasma",
-    "name": "Dançarina Fantasma",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3046.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Kiting fino contra lutadores"
-  },
-  {
-    "id": "colhedor_de_essencia",
-    "name": "Colhedor de Essência",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3508.png",
-    "category": "ad_crit",
-    "goldCost": 3050,
-    "passiveGroup": "spellblade",
-    "countersThreats": [],
-    "tacticalReason": "Spam de skill com crítico"
-  },
-  {
-    "id": "anjo_guardiao",
-    "name": "Anjo Guardião",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
-    "category": "ad_crit",
-    "goldCost": 3400,
-    "countersThreats": ["burst_ad", "dive", "stealth"],
-    "tacticalReason": "Segunda vida na luta decisiva"
-  },
-  {
-    "id": "coletora",
-    "name": "A Coletora",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6676.png",
-    "category": "ad_crit",
-    "goldCost": 3000,
-    "countersThreats": [],
-    "tacticalReason": "Snowball e execução abaixo 5%"
-  },
-  {
-    "id": "eco_de_luden",
-    "name": "Eco de Luden",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6655.png",
+    "id": "tocha_de_fogo_negro",
+    "name": "Tocha de Fogo Negro",
+    "iconUrl": "https://www.wildriftfire.com/images/items/blackfire-torch.png",
     "category": "ap_mage",
-    "goldCost": 3000,
+    "goldCost": 2800,
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Queima contínua + AP em lutas longas"
+  },
+  {
+    "id": "impeto_tempestuoso",
+    "name": "Ímpeto Tempestuoso",
+    "iconUrl": "https://www.wildriftfire.com/images/items/stormsurge.png",
+    "category": "ap_mage",
+    "goldCost": 2800,
     "countersThreats": [],
-    "tacticalReason": "Waveclear rápido e poke alto"
+    "tacticalReason": "Execução elétrica após burst AP"
   },
   {
     "id": "orbe_do_infinito",
     "name": "Orbe do Infinito",
     "iconUrl": "https://www.wildriftfire.com/images/items/infinity-orb.png",
     "category": "ap_mage",
-    "goldCost": 2900,
+    "goldCost": 3100,
     "countersThreats": [],
-    "tacticalReason": "Crítico mágico em alvo baixo"
+    "tacticalReason": "Crítico mágico pra finalizar alvos"
   },
   {
     "id": "capuz_de_rabadon",
     "name": "Capuz de Rabadon",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3089.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/rabadons-deathcap.png",
     "category": "ap_mage",
     "goldCost": 3400,
     "countersThreats": [],
-    "tacticalReason": "Pico máximo de escala AP"
+    "tacticalReason": "Multiplicador máximo de AP"
   },
   {
     "id": "perdicao_de_lich",
     "name": "Perdição de Lich",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3100.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/lich-bane.png",
     "category": "ap_mage",
-    "goldCost": 2950,
+    "goldCost": 2800,
     "passiveGroup": "spellblade",
     "countersThreats": [],
-    "tacticalReason": "Burst imediato após usar skill"
+    "tacticalReason": "Converte AP em burst no auto"
+  },
+  {
+    "id": "crepusculo_e_alvorada",
+    "name": "Crepúsculo e Alvorada",
+    "iconUrl": "https://www.wildriftfire.com/images/items/dusk-and-dawn.png",
+    "category": "ap_bruiser",
+    "goldCost": 3100,
+    "passiveGroup": "spellblade",
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Fulgor AP + vida pra lutador mágico"
   },
   {
     "id": "dente_de_nashor",
     "name": "Dente de Nashor",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3115.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/nashors-tooth.png",
     "category": "ap_bruiser",
-    "goldCost": 3000,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "DPS AP e evolui W/E rápido"
+    "goldCost": 2900,
+    "countersThreats": [],
+    "tacticalReason": "Vel. ataque + on-hit de AP"
   },
   {
     "id": "criafendas",
     "name": "Criafendas",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4633.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/riftmaker.png",
     "category": "ap_bruiser",
-    "goldCost": 3200,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Dano verdadeiro em luta longa"
+    "goldCost": 3100,
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Vamp mágico + dano verdadeiro"
   },
   {
     "id": "tormento_de_liandry",
     "name": "Tormento de Liandry",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6653.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/liandrys-torment.png",
     "category": "ap_mage",
     "goldCost": 3000,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Queima barra de vida de tanks"
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Queima contínua % HP em tanks"
   },
   {
     "id": "morellonomicon",
     "name": "Morellonomicon",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3165.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/morellonomicon.png",
     "category": "ap_mage",
-    "goldCost": 2600,
+    "goldCost": 2550,
     "passiveGroup": "grievous",
-    "countersThreats": ["healing"],
-    "tacticalReason": "Corta cura AP em área",
+    "countersThreats": [
+      "healing"
+    ],
+    "tacticalReason": "Corta cura inimiga via dano AP",
     "antiHeal": true
   },
   {
@@ -456,37 +642,73 @@
     "iconUrl": "https://www.wildriftfire.com/images/items/oceanids-trident.png",
     "category": "ap_mage",
     "goldCost": 2600,
-    "countersThreats": ["shields"],
-    "tacticalReason": "Quebra escudos com dano mágico",
+    "countersThreats": [
+      "shields"
+    ],
+    "tacticalReason": "Quebra escudos gigantes com AP",
     "antiShield": true
   },
   {
     "id": "cajado_do_vazio",
     "name": "Cajado do Vazio",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3135.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/void-staff.png",
     "category": "ap_mage",
-    "goldCost": 2800,
-    "countersThreats": ["tanks", "mr_stack"],
-    "tacticalReason": "Fura MR da frontline inimiga",
+    "goldCost": 3000,
+    "countersThreats": [
+      "mr_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Perfura MR pesada inimiga",
+    "magicPen": true
+  },
+  {
+    "id": "florescer_sombrio",
+    "name": "Florescer Sombrio",
+    "iconUrl": "https://www.wildriftfire.com/images/items/cryptbloom.png",
+    "category": "ap_mage",
+    "goldCost": 3000,
+    "countersThreats": [
+      "mr_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Pen. mágica + cura em área no abate",
+    "magicPen": true
+  },
+  {
+    "id": "maldicao_do_sangue",
+    "name": "Maldição do Sangue",
+    "iconUrl": "https://www.wildriftfire.com/images/items/bloodletters-curse.png",
+    "category": "ap_bruiser",
+    "goldCost": 2900,
+    "countersThreats": [
+      "mr_stack",
+      "tanks"
+    ],
+    "tacticalReason": "Desgasta MR dos inimigos pro time AP",
     "magicPen": true
   },
   {
     "id": "veu_da_banshee",
     "name": "Véu da Banshee",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3102.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/banshees-veil.png",
     "category": "ap_mage",
     "goldCost": 3000,
-    "countersThreats": ["hard_cc", "burst_ap", "poke"],
-    "tacticalReason": "Anula 1ª skill de CC/burst"
+    "countersThreats": [
+      "hard_cc",
+      "burst_ap"
+    ],
+    "tacticalReason": "Escudo bloqueia 1º CC / engage"
   },
   {
     "id": "cetro_de_rylai",
     "name": "Cetro de Rylai",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3116.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/rylais-crystal-scepter.png",
     "category": "ap_mage",
     "goldCost": 2700,
-    "countersThreats": ["dive", "tanks"],
-    "tacticalReason": "Lentidão pra kiting em área"
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Slow constante trava avanços"
   },
   {
     "id": "refletor_cristalino",
@@ -494,275 +716,562 @@
     "iconUrl": "https://www.wildriftfire.com/images/items/crystalline-reflector.png",
     "category": "ap_mage",
     "goldCost": 2900,
-    "countersThreats": ["burst_ad", "dive"],
-    "tacticalReason": "Armadura AP contra assassino AD"
-  },
-  {
-    "id": "coracao_de_aco",
-    "name": "Coração de Aço",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3084.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": [],
-    "tacticalReason": "Escala HP infinito no mid/late"
-  },
-  {
-    "id": "egide_de_fogo_solar",
-    "name": "Égide de Fogo Solar",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": [],
-    "tacticalReason": "Clear rápido e dano em área"
-  },
-  {
-    "id": "couraca_do_defunto",
-    "name": "Couraça do Defunto",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3742.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": ["burst_ad", "poke"],
-    "tacticalReason": "Velocidade e armadura pra engajar"
-  },
-  {
-    "id": "armadura_de_espinhos",
-    "name": "Armadura de Espinhos",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
-    "category": "tank",
-    "goldCost": 2700,
-    "passiveGroup": "grievous",
-    "countersThreats": ["healing", "crit_aa", "burst_ad"],
-    "tacticalReason": "Corta cura e pune autoataque",
-    "antiHeal": true
-  },
-  {
-    "id": "pressagio_de_randuin",
-    "name": "Presságio de Randuin",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3143.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": ["crit_aa"],
-    "tacticalReason": "Corta dano de acerto crítico"
-  },
-  {
-    "id": "coracao_congelado",
-    "name": "Coração Congelado",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3110.png",
-    "category": "tank",
-    "goldCost": 2700,
-    "countersThreats": ["crit_aa", "splitpush"],
-    "tacticalReason": "Desliga vel. de ataque próxima"
-  },
-  {
-    "id": "forca_da_natureza",
-    "name": "Força da Natureza",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4401.png",
-    "category": "tank",
-    "goldCost": 2850,
-    "countersThreats": ["burst_ap", "poke"],
-    "tacticalReason": "Segura magos fortes no late"
-  },
-  {
-    "id": "semblante_espiritual",
-    "name": "Semblante Espiritual",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": ["burst_ap", "poke"],
-    "tacticalReason": "Amplifica sua cura e escudos"
-  },
-  {
-    "id": "armadura_de_warmog",
-    "name": "Armadura de Warmog",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3083.png",
-    "category": "tank",
-    "goldCost": 2850,
-    "countersThreats": ["poke"],
-    "tacticalReason": "Anula poke regenerando fora luta"
-  },
-  {
-    "id": "convergencia_de_zeke",
-    "name": "Convergência de Zeke",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3050.png",
-    "category": "support",
-    "goldCost": 2700,
-    "countersThreats": ["dive"],
-    "tacticalReason": "Slow e dano no engage nível 5"
-  },
-  {
-    "id": "voto_do_protetor",
-    "name": "Voto do Protetor",
-    "iconUrl": "https://www.wildriftfire.com/images/items/protectors-vow.png",
-    "category": "support",
-    "goldCost": 2700,
-    "countersThreats": ["burst_ad", "dive", "stealth"],
-    "tacticalReason": "Escudo no ADC contra dive"
-  },
-  {
-    "id": "eco_harmonico",
-    "name": "Eco Harmônico",
-    "iconUrl": "https://www.wildriftfire.com/images/items/harmonic-echo.png",
-    "category": "support",
-    "goldCost": 2800,
-    "countersThreats": ["poke"],
-    "tacticalReason": "Cura em área nos buffs"
-  },
-  {
-    "id": "turibulo_ardente",
-    "name": "Turíbulo Ardente",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3504.png",
-    "category": "support",
-    "goldCost": 2800,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Buffa vel. ataque do hipercarry"
-  },
-  {
-    "id": "cajado_de_aguas_fluviais",
-    "name": "Cajado de Águas Fluviais",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6616.png",
-    "category": "support",
-    "goldCost": 2500,
-    "countersThreats": [],
-    "tacticalReason": "Dá AP e recarga ao aliado"
-  },
-  {
-    "id": "mandato_imperial",
-    "name": "Mandato Imperial",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4005.png",
-    "category": "support",
-    "goldCost": 2500,
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Estoura alvos marcados por CC"
+    "countersThreats": [
+      "burst_ad"
+    ],
+    "tacticalReason": "Armadura alta anti-assassino AD"
   },
   {
     "id": "bastao_das_eras",
     "name": "Bastão das Eras",
     "iconUrl": "https://www.wildriftfire.com/images/items/rod-of-ages.png",
     "category": "ap_bruiser",
-    "goldCost": 2800,
-    "countersThreats": ["burst_ad", "burst_ap"],
-    "tacticalReason": "Escala HP, mana e AP cedo"
+    "goldCost": 2600,
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Escala HP, mana e AP juntos"
   },
   {
     "id": "cajado_do_arcanjo",
     "name": "Abraço de Seraph",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3040.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/seraphs-embrace.png",
     "category": "ap_mage",
     "goldCost": 3000,
     "passiveGroup": "lifeline",
-    "countersThreats": ["burst_ad", "burst_ap"],
-    "tacticalReason": "Mana infinita e escudo Salva-Vidas"
-  },
-  {
-    "id": "aproximacao_invernal",
-    "name": "Aproximação Invernal",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3121.png",
-    "category": "tank",
-    "goldCost": 2600,
-    "countersThreats": ["burst_ad", "burst_ap"],
-    "tacticalReason": "Escudo ao aplicar CC/slow"
-  },
-  {
-    "id": "mascara_abissal",
-    "name": "Máscara Abissal",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/8020.png",
-    "category": "tank",
-    "goldCost": 2800,
-    "countersThreats": ["burst_ap", "mr_stack"],
-    "tacticalReason": "MR e amplifica dano mágico perto"
-  },
-  {
-    "id": "amaranto",
-    "name": "Proteção de Amaranto",
-    "iconUrl": "https://www.wildriftfire.com/images/items/amaranths-twinguard.png",
-    "category": "tank",
-    "goldCost": 3200,
-    "countersThreats": ["burst_ad", "burst_ap", "dive"],
-    "tacticalReason": "Armadura e MR extras na luta"
-  },
-  {
-    "id": "manopla_dos_glacinatas",
-    "name": "Manopla dos Glacinatas",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6662.png",
-    "category": "tank",
-    "goldCost": 2700,
-    "passiveGroup": "spellblade",
-    "countersThreats": ["burst_ad", "crit_aa", "dive"],
-    "tacticalReason": "Armadura e zona de slow no AA"
-  },
-  {
-    "id": "quebracascos",
-    "name": "Quebracascos",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3181.png",
-    "category": "ad_bruiser",
-    "goldCost": 3000,
-    "countersThreats": ["splitpush"],
-    "tacticalReason": "Pressão brutal isolado na side"
-  },
-  {
-    "id": "hidra_titanica",
-    "name": "Hidra Titânica",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png",
-    "category": "ad_bruiser",
-    "goldCost": 3000,
-    "passiveGroup": "hydra",
-    "countersThreats": ["tanks"],
-    "tacticalReason": "Converte HP em waveclear e dano"
-  },
-  {
-    "id": "adagas_rapidas_navori",
-    "name": "Adagas Rápidas Navori",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6675.png",
-    "category": "ad_crit",
-    "goldCost": 2900,
-    "countersThreats": [],
-    "tacticalReason": "Reduz recarga em cada crítico"
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Mana infinita + escudo salva-vidas"
   },
   {
     "id": "impeto_cosmico",
     "name": "Ímpeto Cósmico",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4629.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/cosmic-drive.png",
     "category": "ap_mage",
-    "goldCost": 2800,
-    "countersThreats": ["dive"],
-    "tacticalReason": "Aceleração e velocidade pra kiting"
+    "goldCost": 3000,
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Aceleração máxima + speed pra kiting"
   },
   {
     "id": "foco_do_horizonte",
     "name": "Foco do Horizonte",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4628.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/horizon-focus.png",
     "category": "ap_mage",
-    "goldCost": 2800,
-    "countersThreats": ["poke"],
-    "tacticalReason": "Mais dano em skillshots longas"
+    "goldCost": 2700,
+    "countersThreats": [],
+    "tacticalReason": "Amplifica combo longo + revela alvos"
   },
   {
-    "id": "redencao",
-    "name": "Redenção",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3107.png",
+    "id": "coroa_da_rainha",
+    "name": "Coroa da Rainha Despedaçada",
+    "iconUrl": "https://www.wildriftfire.com/images/items/crown-of-the-shattered-queen.png",
+    "category": "ap_mage",
+    "goldCost": 3000,
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap",
+      "stealth"
+    ],
+    "tacticalReason": "Reduz 50% do 1º burst inimigo"
+  },
+  {
+    "id": "coracao_de_aco",
+    "name": "Coração de Aço",
+    "iconUrl": "https://www.wildriftfire.com/images/items/heartsteel.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [],
+    "tacticalReason": "Escala HP máximo infinito na troca"
+  },
+  {
+    "id": "egide_de_fogo_solar",
+    "name": "Égide de Fogo Solar",
+    "iconUrl": "https://www.wildriftfire.com/images/items/sunfire-aegis.png",
+    "category": "tank",
+    "goldCost": 2900,
+    "countersThreats": [],
+    "tacticalReason": "Waveclear + dano contínuo perto"
+  },
+  {
+    "id": "resplendor_vazio",
+    "name": "Resplendor Vazio",
+    "iconUrl": "https://www.wildriftfire.com/images/items/hollow-radiance.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ap"
+    ],
+    "tacticalReason": "MR + explosão de waveclear no abate"
+  },
+  {
+    "id": "couraca_do_defunto",
+    "name": "Couraça do Defunto",
+    "iconUrl": "https://www.wildriftfire.com/images/items/dead-mans-plate.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ad"
+    ],
+    "tacticalReason": "Velocidade de mapa pra forçar engage"
+  },
+  {
+    "id": "armadura_de_espinhos",
+    "name": "Armadura de Espinhos",
+    "iconUrl": "https://www.wildriftfire.com/images/items/thornmail.png",
+    "category": "tank",
+    "goldCost": 2850,
+    "passiveGroup": "grievous",
+    "countersThreats": [
+      "healing",
+      "crit_aa"
+    ],
+    "tacticalReason": "Armadura + corta cura ao levar AA",
+    "antiHeal": true
+  },
+  {
+    "id": "pressagio_de_randuin",
+    "name": "Presságio de Randuin",
+    "iconUrl": "https://www.wildriftfire.com/images/items/randuins-omen.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "crit_aa"
+    ],
+    "tacticalReason": "Reduz dano crítico inimigo em 30%"
+  },
+  {
+    "id": "coracao_congelado",
+    "name": "Coração Congelado",
+    "iconUrl": "https://www.wildriftfire.com/images/items/frozen-heart.png",
+    "category": "tank",
+    "goldCost": 2550,
+    "countersThreats": [
+      "crit_aa"
+    ],
+    "tacticalReason": "Aura derruba vel. de ataque rival"
+  },
+  {
+    "id": "forca_da_natureza",
+    "name": "Força da Natureza",
+    "iconUrl": "https://www.wildriftfire.com/images/items/force-of-nature.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ap",
+      "poke"
+    ],
+    "tacticalReason": "Corta dano mágico contínuo por 25%"
+  },
+  {
+    "id": "baimo_rookern",
+    "name": "Rookern Caênico",
+    "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_bm.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ap",
+      "poke"
+    ],
+    "tacticalReason": "Escudo mágico renovável gigante"
+  },
+  {
+    "id": "semblante_espiritual",
+    "name": "Semblante Espiritual",
+    "iconUrl": "https://www.wildriftfire.com/images/items/spirit-visage.png",
+    "category": "tank",
+    "goldCost": 2800,
+    "countersThreats": [
+      "burst_ap"
+    ],
+    "tacticalReason": "Amplifica suas curas e escudos + MR"
+  },
+  {
+    "id": "armadura_de_warmog",
+    "name": "Armadura de Warmog",
+    "iconUrl": "https://www.wildriftfire.com/images/items/warmogs-armor.png",
+    "category": "tank",
+    "goldCost": 2850,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Regenera 100% fora de combate"
+  },
+  {
+    "id": "aproximacao_invernal",
+    "name": "Fimbulwinter",
+    "iconUrl": "https://www.wildriftfire.com/images/items/fimbulwinter.png",
+    "category": "tank",
+    "goldCost": 2600,
+    "passiveGroup": "tear",
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Escudo renovável sempre que der CC"
+  },
+  {
+    "id": "mascara_abissal",
+    "name": "Máscara Abissal",
+    "iconUrl": "https://www.wildriftfire.com/images/items/abyssal-mask.png",
+    "category": "tank",
+    "goldCost": 2400,
+    "countersThreats": [
+      "burst_ap"
+    ],
+    "tacticalReason": "Dano AP aliado sobe + MR"
+  },
+  {
+    "id": "amaranto",
+    "name": "Guardião Duplo de Amaranto",
+    "iconUrl": "https://www.wildriftfire.com/images/items/amaranths-twinguard.png",
+    "category": "tank",
+    "goldCost": 3200,
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Multiplica Armadura + MR após 5s"
+  },
+  {
+    "id": "manopla_dos_glacinatas",
+    "name": "Manopla dos Glacinatas",
+    "iconUrl": "https://www.wildriftfire.com/images/items/iceborn-gauntlet.png",
+    "category": "tank",
+    "goldCost": 3000,
+    "passiveGroup": "spellblade",
+    "countersThreats": [
+      "burst_ad"
+    ],
+    "tacticalReason": "Zona de slow forte + armadura alta"
+  },
+  {
+    "id": "desespero_eterno",
+    "name": "Desespero Eterno",
+    "iconUrl": "https://www.wildriftfire.com/images/items/unending-despair.png",
+    "category": "tank",
+    "goldCost": 3000,
+    "countersThreats": [
+      "tanks",
+      "burst_ad"
+    ],
+    "tacticalReason": "Drena HP em área continuamente"
+  },
+  {
+    "id": "virtude_radiante",
+    "name": "Virtude Radiante",
+    "iconUrl": "https://www.wildriftfire.com/images/items/radiant-virtue.png",
+    "category": "tank",
+    "goldCost": 2650,
+    "countersThreats": [
+      "poke",
+      "burst_ap"
+    ],
+    "tacticalReason": "Cura o time inteiro ao usar Ult"
+  },
+  {
+    "id": "manto_da_decima_segunda_hora",
+    "name": "Manto da 12ª Hora",
+    "iconUrl": "https://www.wildriftfire.com/images/items/mantle-of-the-twelfth-hour.png",
+    "category": "tank",
+    "goldCost": 2550,
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Cura explosiva + speed no HP crítico"
+  },
+  {
+    "id": "armadilha_yordle",
+    "name": "Armadilha Yordle",
+    "iconUrl": "https://www.wildriftfire.com/images/items/yordle-trap.png",
+    "category": "tank",
+    "goldCost": 2400,
+    "countersThreats": [],
+    "tacticalReason": "Reduz defesas e gera ouro no CC"
+  },
+  {
+    "id": "sudario_da_alvorada",
+    "name": "Sudário da Alvorada",
+    "iconUrl": "https://www.wildriftfire.com/images/items/dawnshroud.png",
+    "category": "tank",
+    "goldCost": 2700,
+    "countersThreats": [
+      "stealth"
+    ],
+    "tacticalReason": "Revela e queima alvos ao travar CC"
+  },
+  {
+    "id": "convergencia_de_zeke",
+    "name": "Convergência de Zeke",
+    "iconUrl": "https://www.wildriftfire.com/images/items/zekes-convergence.png",
+    "category": "support",
+    "goldCost": 2400,
+    "countersThreats": [
+      "dive"
+    ],
+    "tacticalReason": "Slow + dano bônus ao ultar pelo carry"
+  },
+  {
+    "id": "voto_do_protetor",
+    "name": "Juramento do Cavaleiro",
+    "iconUrl": "https://www.wildriftfire.com/images/items/knights-vow.png",
+    "category": "support",
+    "goldCost": 2450,
+    "countersThreats": [
+      "burst_ad",
+      "stealth"
+    ],
+    "tacticalReason": "Absorve dano direcionado ao carry"
+  },
+  {
+    "id": "eco_harmonico",
+    "name": "Eco Harmônico",
+    "iconUrl": "https://www.wildriftfire.com/images/items/harmonic-echo.png",
+    "category": "support",
+    "goldCost": 2500,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Cura bônus em área ao castar"
+  },
+  {
+    "id": "turibulo_ardente",
+    "name": "Turíbulo Ardente",
+    "iconUrl": "https://www.wildriftfire.com/images/items/ardent-censer.png",
+    "category": "support",
+    "goldCost": 2400,
+    "countersThreats": [],
+    "tacticalReason": "Buffa AS e on-hit do seu ADC"
+  },
+  {
+    "id": "cajado_de_aguas_fluviais",
+    "name": "Cajado de Águas Fluviais",
+    "iconUrl": "https://www.wildriftfire.com/images/items/staff-of-flowing-water.png",
+    "category": "support",
+    "goldCost": 2400,
+    "countersThreats": [],
+    "tacticalReason": "Buffa AP e aceleração do aliado"
+  },
+  {
+    "id": "mandato_imperial",
+    "name": "Mandato Imperial",
+    "iconUrl": "https://www.wildriftfire.com/images/items/imperial-mandate.png",
     "category": "support",
     "goldCost": 2600,
-    "countersThreats": ["poke"],
-    "tacticalReason": "Cura em área contínua na luta"
-  },
-  {
-    "id": "lembrancas_do_lorde_dominik",
-    "name": "Lorde Dominik",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3036.png",
-    "category": "ad_crit",
-    "goldCost": 3100,
-    "passiveGroup": "last_whisper",
-    "countersThreats": ["tanks", "armor_stack"],
-    "tacticalReason": "Crítico e pen. vs muita armadura",
-    "armorPen": true
+    "countersThreats": [
+      "tanks"
+    ],
+    "tacticalReason": "Marca inimigo com CC pro time estourar"
   },
   {
     "id": "ecos_de_helia",
     "name": "Ecos de Helia",
-    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6620.png",
+    "iconUrl": "https://www.wildriftfire.com/images/items/echoes-of-helia.png",
+    "category": "support",
+    "goldCost": 2400,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Dano em troca vira cura e AP"
+  },
+  {
+    "id": "diadema_das_cancoes",
+    "name": "Diadema das Canções",
+    "iconUrl": "https://www.wildriftfire.com/images/items/diadem-of-songs.png",
+    "category": "support",
+    "goldCost": 2400,
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Converte mana em cura constante pro time"
+  },
+  {
+    "id": "ampulheta_de_zhonya",
+    "name": "Ampulheta de Zhonya",
+    "iconUrl": "https://www.wildriftfire.com/images/items/zhonyas-hourglass.png",
+    "category": "ap_mage",
+    "goldCost": 3300,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap",
+      "dive",
+      "stealth"
+    ],
+    "tacticalReason": "Ativa Estase 2.5s anula burst letal",
+    "isActive": true
+  },
+  {
+    "id": "forca_do_vendaval",
+    "name": "Força do Vendaval",
+    "iconUrl": "https://www.wildriftfire.com/images/items/galeforce.png",
+    "category": "ad_crit",
+    "goldCost": 3100,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "dive",
+      "hard_cc"
+    ],
+    "tacticalReason": "Dash ativo extra + execução pra ADC",
+    "isActive": true
+  },
+  {
+    "id": "quebrapassos",
+    "name": "Quebrapassos",
+    "iconUrl": "https://www.wildriftfire.com/images/items/stridebreaker.png",
+    "category": "ad_bruiser",
+    "goldCost": 3100,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Dash + slow em área pra colar",
+    "isActive": true
+  },
+  {
+    "id": "hemodrenario",
+    "name": "Hemodrenário",
+    "iconUrl": "https://www.wildriftfire.com/images/items/goredrinker.png",
+    "category": "ad_bruiser",
+    "goldCost": 3100,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "dive",
+      "burst_ad"
+    ],
+    "tacticalReason": "Cura massiva em área no meio da luta",
+    "isActive": true
+  },
+  {
+    "id": "cimitarra_mercurial",
+    "name": "Cimitarra Mercurial",
+    "iconUrl": "https://www.wildriftfire.com/images/items/mercurial-scimitar.png",
+    "category": "ad_crit",
+    "goldCost": 3100,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "hard_cc"
+    ],
+    "tacticalReason": "Ativo limpa CC travado + MR",
+    "isActive": true
+  },
+  {
+    "id": "placa_gargolitica",
+    "name": "Placa Gargolítica",
+    "iconUrl": "https://www.wildriftfire.com/images/items/gargoyle-stoneplate.png",
+    "category": "tank",
+    "goldCost": 2900,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap",
+      "dive"
+    ],
+    "tacticalReason": "Ativo gera escudo massivo na frontline",
+    "isActive": true
+  },
+  {
+    "id": "protocinturao_hextec",
+    "name": "Protocinturão Hextec",
+    "iconUrl": "https://www.wildriftfire.com/images/items/hextech-rocketbelt.png",
+    "category": "ap_bruiser",
+    "goldCost": 2650,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Dash ativo fecha distância pro combo",
+    "isActive": true
+  },
+  {
+    "id": "medalhao_dos_solari",
+    "name": "Medalhão dos Solari",
+    "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/t3x_gtly.png",
     "category": "support",
     "goldCost": 2500,
-    "countersThreats": ["poke"],
-    "tacticalReason": "Converte poke em cura no aliado"
+    "passiveGroup": "active",
+    "countersThreats": [
+      "burst_ap",
+      "burst_ad",
+      "dive"
+    ],
+    "tacticalReason": "Ativo dá escudo em área no time",
+    "isActive": true
+  },
+  {
+    "id": "redencao",
+    "name": "Redenção",
+    "iconUrl": "https://www.wildriftfire.com/images/items/redemption.png",
+    "category": "support",
+    "goldCost": 2450,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Ativo cura em área à distância",
+    "isActive": true
+  },
+  {
+    "id": "hino_de_shurelya",
+    "name": "Hino Bélico de Shurelya",
+    "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_srydzg.png",
+    "category": "support",
+    "goldCost": 2500,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "poke"
+    ],
+    "tacticalReason": "Ativo acelera engage ou fuga do time",
+    "isActive": true
+  },
+  {
+    "id": "bencao_de_mikael",
+    "name": "Bênção de Mikael",
+    "iconUrl": "https://game.gtimg.cn/images/lgamem/act/lrlib/img/EquipIcons/lol_gg.png",
+    "category": "support",
+    "goldCost": 2500,
+    "passiveGroup": "active",
+    "countersThreats": [
+      "hard_cc"
+    ],
+    "tacticalReason": "Ativo limpa CC e cura seu carry",
+    "isActive": true
+  },
+  {
+    "id": "foice_da_nevoa_negra",
+    "name": "Foice da Névoa Negra",
+    "iconUrl": "https://www.wildriftfire.com/images/items/black-mist-scythe.png",
+    "category": "support",
+    "goldCost": 500,
+    "passiveGroup": "support_quest",
+    "countersThreats": [],
+    "tacticalReason": "Item de suporte AP/ouro de poke"
+  },
+  {
+    "id": "protecao_da_montanha",
+    "name": "Proteção da Montanha",
+    "iconUrl": "https://www.wildriftfire.com/images/items/bulwark-of-the-mountain.png",
+    "category": "support",
+    "goldCost": 500,
+    "passiveGroup": "support_quest",
+    "countersThreats": [],
+    "tacticalReason": "Item de suporte tanque/ouro na lane"
+  },
+  {
+    "id": "projetor_psiquico",
+    "name": "Projetor Psíquico",
+    "iconUrl": "https://www.wildriftfire.com/images/items/psychic-projector.png",
+    "category": "ap_bruiser",
+    "goldCost": 3000,
+    "countersThreats": [
+      "burst_ad",
+      "burst_ap"
+    ],
+    "tacticalReason": "Converte vida em AP e escudo"
   }
 ]

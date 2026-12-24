@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
-import { ChevronRight, Globe2, Lock, Star, Swords, Trophy } from 'lucide-react';
+import { ChevronRight, Globe2, Lock, ShieldCheck, Star, Swords, Trophy } from 'lucide-react';
 import { getChampionSplashUrl } from '../config/brand';
 import { CHAMPION_BY_ID } from '../data';
+import type { DraftScoreMode } from '../engine';
 import { COMBAT_ROLE_LABELS, LANE_META, type DraftState, type Recommendation } from '../engine/types';
 import type { RecTab } from '../hooks/useAppState';
 import { ChampionAvatar } from './ChampionAvatar';
@@ -11,6 +12,8 @@ interface RecommendationsPanelProps {
   enemyCount: number;
   tab: RecTab;
   onTabChange: (tab: RecTab) => void;
+  scoreMode: DraftScoreMode;
+  onToggleFirstPick: () => void;
   recommendations: Recommendation[];
   poolCountInLane: number;
   selectedHudChampionId: string | null;
@@ -31,6 +34,8 @@ export function RecommendationsPanel({
   enemyCount,
   tab,
   onTabChange,
+  scoreMode,
+  onToggleFirstPick,
   recommendations,
   poolCountInLane,
   selectedHudChampionId,
@@ -42,6 +47,8 @@ export function RecommendationsPanel({
   const lockedChampion = lockedChampionId ? CHAMPION_BY_ID[lockedChampionId] ?? null : null;
   const enemyLanerId = draft.enemies[draft.myLane];
   const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] ?? null : null;
+
+  const isFirstPickActive = scoreMode === 'first_pick' || enemyCount === 0;
 
   return (
     <section className="space-y-3">
@@ -95,7 +102,7 @@ export function RecommendationsPanel({
                 <p className="text-[11px] text-slate-300 font-medium">
                   {enemyCount > 0
                     ? 'Build reativa, runas e plano pro draft atual'
-                    : 'Marque inimigos pra adaptar ou abra o plano base'}
+                    : 'Marque inimigos depois pra adaptar ou abra o plano base'}
                 </p>
               </div>
             </div>
@@ -109,15 +116,15 @@ export function RecommendationsPanel({
         </motion.button>
       )}
 
-      {/* Compact Header + Tabs */}
+      {/* Compact Header + First Pick Toggle + Pool/Global Tabs */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-baseline gap-2">
           <h2 className="font-telemetry font-extrabold text-[26px] text-[#F8FAFC] leading-none uppercase">
             {lockedChampion
               ? 'Alternativas'
-              : enemyCount > 0
-                ? 'Melhores Picks'
-                : 'Blind Picks'}
+              : isFirstPickActive
+                ? 'First Picks (Blind)'
+                : 'Melhores Picks'}
           </h2>
           <span className="text-xs font-semibold text-slate-400">
             {lockedChampion
@@ -126,46 +133,71 @@ export function RecommendationsPanel({
           </span>
         </div>
 
-        <div className="flex items-center bg-[#111318] p-1 rounded-lg border border-white/[0.06] gap-0.5">
+        <div className="flex items-center gap-1.5 flex-wrap">
           <button
             type="button"
-            onClick={() => onTabChange('pool')}
-            className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition ${
-              tab === 'pool'
-                ? 'bg-[#181B22] text-[#D4A94E] border border-[#D4A94E]/40'
-                : 'text-slate-400 hover:text-white border border-transparent'
+            onClick={onToggleFirstPick}
+            disabled={enemyCount === 0}
+            title={
+              enemyCount === 0
+                ? 'Ativo automaticamente sem inimigos no draft'
+                : 'Alternar entre Counter do Draft e First Pick (Blind seguro)'
+            }
+            className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition touch-manipulation ${
+              isFirstPickActive
+                ? 'bg-[#10B981]/15 text-[#34D399] border-[#10B981]/45'
+                : 'bg-[#111318] text-slate-400 border-white/[0.07] hover:text-white'
             }`}
           >
-            <Star className="w-3 h-3" />
-            Minha Pool
+            <ShieldCheck className="w-3.5 h-3.5" />
+            First Pick
           </button>
-          <button
-            type="button"
-            onClick={() => onTabChange('global')}
-            className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition ${
-              tab === 'global'
-                ? 'bg-[#181B22] text-[#F8FAFC] border border-white/15'
-                : 'text-slate-400 hover:text-white border border-transparent'
-            }`}
-          >
-            <Globe2 className="w-3 h-3" />
-            Meta Global
-          </button>
+
+          <div className="flex items-center bg-[#111318] p-1 rounded-lg border border-white/[0.06] gap-0.5">
+            <button
+              type="button"
+              onClick={() => onTabChange('pool')}
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition touch-manipulation ${
+                tab === 'pool'
+                  ? 'bg-[#181B22] text-[#D4A94E] border border-[#D4A94E]/40'
+                  : 'text-slate-400 hover:text-white border border-transparent'
+              }`}
+            >
+              <Star className="w-3 h-3" />
+              Minha Pool
+            </button>
+            <button
+              type="button"
+              onClick={() => onTabChange('global')}
+              className={`px-2.5 py-1 rounded text-xs font-semibold flex items-center gap-1.5 transition touch-manipulation ${
+                tab === 'global'
+                  ? 'bg-[#181B22] text-[#F8FAFC] border border-white/15'
+                  : 'text-slate-400 hover:text-white border border-transparent'
+              }`}
+            >
+              <Globe2 className="w-3 h-3" />
+              Meta Global
+            </button>
+          </div>
         </div>
       </div>
 
-      {enemyCount === 0 && (
-        <button
-          type="button"
-          onClick={onQuickPickEnemy}
-          className="w-full px-3.5 py-2.5 rounded-lg bg-[#F43F5E]/10 border border-[#F43F5E]/35 hover:bg-[#F43F5E]/15 text-xs text-slate-200 flex items-center justify-between transition"
-        >
+      {isFirstPickActive && (
+        <div className="w-full px-3.5 py-2.5 rounded-lg bg-[#10B981]/10 border border-[#10B981]/30 text-xs text-slate-200 flex items-center justify-between gap-2">
           <span>
-            Marque <strong className="text-[#FB7185]">1+ inimigo</strong> no draft pra liberar
-            counter direto e build reativa.
+            <strong className="text-[#34D399]">Modo First Pick (Blind):</strong> prioriza picks
+            seguros com menos counters na rota e força no meta 7.3.
           </span>
-          <span className="font-bold text-[#FB7185] shrink-0 ml-2">Escolher →</span>
-        </button>
+          {enemyCount === 0 && (
+            <button
+              type="button"
+              onClick={onQuickPickEnemy}
+              className="font-bold text-[#34D399] hover:underline shrink-0"
+            >
+              Marcar inimigo →
+            </button>
+          )}
+        </div>
       )}
 
       {tab === 'pool' && poolCountInLane === 0 && (
@@ -182,6 +214,16 @@ export function RecommendationsPanel({
         {recommendations.map((rec, idx) => {
           const isSelected = selectedHudChampionId === rec.champion.id;
           const isTop = idx === 0;
+          const wrLabel =
+            rec.communityWR !== null && rec.communityMatches > 0
+              ? `WR ${rec.communityWR}% (${rec.communityMatches})`
+              : rec.champion.winRateBase
+                ? `WR Meta ${rec.champion.winRateBase.toFixed(1).replace('.', ',')}%`
+                : null;
+          const indexTitle = rec.isBlindPick
+            ? `Segurança Blind ${rec.advantageIndex}% · Blind ${rec.breakdown.matchup} | Meta ${rec.breakdown.metaAndWR} | Comp ${rec.breakdown.compCoverage}`
+            : `Índice de Vantagem do Draft ${rec.advantageIndex}% (Matchup 35% + Ameaças 25% + Meta 20% + Comp 10% + Sinergia 10%)`;
+
           return (
             <motion.button
               key={rec.champion.id}
@@ -190,6 +232,7 @@ export function RecommendationsPanel({
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.14, delay: idx * 0.03 }}
               onClick={() => onSelectChampion(rec.champion.id)}
+              title={indexTitle}
               className={`w-full text-left rounded-xl overflow-hidden relative group transition active:scale-[0.995] bg-[#111318] border touch-manipulation ${
                 isSelected
                   ? 'border-[#10B981]'
@@ -213,7 +256,7 @@ export function RecommendationsPanel({
 
               {/* Content */}
               <div className="relative z-10 p-3 sm:p-3.5 flex items-center gap-3.5">
-                {/* Rank + Giant Grade */}
+                {/* Rank + Avatar */}
                 <div className="relative shrink-0">
                   <ChampionAvatar
                     champion={rec.champion}
@@ -226,7 +269,7 @@ export function RecommendationsPanel({
                   </span>
                 </div>
 
-                {/* Name, Role & 2 Crisp Tags */}
+                {/* Name, Role, Real WR & 2 Crisp Tags */}
                 <div className="flex-1 min-w-0 space-y-1.5">
                   <div>
                     <div className="flex items-center gap-2">
@@ -248,10 +291,10 @@ export function RecommendationsPanel({
                         {rec.champion.range === 'melee' ? 'Melee' : 'Ranged'} ·{' '}
                         {rec.champion.damageType.toUpperCase()}
                       </span>
-                      {rec.communityWR !== null && rec.communityMatches > 0 && (
-                        <span className="text-[#34D399] font-semibold inline-flex items-center gap-0.5 tabular">
+                      {wrLabel && (
+                        <span className="text-[#34D399] font-semibold inline-flex items-center gap-1 tabular">
                           <Trophy className="w-3 h-3" />
-                          {rec.communityWR}% ({rec.communityMatches})
+                          {wrLabel}
                         </span>
                       )}
                     </p>
@@ -273,18 +316,21 @@ export function RecommendationsPanel({
                   </div>
                 </div>
 
-                {/* Right Telemetry: Giant Grade + Advantage % */}
-                <div className="text-right shrink-0 flex items-center gap-2.5">
+                {/* Right Telemetry: Giant Grade + Labeled Index */}
+                <div className="text-right shrink-0 flex items-center gap-2">
                   <div>
                     <div
-                      className={`font-telemetry font-extrabold text-[34px] leading-none ${
+                      className={`font-telemetry font-extrabold text-[32px] leading-none ${
                         GRADE_COLOR[rec.grade]
                       }`}
                     >
                       {rec.grade}
                     </div>
-                    <div className="font-telemetry font-bold text-base text-[#10B981] leading-tight mt-0.5">
+                    <div className="font-telemetry font-bold text-base text-[#10B981] leading-none mt-0.5">
                       {rec.advantageIndex}%
+                    </div>
+                    <div className="text-[9px] font-bold uppercase tracking-wider text-slate-400 leading-none mt-0.5">
+                      {rec.isBlindPick ? 'Blind Safe' : 'Vantagem'}
                     </div>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition" />

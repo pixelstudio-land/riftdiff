@@ -111,6 +111,8 @@ export function App() {
                 enemyCount={state.compAnalysis.enemyCount}
                 tab={state.recTab}
                 onTabChange={state.setRecTab}
+                scoreMode={state.scoreMode}
+                onToggleFirstPick={state.toggleFirstPickMode}
                 recommendations={state.activeRecommendations}
                 poolCountInLane={poolCountInLane}
                 selectedHudChampionId={state.selectedHudChampionId}

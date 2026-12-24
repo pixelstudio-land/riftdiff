@@ -6,6 +6,7 @@ import {
   rankRecommendations,
   type BuildBranchId,
   type CommunityStatEntry,
+  type DraftScoreMode,
   type DraftState,
   type Lane,
   type MatchLog,
@@ -43,6 +44,7 @@ export function useAppState() {
   const [matchLogs, setMatchLogs] = useState<MatchLog[]>(() => loadMatchLogs());
   const [remoteStats, setRemoteStats] = useState<CommunityStatEntry[]>([]);
   const [recTab, setRecTab] = useState<RecTab>('global');
+  const [scoreMode, setScoreMode] = useState<DraftScoreMode>('auto');
   const [selectedHudChampionId, setSelectedHudChampionId] = useState<string | null>(null);
   const [branchOverrideId, setBranchOverrideId] = useState<BuildBranchId | null>(null);
   const [starterOverrideId, setStarterOverrideId] = useState<string | null>(null);
@@ -145,9 +147,10 @@ export function useAppState() {
         pool: profile.championPool,
         communityStats,
         tab: 'pool',
+        mode: scoreMode,
         limit: 3,
       }),
-    [draft, profile.championPool, communityStats]
+    [draft, profile.championPool, communityStats, scoreMode]
   );
 
   const recommendationsGlobal = useMemo(
@@ -156,9 +159,10 @@ export function useAppState() {
         pool: profile.championPool,
         communityStats,
         tab: 'global',
+        mode: scoreMode,
         limit: 3,
       }),
-    [draft, profile.championPool, communityStats]
+    [draft, profile.championPool, communityStats, scoreMode]
   );
 
   const activeRecommendations = recTab === 'pool' ? recommendationsPool : recommendationsGlobal;
@@ -318,6 +322,7 @@ export function useAppState() {
     setStarterOverrideId(null);
     setRoleQuestActive(false);
     setHudUnlockedForChampion(null);
+    setScoreMode('auto');
   }, []);
 
   const togglePoolChampion = useCallback((championId: string) => {
@@ -409,6 +414,10 @@ export function useAppState() {
     compAnalysis,
     recTab,
     setRecTab,
+    scoreMode,
+    setScoreMode,
+    toggleFirstPickMode: () =>
+      setScoreMode((m) => (m === 'first_pick' ? 'auto' : 'first_pick')),
     recommendationsPool,
     recommendationsGlobal,
     activeRecommendations,

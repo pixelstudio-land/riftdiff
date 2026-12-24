@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Boot, Champion, Enchant, Item, Rune } from '../src/engine/types.ts';
+import type { Boot, Champion, Item, Rune } from '../src/engine/types.ts';
 
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 const DDRAGON_VERSION = '16.24.1';
@@ -12,7 +12,6 @@ function loadJson<T>(filename: string): T {
 const champions = loadJson<Champion[]>('champions.json');
 const items = loadJson<Item[]>('items.json');
 const boots = loadJson<Boot[]>('boots.json');
-const enchants = loadJson<Enchant[]>('enchants.json');
 const runes = loadJson<Rune[]>('runes.json');
 
 interface AssetCheck {
@@ -45,9 +44,7 @@ for (const i of items) {
 }
 for (const b of boots) {
   checks.push({ group: 'boot', id: b.id, url: b.iconUrl });
-}
-for (const e of enchants) {
-  checks.push({ group: 'enchant', id: e.id, url: e.iconUrl });
+  checks.push({ group: 'boot_t3', id: `${b.id}_t3`, url: b.tier3IconUrl });
 }
 for (const r of runes) {
   checks.push({ group: 'rune', id: r.id, url: r.iconUrl });
@@ -109,7 +106,6 @@ async function main() {
     results.push(...out);
   }
 
-  // Re-testa sequencialmente eventuais resets transitórios de CDN (ex: game.gtimg.cn)
   for (let i = 0; i < results.length; i++) {
     if (!results[i].ok) {
       await new Promise((resolve) => setTimeout(resolve, 1000));

@@ -1,7 +1,6 @@
 import {
   BOOT_BY_ID,
   CHAMPION_BY_ID,
-  ENCHANT_BY_ID,
   ITEM_BY_ID,
   RUNE_BY_ID,
 } from '../data';
@@ -17,7 +16,6 @@ import {
   type PassiveGroup,
   type ReactiveBootChoice,
   type ReactiveBuild,
-  type ReactiveEnchantChoice,
   type ReactiveItemSlot,
   type ReactiveRuneChoice,
   type ResolvedEarlyAlert,
@@ -69,7 +67,7 @@ function pickStarter(
     }
     if (
       c.triggerWhen === 'burst' &&
-      (analysis.enemyThreats.burst_ad.intensity + analysis.enemyThreats.burst_ap.intensity >= 2)
+      analysis.enemyThreats.burst_ad.intensity + analysis.enemyThreats.burst_ap.intensity >= 2
     ) {
       return c;
     }
@@ -91,14 +89,12 @@ function pickAutoBranch(champ: Champion, analysis: CompAnalysis): BuildBranch {
     analysis.enemyThreats.burst_ap.intensity +
     analysis.enemyThreats.stealth.intensity;
 
-  // Check AP flex first if ally comp lacks AP (e.g. Kai'Sa / Amumu / Karma)
   for (const br of branches) {
     if (br.activateWhen?.missingAp && analysis.missingAp) {
       return br;
     }
   }
 
-  // Score conditional branches deterministically
   let best: BuildBranch | null = null;
   let bestScore = 0;
 
@@ -158,7 +154,28 @@ function getReactiveMetaForItem(
       priorityTag: 'Anti-Escudo',
     };
   }
-  if (item.id === 'terminus' || item.id === 'cajado_do_vazio' || item.armorPen || item.magicPen) {
+  if (item.id === 'ampulheta_de_zhonya') {
+    return {
+      triggeredBy: threatIds.slice(0, 3),
+      reason: `Estase 2.5s vs burst de ${names}`,
+      priorityTag: 'Ativo · Estase',
+    };
+  }
+  if (item.id === 'cimitarra_mercurial') {
+    return {
+      triggeredBy: threatIds.slice(0, 3),
+      reason: `Limpa CC de ${names}`,
+      priorityTag: 'Ativo · Cleanse',
+    };
+  }
+  if (item.id === 'placa_gargolitica') {
+    return {
+      triggeredBy: threatIds.slice(0, 3),
+      reason: `Escudo massivo vs ${names}`,
+      priorityTag: 'Ativo · Frontline',
+    };
+  }
+  if (item.id === 'terminus' || item.id === 'cajado_do_vazio' || item.id === 'florescer_sombrio' || item.armorPen || item.magicPen) {
     return {
       triggeredBy: threatIds.slice(0, 3),
       reason: `Perfura defesa de ${names}`,
@@ -186,7 +203,7 @@ function getReactiveMetaForItem(
       priorityTag: 'Anti-Crit',
     };
   }
-  if (item.id === 'forca_da_natureza' || item.id === 'limite_da_razao') {
+  if (item.id === 'forca_da_natureza' || item.id === 'baimo_rookern' || item.id === 'limite_da_razao') {
     return {
       triggeredBy: threatIds.slice(0, 3),
       reason: `Segura dano AP de ${names}`,
@@ -212,7 +229,7 @@ function chooseBoot(
   enemyLaner: Champion | null,
   analysis: CompAnalysis
 ): ReactiveBootChoice {
-  const defaultBoot = BOOT_BY_ID[champ.defaultBoot]!;
+  const defaultBoot = BOOT_BY_ID[champ.defaultBoot] ?? BOOT_BY_ID['botas_blindadas']!;
   const adIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'crit_aa']);
   const apIds = pickThreatIds(analysis.enemyThreats, ['burst_ap', 'hard_cc']);
 
@@ -239,7 +256,9 @@ function chooseBoot(
 
   if (
     enemyLaner?.threats.includes('burst_ad') &&
-    (champ.combatRole === 'control_mage' || champ.combatRole === 'marksman' || champ.combatRole === 'assassin') &&
+    (champ.combatRole === 'control_mage' ||
+      champ.combatRole === 'marksman' ||
+      champ.combatRole === 'assassin') &&
     champ.id !== 'yasuo'
   ) {
     const boot = BOOT_BY_ID['botas_blindadas']!;
@@ -269,73 +288,6 @@ function chooseBoot(
   };
 }
 
-function chooseEnchant(champ: Champion, analysis: CompAnalysis): ReactiveEnchantChoice {
-  const defaultEnchant = ENCHANT_BY_ID[champ.defaultEnchant]!;
-  const burstIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap', 'stealth']);
-  const ccIds = analysis.enemyThreats.hard_cc.championIds;
-  const diveIds = analysis.enemyThreats.dive.championIds;
-
-  const hasHardAssassin = burstIds.some((id) => {
-    const e = CHAMPION_BY_ID[id];
-    return e && (e.combatRole === 'assassin' || e.id === 'zed' || e.id === 'evelynn' || e.id === 'khazix' || e.id === 'syndra');
-  });
-
-  if (
-    (champ.isSquishy || champ.id === 'yasuo') &&
-    hasHardAssassin &&
-    champ.combatRole !== 'enchanter'
-  ) {
-    const enchant = ENCHANT_BY_ID['estase']!;
-    return {
-      enchant,
-      reason: `vs burst de ${shortNames(burstIds)}`,
-      triggeredBy: burstIds.slice(0, 3),
-      isAdapted: enchant.id !== defaultEnchant.id,
-    };
-  }
-
-  if (
-    ccIds.length >= 2 &&
-    (champ.combatRole === 'marksman' || champ.combatRole === 'skirmisher' || champ.combatRole === 'assassin')
-  ) {
-    const enchant = ENCHANT_BY_ID['bandana_de_mercurio']!;
-    return {
-      enchant,
-      reason: `Limpa CC de ${shortNames(ccIds)}`,
-      triggeredBy: ccIds.slice(0, 3),
-      isAdapted: enchant.id !== defaultEnchant.id,
-    };
-  }
-
-  if (champ.combatRole === 'enchanter' && diveIds.length >= 1) {
-    const enchant = ENCHANT_BY_ID['repulsor']!;
-    return {
-      enchant,
-      reason: `Empurra dive de ${shortNames(diveIds)}`,
-      triggeredBy: diveIds.slice(0, 3),
-      isAdapted: enchant.id !== defaultEnchant.id,
-    };
-  }
-
-  if (champ.isFrontline && (burstIds.length >= 2 || diveIds.length >= 2)) {
-    const enchant = ENCHANT_BY_ID['gargolitica']!;
-    const ids = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap', 'dive']);
-    return {
-      enchant,
-      reason: `Escudo alto vs ${shortNames(ids)}`,
-      triggeredBy: ids.slice(0, 3),
-      isAdapted: enchant.id !== defaultEnchant.id,
-    };
-  }
-
-  return {
-    enchant: defaultEnchant,
-    reason: defaultEnchant.tacticalReason,
-    triggeredBy: [],
-    isAdapted: false,
-  };
-}
-
 function chooseRunes(
   champ: Champion,
   enemyLaner: Champion | null,
@@ -347,38 +299,47 @@ function chooseRunes(
   let secondaryAdaptedReason: string | null = null;
   let secondaryTriggeredBy: string[] = [];
 
+  const canUseResolveSecondary = champ.defaultRunes.primaryTree !== 'resolve';
+  const canUsePrecisionSecondary = champ.defaultRunes.primaryTree !== 'precision';
+
   const burstIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap', 'dive']);
   const pokeIds = analysis.enemyThreats.poke.championIds;
   const ccIds = analysis.enemyThreats.hard_cc.championIds;
 
-  if (champ.defaultRunes.primaryTree !== 'resolve') {
-    if (
-      enemyLaner &&
-      (enemyLaner.threats.includes('burst_ad') ||
-        enemyLaner.threats.includes('burst_ap') ||
-        enemyLaner.threats.includes('dive'))
-    ) {
-      secondary = RUNE_BY_ID['osso_revestido']!;
-      secondaryAdaptedReason = `Vs burst de ${enemyLaner.name}`;
-      secondaryTriggeredBy = [enemyLaner.id];
-    } else if (enemyLaner && enemyLaner.threats.includes('poke')) {
-      secondary = RUNE_BY_ID['ventos_revigorantes']!;
-      secondaryAdaptedReason = `Vs poke de ${enemyLaner.name}`;
-      secondaryTriggeredBy = [enemyLaner.id];
-    } else if (ccIds.length >= 2 && (champ.combatRole === 'skirmisher' || champ.combatRole === 'engage')) {
-      secondary = RUNE_BY_ID['perseveranca']!;
-      secondaryAdaptedReason = `Vs CC de ${shortNames(ccIds)}`;
-      secondaryTriggeredBy = ccIds.slice(0, 3);
-    } else if (burstIds.length >= 2 && champ.isSquishy) {
-      secondary = RUNE_BY_ID['osso_revestido']!;
-      secondaryAdaptedReason = `Vs burst de ${shortNames(burstIds)}`;
-      secondaryTriggeredBy = burstIds.slice(0, 3);
-    } else if (pokeIds.length >= 2) {
-      secondary = RUNE_BY_ID['ventos_revigorantes']!;
-      secondaryAdaptedReason = `Vs poke de ${shortNames(pokeIds)}`;
-      secondaryTriggeredBy = pokeIds.slice(0, 3);
-    }
-  } else if (analysis.enemyThreats.tanks.intensity >= 2 && champ.combatRole === 'frontline') {
+  if (
+    canUseResolveSecondary &&
+    (enemyLaner?.threats.includes('burst_ad') ||
+      enemyLaner?.threats.includes('burst_ap') ||
+      enemyLaner?.threats.includes('dive') ||
+      (champ.isSquishy && burstIds.length >= 2))
+  ) {
+    secondary = RUNE_BY_ID['osso_revestido']!;
+    secondaryTriggeredBy = enemyLaner && burstIds.includes(enemyLaner.id)
+      ? [enemyLaner.id]
+      : burstIds.slice(0, 2);
+    secondaryAdaptedReason = `Vs burst de ${shortNames(secondaryTriggeredBy)}`;
+  } else if (
+    canUseResolveSecondary &&
+    (enemyLaner?.threats.includes('poke') || pokeIds.length >= 2)
+  ) {
+    secondary = RUNE_BY_ID['ventos_revigorantes']!;
+    secondaryTriggeredBy = enemyLaner && pokeIds.includes(enemyLaner.id)
+      ? [enemyLaner.id]
+      : pokeIds.slice(0, 2);
+    secondaryAdaptedReason = `Sustain vs poke de ${shortNames(secondaryTriggeredBy)}`;
+  } else if (
+    canUseResolveSecondary &&
+    ccIds.length >= 2 &&
+    (champ.isFrontline || champ.combatRole === 'skirmisher')
+  ) {
+    secondary = RUNE_BY_ID['perseveranca']!;
+    secondaryTriggeredBy = ccIds.slice(0, 2);
+    secondaryAdaptedReason = `Defesa extra sob CC (${shortNames(ccIds)})`;
+  } else if (
+    canUsePrecisionSecondary &&
+    analysis.enemyThreats.tanks.intensity >= 2 &&
+    champ.combatRole === 'frontline'
+  ) {
     secondary = RUNE_BY_ID['dilacerar']!;
     secondaryAdaptedReason = `Vs tanks (${shortNames(analysis.enemyThreats.tanks.championIds)})`;
     secondaryTriggeredBy = analysis.enemyThreats.tanks.championIds.slice(0, 3);
@@ -419,7 +380,6 @@ export function buildReactivePlan(
     directEnemyLaner ?? (fallbackEnemyLane ? draft.enemies[fallbackEnemyLane] : null);
   const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] : null;
 
-  // Determine starter & build branch
   const selectedStarter = pickStarter(
     champ.buildTree.starterChoices,
     analysis,
@@ -432,12 +392,29 @@ export function buildReactivePlan(
     (branchOverrideId && champ.buildTree.branches.find((b) => b.id === branchOverrideId)) ||
     autoBranch;
 
-  // Strict Mathematical Passive Group Lock!
+  // Strict Mathematical Passive Group Lock (Lifeline, Spellblade, Last Whisper, Active Item limit = 1, Tear, Support Quest)!
   const targetMaxFinishedItems = roleQuestActive ? 6 : 5;
   const chosenIds = new Set<string>();
   const usedPassiveGroups = new Map<PassiveGroup, string>();
   const blockedPassiveConflicts: string[] = [];
   const items: ReactiveItemSlot[] = [];
+
+  const makeSlot = (
+    slotIndex: number,
+    item: Item,
+    roleLabel: ReactiveItemSlot['roleLabel'],
+    customReason?: string
+  ): ReactiveItemSlot => {
+    const meta = getReactiveMetaForItem(item, analysis);
+    return {
+      slotIndex,
+      item,
+      roleLabel,
+      reason: customReason ?? meta.reason,
+      triggeredBy: meta.triggeredBy,
+      priorityTag: meta.priorityTag,
+    };
+  };
 
   const tryAddItem = (
     itemId: string,
@@ -452,52 +429,62 @@ export function buildReactivePlan(
     if (item.passiveGroup) {
       const existing = usedPassiveGroups.get(item.passiveGroup);
       if (existing) {
-        blockedPassiveConflicts.push(`${item.name} bloqueado (conflita com ${ITEM_BY_ID[existing]?.name ?? existing} [${item.passiveGroup}])`);
+        blockedPassiveConflicts.push(
+          `${item.name} bloqueado (conflita com ${ITEM_BY_ID[existing]?.name ?? existing} [${item.passiveGroup}])`
+        );
         return false;
       }
       usedPassiveGroups.set(item.passiveGroup, item.id);
     }
 
     chosenIds.add(item.id);
-    const meta = getReactiveMetaForItem(item, analysis);
-    items.push({
-      slotIndex: items.length + 1,
-      item,
-      roleLabel,
-      reason: customReason ?? meta.reason,
-      triggeredBy: meta.triggeredBy,
-      priorityTag: meta.priorityTag,
-    });
+    items.push(makeSlot(items.length + 1, item, roleLabel, customReason));
     return true;
   };
 
   // 1. Starter item
   tryAddItem(selectedStarter.itemId, '1º Item', selectedStarter.tacticalReason);
 
-  // 2. Non-negotiable Anchor items (e.g., Guinsoo on Kai'Sa, Shieldbow on Yasuo)
+  // 2. Non-negotiable Anchor items
   for (const aid of champ.buildTree.anchorItems) {
     tryAddItem(aid, 'Âncora');
   }
 
-  // 3. Branch items (skipping any passiveGroup conflict!)
+  // 3. Branch items
   for (const bid of activeBranch.items) {
     tryAddItem(bid, 'Ramo');
   }
 
-  // 4. Fill remaining slots up to 5 (or 6 if Role Quest 7th Slot is ON) from reactive / seventh candidates
+  // 4. Patch 7.3 reactive fill candidates + 7th slot (Role Quest)
   const isApMode = champ.damageType === 'ap' || activeBranch.id === 'ap_flex';
+  const burstIds = pickThreatIds(analysis.enemyThreats, ['burst_ad', 'burst_ap', 'stealth']);
+  const hasHardAssassin = burstIds.some((id) => {
+    const e = CHAMPION_BY_ID[id];
+    return e && (e.combatRole === 'assassin' || ['zed', 'evelynn', 'khazix', 'syndra', 'fizz', 'akali', 'talon', 'rengar', 'katarina'].includes(e.id));
+  });
+
   const fillCandidates = [
     ...champ.buildTree.seventhSlotCandidates,
     ...(isApMode
-      ? ['cajado_do_vazio', 'veu_da_banshee', 'refletor_cristalino', 'morellonomicon', 'tridente_oceanico']
+      ? ['ampulheta_de_zhonya', 'cajado_do_vazio', 'veu_da_banshee', 'refletor_cristalino', 'morellonomicon', 'tridente_oceanico']
       : champ.combatRole === 'frontline' || champ.combatRole === 'engage'
-        ? ['armadura_de_warmog', 'pressagio_de_randuin', 'forca_da_natureza', 'coracao_congelado', 'semblante_espiritual']
+        ? ['placa_gargolitica', 'armadura_de_warmog', 'pressagio_de_randuin', 'forca_da_natureza', 'coracao_congelado', 'semblante_espiritual']
         : champ.combatRole === 'enchanter'
-          ? ['morellonomicon', 'voto_do_protetor', 'mandato_imperial', 'armadura_de_warmog']
-          : ['anjo_guardiao', 'danca_da_morte', 'limite_da_razao', 'lembrete_mortal', 'sedenta_por_sangue', 'presa_da_serpente']),
+          ? ['morellonomicon', 'redencao', 'voto_do_protetor', 'mandato_imperial', 'armadura_de_warmog']
+          : ['anjo_guardiao', 'cimitarra_mercurial', 'danca_da_morte', 'limite_da_razao', 'lembrete_mortal', 'sedenta_por_sangue', 'presa_da_serpente']),
   ];
 
-  // Prioritize anti-heal/anti-shield if draft requires it and not yet in build
+  // Prioritize active defensive item or anti-heal / anti-shield if draft demands it
+  if (hasHardAssassin && isApMode && !usedPassiveGroups.has('active')) {
+    fillCandidates.unshift('ampulheta_de_zhonya');
+  } else if (
+    analysis.enemyThreats.hard_cc.intensity >= 2 &&
+    (champ.combatRole === 'marksman' || champ.combatRole === 'skirmisher') &&
+    !usedPassiveGroups.has('active')
+  ) {
+    fillCandidates.unshift('cimitarra_mercurial');
+  }
+
   if (analysis.enemyThreats.healing.intensity >= 1 && !items.some((s) => s.item.antiHeal)) {
     const gwId =
       champ.combatRole === 'engage' || champ.combatRole === 'frontline'
@@ -518,6 +505,28 @@ export function buildReactivePlan(
     tryAddItem(cid, label);
   }
 
+  // If 5 slots are full on a squishy AP mage vs a hard assassin and no Zhonya/Crown was built yet, swap 5th slot to Zhonya!
+  if (
+    !roleQuestActive &&
+    items.length === 5 &&
+    hasHardAssassin &&
+    isApMode &&
+    champ.isSquishy &&
+    !usedPassiveGroups.has('active') &&
+    !chosenIds.has('coroa_da_rainha') &&
+    ITEM_BY_ID['ampulheta_de_zhonya']
+  ) {
+    const zhonya = ITEM_BY_ID['ampulheta_de_zhonya']!;
+    const last = items[4];
+    if (last && !last.item.antiHeal && !last.item.antiShield) {
+      if (last.item.passiveGroup) usedPassiveGroups.delete(last.item.passiveGroup);
+      chosenIds.delete(last.item.id);
+      chosenIds.add(zhonya.id);
+      usedPassiveGroups.set('active', zhonya.id);
+      items[4] = makeSlot(5, zhonya, 'Reativo');
+    }
+  }
+
   // Early/mid anti-heal component alerts — lane-sensitive and branch-sensitive!
   const earlyAlerts: ResolvedEarlyAlert[] = [];
   const laneThreatSet = new Set<string>();
@@ -530,7 +539,6 @@ export function buildReactivePlan(
     const triggeredBy = pickThreatIds(analysis.enemyThreats, al.triggerThreats);
     if (triggeredBy.length === 0) continue;
 
-    // Resolve branch-appropriate component (AP branch / mage / enchanter -> Orbe do Oblívio 800g)
     let resolvedItemId = al.itemId;
     if (ITEM_BY_ID[al.itemId]?.antiHeal) {
       if (isApMode || champ.combatRole === 'enchanter') {
@@ -567,14 +575,12 @@ export function buildReactivePlan(
   }
 
   const boot = chooseBoot(champ, enemyLaner, analysis);
-  const enchant = chooseEnchant(champ, analysis);
   const runes = chooseRunes(champ, enemyLaner, analysis);
 
   return {
     champion: champ,
     items,
     boot,
-    enchant,
     runes,
     selectedBranchId: activeBranch.id,
     autoBranchId: autoBranch.id,

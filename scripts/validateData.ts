@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Boot, Champion, Enchant, Item, Rune } from '../src/engine/types.ts';
+import type { Boot, Champion, Item, Rune } from '../src/engine/types.ts';
 
 const dataDir = path.resolve(process.cwd(), 'src', 'data');
 
@@ -11,7 +11,6 @@ function loadJson<T>(filename: string): T {
 const champions = loadJson<Champion[]>('champions.json');
 const items = loadJson<Item[]>('items.json');
 const boots = loadJson<Boot[]>('boots.json');
-const enchants = loadJson<Enchant[]>('enchants.json');
 const runes = loadJson<Rune[]>('runes.json');
 
 const errors: string[] = [];
@@ -20,7 +19,6 @@ const warnings: string[] = [];
 const champIds = new Set(champions.map((c) => c.id));
 const itemMap = new Map(items.map((i) => [i.id, i]));
 const bootIds = new Set(boots.map((b) => b.id));
-const enchantIds = new Set(enchants.map((e) => e.id));
 const runeMap = new Map(runes.map((r) => [r.id, r]));
 
 function checkDuplicates(label: string, list: { id: string }[]) {
@@ -34,12 +32,16 @@ function checkDuplicates(label: string, list: { id: string }[]) {
 checkDuplicates('champions', champions);
 checkDuplicates('items', items);
 checkDuplicates('boots', boots);
-checkDuplicates('enchants', enchants);
 checkDuplicates('runes', runes);
 
 // Forbidden PC LoL errors
 const rawChampText = JSON.stringify(champions).toLowerCase();
-if (rawChampText.includes('nível 6') || rawChampText.includes('nivel 6') || rawChampText.includes('lv 6') || rawChampText.includes('lvl 6')) {
+if (
+  rawChampText.includes('nível 6') ||
+  rawChampText.includes('nivel 6') ||
+  rawChampText.includes('lv 6') ||
+  rawChampText.includes('lvl 6')
+) {
   errors.push('[domínio] Encontrado "nível 6" em champions.json — ultimate no Wild Rift é Nível 5!');
 }
 
@@ -49,9 +51,7 @@ for (const i of items) {
 }
 for (const b of boots) {
   if (!b.iconUrl?.startsWith('https://')) errors.push(`[boots] iconUrl inválido em "${b.id}"`);
-}
-for (const e of enchants) {
-  if (!e.iconUrl?.startsWith('https://')) errors.push(`[enchants] iconUrl inválido em "${e.id}"`);
+  if (!b.tier3IconUrl?.startsWith('https://')) errors.push(`[boots] tier3IconUrl inválido em "${b.id}"`);
 }
 for (const r of runes) {
   if (!r.iconUrl?.startsWith('https://')) errors.push(`[runes] iconUrl inválido em "${r.id}"`);
@@ -79,14 +79,18 @@ for (const c of champions) {
     for (const iid of br.items) {
       if (!itemMap.has(iid)) errors.push(`[${c.id}] branch "${br.id}" item inválido: "${iid}"`);
     }
-    // Check passiveGroup conflicts inside static anchor + branch combos
+    // Check passiveGroup conflicts inside starter[0] + anchor + branch combos
     const usedGroups = new Map<string, string>();
-    for (const checkId of [...bt.anchorItems, ...br.items]) {
+    const starterItemId = bt.starterChoices[0]?.itemId;
+    const sequence = [...(starterItemId ? [starterItemId] : []), ...bt.anchorItems, ...br.items];
+    for (const checkId of sequence) {
       const it = itemMap.get(checkId);
       if (it?.passiveGroup) {
         const prev = usedGroups.get(it.passiveGroup);
         if (prev && prev !== it.id) {
-          errors.push(`[${c.id}] conflito de passiveGroup "${it.passiveGroup}" entre "${prev}" e "${it.id}" no ramo "${br.id}".`);
+          errors.push(
+            `[${c.id}] conflito de passiveGroup "${it.passiveGroup}" entre "${prev}" e "${it.id}" no ramo "${br.id}".`
+          );
         }
         usedGroups.set(it.passiveGroup, it.id);
       }
@@ -99,7 +103,7 @@ for (const c of champions) {
     if (!itemMap.has(sev)) errors.push(`[${c.id}] seventhSlotCandidate inválido: "${sev}"`);
   }
 
-  // Yasuo sanity rule from meta research
+  // Yasuo sanity rule
   if (c.id === 'yasuo') {
     if (c.buildTree.starterChoices.some((s) => s.itemId === 'gume_do_infinito')) {
       errors.push('[yasuo] Gume do Infinito não pode ser 1º item!');
@@ -110,7 +114,6 @@ for (const c of champions) {
   }
 
   if (!bootIds.has(c.defaultBoot)) errors.push(`[${c.id}] defaultBoot inválido: "${c.defaultBoot}"`);
-  if (!enchantIds.has(c.defaultEnchant)) errors.push(`[${c.id}] defaultEnchant inválido: "${c.defaultEnchant}"`);
 
   // Runes integrity
   const ks = runeMap.get(c.defaultRunes.keystone);
@@ -144,8 +147,8 @@ for (const c of champions) {
 const laneCounts: Record<string, number> = { baron: 0, jungle: 0, mid: 0, dragon: 0, support: 0 };
 for (const c of champions) laneCounts[c.primaryLane] = (laneCounts[c.primaryLane] ?? 0) + 1;
 
-console.log('=== RiftDiff Data Validator v2 ===');
-console.log(`Campeões: ${champions.length} | Itens: ${items.length} | Botas: ${boots.length} | Encantamentos: ${enchants.length} | Runas: ${runes.length}`);
+console.log('=== RiftDiff Data Validator (Patch 7.3) ===');
+console.log(`Campeões: ${champions.length} | Itens: ${items.length} | Botas: ${boots.length} | Runas: ${runes.length}`);
 console.log('Distribuição:', laneCounts);
 
 if (warnings.length > 0) {
@@ -158,4 +161,4 @@ if (errors.length > 0) {
   for (const e of errors) console.error('  ✗', e);
   process.exit(1);
 }
-console.log('\n✓ Integridade referencial, árvores de build e passivas únicas 100% válidas!');
+console.log('\n✓ Integridade referencial, árvores Patch 7.3 e passivas únicas 100% válidas!');

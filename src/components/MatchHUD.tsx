@@ -9,6 +9,7 @@ import {
   Gift,
   Lock,
   Plus,
+  ShieldCheck,
   ThumbsDown,
   ThumbsUp,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import { BRAND, getChampionSplashUrl } from '../config/brand';
 import { CHAMPION_BY_ID } from '../data';
 import {
   COMBAT_ROLE_LABELS,
+  LANES_ORDER,
   type BuildBranchId,
   type DraftState,
   type ReactiveBuild,
@@ -47,6 +49,20 @@ interface InspectedSlot {
   iconUrl: string;
 }
 
+function shortKeystoneLabel(name: string): string {
+  const map: Record<string, string> = {
+    'Aperto dos Mortos-Vivos': 'Aperto',
+    'Cometa Arcano': 'Cometa',
+    'Agilidade nos Pés': 'Agilidade',
+    'Primeiro Ataque': '1º Ataque',
+    'Invocar Aery': 'Aery',
+    'Soberano Glacial': 'Soberano',
+    'Ímpeto Gradual': 'Ímpeto',
+    'Colheita Sombria': 'Colheita',
+  };
+  return map[name] ?? name;
+}
+
 export function MatchHUD({
   build,
   draft,
@@ -62,12 +78,11 @@ export function MatchHUD({
   const [loggedResult, setLoggedResult] = useState<'win' | 'loss' | null>(null);
   const [inspected, setInspected] = useState<InspectedSlot | null>(null);
 
-  const { champion, items, boot, enchant, runes, availableBranches, starterChoices, earlyAlerts } =
-    build;
+  const { champion, items, boot, runes, availableBranches, starterChoices, earlyAlerts } = build;
   const enemyLanerId = draft.enemies[draft.myLane];
   const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] : null;
+  const enemyCount = LANES_ORDER.filter((l) => Boolean(draft.enemies[l])).length;
 
-  // Reset inspected tooltip when switching champion or branch
   useEffect(() => {
     const firstReactive = items.find((s) => s.triggeredBy.length > 0) ?? items[0];
     if (firstReactive) {
@@ -88,10 +103,10 @@ export function MatchHUD({
     onRecordResult(champion.id, result);
   };
 
-  // Deduplicated 1-line tactical triggers under the build strip (skip currently inspected slot)
+  // Deduplicated 1-line tactical triggers under the build strip
   const criticalLines: { id: string; text: string; tag: string; triggeredBy: string[]; iconUrl: string }[] = [];
   for (const s of items) {
-    if (s.triggeredBy.length > 0 && s.item.id !== inspected?.id && criticalLines.length < 2) {
+    if (s.triggeredBy.length > 0 && s.item.id !== inspected?.id && criticalLines.length < 3) {
       criticalLines.push({
         id: `item-${s.item.id}`,
         tag: s.priorityTag ?? s.item.name,
@@ -108,18 +123,6 @@ export function MatchHUD({
       text: boot.reason,
       triggeredBy: boot.triggeredBy,
       iconUrl: boot.boot.iconUrl,
-    });
-  }
-  if (enchant.enchant.id !== inspected?.id && (enchant.isAdapted || enchant.triggeredBy.length > 0)) {
-    const cleanedReason = enchant.reason
-      .replace(new RegExp(`^${enchant.enchant.name}\\s+`, 'i'), '')
-      .trim();
-    criticalLines.push({
-      id: 'enchant-line',
-      tag: enchant.enchant.name,
-      text: cleanedReason,
-      triggeredBy: enchant.triggeredBy,
-      iconUrl: enchant.enchant.iconUrl,
     });
   }
 
@@ -164,7 +167,7 @@ export function MatchHUD({
                   ? 'bg-[#D4A94E] border-[#D4A94E] text-[#08090C]'
                   : 'bg-[#08090C]/80 border-white/15 text-slate-200 hover:border-[#D4A94E]/60'
               }`}
-              title="Missão de Rota (Patch 8.0) — libera 6º item completo + bota"
+              title="Missão de Rota — libera 6º item completo + bota"
             >
               <Plus className="w-3 h-3" />
               7º Slot (Missão)
@@ -190,7 +193,7 @@ export function MatchHUD({
               </div>
             </div>
 
-            {enemyLaner && (
+            {enemyLaner ? (
               <div className="flex items-center gap-2 bg-[#08090C]/80 border border-[#F43F5E]/40 px-2.5 py-1.5 rounded-lg shrink-0">
                 <span className="font-telemetry font-bold text-xs uppercase text-[#FB7185]">VS</span>
                 <ChampionAvatar champion={enemyLaner} size="sm" ring="danger" rounded="circle" />
@@ -198,6 +201,13 @@ export function MatchHUD({
                   {enemyLaner.name}
                 </span>
               </div>
+            ) : (
+              enemyCount === 0 && (
+                <div className="flex items-center gap-1.5 bg-[#08090C]/80 border border-[#10B981]/40 px-2.5 py-1.5 rounded-lg shrink-0 text-[11px] font-bold text-[#34D399]">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  First Pick
+                </div>
+              )
             )}
           </div>
 
@@ -233,14 +243,24 @@ export function MatchHUD({
         </div>
       </div>
 
-      {/* Main Content Wrapper (blurred cleanly if free daily limit reached) */}
+      {/* Main Content Wrapper */}
       <div className="relative">
         <div
           className={`space-y-3 transition ${
             isPaywalled ? 'blur-md select-none pointer-events-none opacity-70' : ''
           }`}
         >
-          {/* EARLY / MID ANTI-HEAL COMPONENT ALERTS (lane- & branch-sensitive) */}
+          {enemyCount === 0 && (
+            <div className="rounded-xl border border-[#10B981]/30 bg-[#10B981]/10 px-3 py-2 text-xs text-slate-200 flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#34D399] shrink-0" />
+              <span>
+                <strong>Build base de First Pick (Patch 7.3):</strong> preencha os inimigos no
+                draft ao lado quando pickarem pra adaptar itens reativos e runa secundária.
+              </span>
+            </div>
+          )}
+
+          {/* EARLY / MID ANTI-HEAL COMPONENT ALERTS */}
           {earlyAlerts.length > 0 && (
             <div className="flex flex-col gap-1.5">
               {earlyAlerts.map((alert) => {
@@ -296,13 +316,13 @@ export function MatchHUD({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   1º Item
                 </span>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 flex-wrap">
                   {starterChoices.map((sc) => (
                     <button
                       key={sc.item.id}
                       type="button"
                       onClick={() => onSelectStarter(sc.item.id)}
-                      className={`flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-semibold border transition ${
+                      className={`flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-semibold border transition touch-manipulation ${
                         sc.isSelected
                           ? 'bg-[#181B22] border-[#D4A94E]/70 text-[#F8FAFC]'
                           : 'bg-transparent border-white/[0.08] text-slate-400 hover:text-white'
@@ -316,8 +336,8 @@ export function MatchHUD({
               </div>
             )}
 
-            {/* Real Icon Chain: wraps cleanly on 390px mobile; single row on desktop */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-y-3 gap-x-1 sm:gap-1.5 pb-1 pt-2 sm:overflow-x-auto no-scrollbar">
+            {/* Real Icon Chain (5 items + coupled Boot T2->T3) */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-y-3.5 gap-x-1 sm:gap-1.5 pb-1 pt-2.5 sm:overflow-x-auto no-scrollbar">
               <div className="flex items-center gap-1 sm:gap-1.5 flex-wrap sm:flex-nowrap">
                 {items.map((slot, idx) => {
                   const isSelected = inspected?.id === slot.item.id;
@@ -328,7 +348,9 @@ export function MatchHUD({
                       id: slot.item.id,
                       name: slot.item.name,
                       goldCost: slot.item.goldCost,
-                      tag: slot.priorityTag ?? slot.roleLabel,
+                      tag: slot.item.isActive
+                        ? slot.priorityTag ?? 'Ativo (Máx. 1)'
+                        : slot.priorityTag ?? slot.roleLabel,
                       reason: slot.reason,
                       triggeredBy: slot.triggeredBy,
                       iconUrl: slot.item.iconUrl,
@@ -344,11 +366,13 @@ export function MatchHUD({
                         className={`relative rounded-lg p-[2px] transition touch-manipulation ${
                           isSelected
                             ? 'ring-2 ring-[#D4A94E] scale-[1.04]'
-                            : isSeventh
-                              ? 'ring-1 ring-[#D4A94E]/60'
-                              : hasThreat
-                                ? 'ring-1 ring-[#F43F5E]/65'
-                                : 'ring-1 ring-white/10 hover:ring-white/30'
+                            : slot.item.isActive
+                              ? 'ring-1 ring-[#10B981]/70'
+                              : isSeventh
+                                ? 'ring-1 ring-[#D4A94E]/60'
+                                : hasThreat
+                                  ? 'ring-1 ring-[#F43F5E]/65'
+                                  : 'ring-1 ring-white/10 hover:ring-white/30'
                         }`}
                       >
                         <MediaIcon
@@ -378,13 +402,12 @@ export function MatchHUD({
                 })}
               </div>
 
-              {/* Subtle separator between main item slots and the coupled Boot+Enchantment slot */}
               <div className="hidden sm:block px-0.5 text-slate-600 font-bold text-sm shrink-0">+</div>
 
-              {/* Single Coupled Module: Boot + Enchantment (always visible, zero clipping!) */}
-              <div className="relative rounded-xl bg-[#181B22] border border-[#D4A94E]/40 px-1.5 py-1.5 flex items-center gap-1.5 shrink-0">
+              {/* Single Coupled Module: Boot T2 -> Tier 3 Noxian Upgrade (10 min) */}
+              <div className="relative rounded-xl bg-[#181B22] border border-[#D4A94E]/40 px-2 pt-2.5 pb-1.5 flex items-center gap-1.5 shrink-0">
                 <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-px rounded bg-[#08090C] border border-white/10 text-[8px] font-bold uppercase tracking-wider text-slate-300 whitespace-nowrap leading-none">
-                  Após 1º/2º item
+                  Bota · T3 10m
                 </span>
 
                 <button
@@ -394,7 +417,7 @@ export function MatchHUD({
                       id: boot.boot.id,
                       name: boot.boot.name,
                       goldCost: boot.boot.goldCost,
-                      tag: boot.isAdapted ? 'Bota Adaptada' : 'Bota',
+                      tag: boot.isAdapted ? 'Bota Adaptada' : 'Bota T2',
                       reason: boot.reason,
                       triggeredBy: boot.triggeredBy,
                       iconUrl: boot.boot.iconUrl,
@@ -412,7 +435,7 @@ export function MatchHUD({
                     src={boot.boot.iconUrl}
                     alt={boot.boot.name}
                     category="boot"
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-md"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-md"
                   />
                   {boot.triggeredBy.length > 0 && (
                     <div className="absolute -top-1.5 -right-1.5">
@@ -432,37 +455,27 @@ export function MatchHUD({
                   type="button"
                   onClick={() =>
                     setInspected({
-                      id: enchant.enchant.id,
-                      name: enchant.enchant.name,
-                      goldCost: enchant.enchant.goldCost,
-                      tag: `Encantamento · ${enchant.enchant.activeCooldown}`,
-                      reason: enchant.reason,
-                      triggeredBy: enchant.triggeredBy,
-                      iconUrl: enchant.enchant.iconUrl,
+                      id: `${boot.boot.id}_t3`,
+                      name: boot.boot.tier3Name,
+                      goldCost: boot.boot.tier3GoldCost,
+                      tag: 'Evolução T3 (10m)',
+                      reason: boot.boot.tier3Summary,
+                      triggeredBy: [],
+                      iconUrl: boot.boot.tier3IconUrl,
                     })
                   }
                   className={`relative rounded-md p-[1.5px] transition touch-manipulation ${
-                    inspected?.id === enchant.enchant.id
+                    inspected?.id === `${boot.boot.id}_t3`
                       ? 'ring-2 ring-[#D4A94E]'
                       : 'ring-1 ring-[#D4A94E]/50'
                   }`}
                 >
                   <MediaIcon
-                    src={enchant.enchant.iconUrl}
-                    alt={enchant.enchant.name}
-                    category="enchant"
-                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-md"
+                    src={boot.boot.tier3IconUrl}
+                    alt={boot.boot.tier3Name}
+                    category="boot"
+                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-md"
                   />
-                  {enchant.triggeredBy.length > 0 && (
-                    <div className="absolute -top-1.5 -right-1.5">
-                      <ChampionAvatar
-                        championId={enchant.triggeredBy[0]}
-                        size="xs"
-                        ring="danger"
-                        rounded="circle"
-                      />
-                    </div>
-                  )}
                 </button>
               </div>
             </div>
@@ -537,10 +550,10 @@ export function MatchHUD({
             )}
           </div>
 
-          {/* VISUAL RUNES ROW (Circular Real Icons — wraps cleanly on mobile, single row on desktop) */}
+          {/* VISUAL RUNES ROW */}
           <div className="pro-surface rounded-xl px-3.5 py-3 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 sm:gap-3">
-              {/* Keystone Larger — with short name below for symmetry */}
+              {/* Keystone Larger — with short name below */}
               <div className="flex flex-col items-center gap-0.5 shrink-0" title={runes.keystone.name}>
                 <div className="p-0.5 rounded-full ring-2 ring-[#D4A94E] bg-[#08090C]">
                   <MediaIcon
@@ -552,13 +565,7 @@ export function MatchHUD({
                   />
                 </div>
                 <span className="text-[10px] font-bold text-[#F8FAFC] max-w-[78px] truncate text-center leading-tight">
-                  {runes.keystone.name
-                    .replace('Aprimoramento ', '')
-                    .replace('Aperto dos Mortos-Vivos', 'Aperto')
-                    .replace('Cometa Arcano', 'Cometa')
-                    .replace('Invocar ', '')
-                    .replace('Agilidade nos Pés', 'Agilidade')
-                    .replace('Primeiro Ataque', '1º Ataque')}
+                  {shortKeystoneLabel(runes.keystone.name)}
                 </span>
               </div>
 
@@ -582,7 +589,7 @@ export function MatchHUD({
                       />
                     </div>
                     <span className="text-[10px] font-medium text-slate-300 max-w-[78px] truncate text-center">
-                      {r.name.replace('Lenda: ', '').replace('Entrega de ', '').replace('Golpe de ', '')}
+                      {r.name.replace('Lenda: ', '').replace('Golpe de ', '')}
                     </span>
                   </div>
                 ))}
@@ -591,7 +598,7 @@ export function MatchHUD({
 
             <div className="hidden sm:block w-px h-8 bg-white/10 shrink-0" />
 
-            {/* Secondary Rune (Adapted w/ Enemy Mini-Badge) */}
+            {/* Secondary Rune */}
             <div className="flex items-center gap-2.5 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-white/[0.06]">
               <div className="relative shrink-0">
                 <div
@@ -633,7 +640,7 @@ export function MatchHUD({
             </div>
           </div>
 
-          {/* 15-SECOND TIMELINE (3 Clean Columns) + Lose Condition */}
+          {/* 15-SECOND TIMELINE + Lose Condition */}
           <div className="pro-surface rounded-xl overflow-hidden">
             <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06]">
               {[
