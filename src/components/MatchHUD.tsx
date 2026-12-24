@@ -70,6 +70,13 @@ function shortKeystoneLabel(name: string): string {
   return map[name] ?? name;
 }
 
+function displayRoleLabel(roleLabel: ReactiveBuild['items'][number]['roleLabel']): string {
+  if (roleLabel === '1º Item') return 'Core 1';
+  if (roleLabel === 'Âncora' || roleLabel === 'Ramo') return 'Core';
+  if (roleLabel === 'Reativo') return 'Situacional';
+  return roleLabel;
+}
+
 export function MatchHUD({
   build,
   draft,
@@ -117,6 +124,7 @@ export function MatchHUD({
       ? CHAMPION_BY_ID[draft.enemies[partnerLane]!] ?? null
       : null;
 
+  // Reset inspected tooltip when switching champion or branch
   useEffect(() => {
     const firstReactive = items.find((s) => s.triggeredBy.length > 0) ?? items[0];
     if (firstReactive) {
@@ -124,7 +132,7 @@ export function MatchHUD({
         id: firstReactive.item.id,
         name: firstReactive.item.name,
         goldCost: firstReactive.item.goldCost,
-        tag: firstReactive.priorityTag ?? firstReactive.roleLabel,
+        tag: firstReactive.priorityTag ?? displayRoleLabel(firstReactive.roleLabel),
         reason: firstReactive.reason,
         triggeredBy: firstReactive.triggeredBy,
         iconUrl: firstReactive.item.iconUrl,
@@ -137,13 +145,13 @@ export function MatchHUD({
     onRecordResult(champion.id, result);
   };
 
-  // Deduplicated 1-line tactical triggers under the build strip
+  // Deduplicated 1-line tactical triggers under the build strip (always show actual item name!)
   const criticalLines: { id: string; text: string; tag: string; triggeredBy: string[]; iconUrl: string }[] = [];
   for (const s of items) {
     if (s.triggeredBy.length > 0 && s.item.id !== inspected?.id && criticalLines.length < 3) {
       criticalLines.push({
         id: `item-${s.item.id}`,
-        tag: s.priorityTag ?? s.item.name,
+        tag: s.item.name,
         text: s.reason,
         triggeredBy: s.triggeredBy,
         iconUrl: s.item.iconUrl,
@@ -248,7 +256,7 @@ export function MatchHUD({
                       <ChampionAvatar champion={allyPartner} size="sm" ring="edge" rounded="circle" />
                     </div>
                     <span className="text-[11px] font-bold text-[#34D399] hidden md:inline">
-                      {champion.name}+{allyPartner.name}
+                      {champion.name} + {allyPartner.name}
                     </span>
                   </>
                 )}
@@ -378,7 +386,7 @@ export function MatchHUD({
           )}
 
           {/* SPELLS + SKILL PRIORITY STRIP */}
-          <div className="pro-surface rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="pro-surface rounded-xl px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
             {/* Summoner Spells */}
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="flex items-center gap-1.5 shrink-0">
@@ -409,7 +417,7 @@ export function MatchHUD({
                 ))}
               </div>
               <div className="min-w-0 leading-tight">
-                <div className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5">
+                <div className="text-xs font-bold text-[#F8FAFC] flex items-center gap-1.5 flex-wrap">
                   <span>{spells.map((s) => s.spell.name).join(' + ')}</span>
                   {spells[1]?.isAdapted && (
                     <span className="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/35">
@@ -417,14 +425,14 @@ export function MatchHUD({
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-slate-400 truncate max-w-[230px] sm:max-w-[280px]">
+                <p className="text-[11px] text-slate-400 leading-snug">
                   {spells[1]?.reason ?? spells[0]?.reason}
                 </p>
               </div>
             </div>
 
             {/* Skill Order Telemetry */}
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center justify-between sm:justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/[0.06] shrink-0">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                 Nv.1 <strong className="text-[#D4A94E]">{champion.lvl1Skill}</strong>
               </span>
@@ -527,7 +535,7 @@ export function MatchHUD({
                           goldCost: slot.item.goldCost,
                           tag: slot.item.isActive
                             ? slot.priorityTag ?? 'Ativo (Máx. 1)'
-                            : slot.priorityTag ?? slot.roleLabel,
+                            : slot.priorityTag ?? displayRoleLabel(slot.roleLabel),
                           reason: slot.reason,
                           triggeredBy: slot.triggeredBy,
                           iconUrl: slot.item.iconUrl,
@@ -579,7 +587,7 @@ export function MatchHUD({
                     })}
                   </div>
 
-                  <div className="hidden sm:block px-0.5 text-slate-600 font-bold text-sm shrink-0">+</div>
+                  <div className="hidden md:block px-0.5 text-slate-600 font-bold text-sm shrink-0">+</div>
 
                   {/* Coupled Boot T2 -> Tier 3 Noxian Upgrade */}
                   <div className="relative rounded-xl bg-[#181B22] border border-[#D4A94E]/40 px-2 pt-2.5 pb-1.5 flex items-center gap-1.5 shrink-0">
@@ -676,7 +684,9 @@ export function MatchHUD({
                             {inspected.tag}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-300 mt-1 truncate">{inspected.reason}</p>
+                        <p className="text-xs text-slate-300 mt-1 line-clamp-2 leading-snug">
+                          {inspected.reason}
+                        </p>
                       </div>
                     </div>
                     {inspected.triggeredBy.length > 0 && (
@@ -799,7 +809,7 @@ export function MatchHUD({
                       <div className="text-xs font-bold text-[#F8FAFC] truncate">
                         {boot.boot.name} › {boot.boot.tier3Name}
                       </div>
-                      <p className="text-[11px] text-slate-300 truncate">
+                      <p className="text-[11px] text-slate-300 line-clamp-2 leading-snug">
                         {boot.reason} · {boot.boot.tier3Summary}
                       </p>
                     </div>

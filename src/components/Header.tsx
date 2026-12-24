@@ -110,7 +110,11 @@ export function Header({
           <button
             type="button"
             onClick={onOpenPaywall}
-            aria-label={isVip ? 'VIP ativo' : `${remainingFreeUses} análises grátis restantes`}
+            aria-label={
+              isVip
+                ? 'VIP ativo'
+                : `${remainingFreeUses} ${remainingFreeUses === 1 ? 'análise grátis restante' : 'análises grátis restantes'}`
+            }
             className={`px-2.5 py-1.5 rounded-md text-xs font-bold tabular flex items-center gap-1 border transition ${
               isVip
                 ? 'bg-[#D4A94E]/15 border-[#D4A94E]/60 text-[#E5C170]'

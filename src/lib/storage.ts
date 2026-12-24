@@ -6,7 +6,49 @@ const KEYS = {
   draft: 'riftdiff_draft_v1',
   pendingRef: 'riftdiff_pending_ref_v1',
   claimedRefs: 'riftdiff_claimed_refs_v1',
+  unlockedToday: 'riftdiff_unlocked_today_v1',
+  sessionHudChamp: 'riftdiff_hud_champ_v1',
 } as const;
+
+export function loadTodayUnlockedSignatures(): string[] {
+  try {
+    const raw = localStorage.getItem(KEYS.unlockedToday);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as { date?: string; signatures?: string[] };
+    if (parsed.date !== getTodayKey() || !Array.isArray(parsed.signatures)) return [];
+    return parsed.signatures;
+  } catch {
+    return [];
+  }
+}
+
+export function saveTodayUnlockedSignatures(signatures: string[]): void {
+  try {
+    localStorage.setItem(
+      KEYS.unlockedToday,
+      JSON.stringify({ date: getTodayKey(), signatures: signatures.slice(0, 40) })
+    );
+  } catch {
+    // ignore
+  }
+}
+
+export function loadSessionHudChampion(): string | null {
+  try {
+    return sessionStorage.getItem(KEYS.sessionHudChamp);
+  } catch {
+    return null;
+  }
+}
+
+export function saveSessionHudChampion(championId: string | null): void {
+  try {
+    if (!championId) sessionStorage.removeItem(KEYS.sessionHudChamp);
+    else sessionStorage.setItem(KEYS.sessionHudChamp, championId);
+  } catch {
+    // ignore
+  }
+}
 
 export function getTodayKey(): string {
   const now = new Date();

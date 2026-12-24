@@ -189,7 +189,7 @@ export function analyzeComp(draft: DraftState): CompAnalysis {
     alerts.push({
       id: 'missing_engage',
       severity: 'warning',
-      label: 'Sem engage',
+      label: frontlineCount >= 1 ? 'Sem hard engage' : 'Sem engage',
     });
   }
 

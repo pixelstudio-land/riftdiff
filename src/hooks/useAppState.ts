@@ -31,10 +31,14 @@ import {
   loadDraft,
   loadMatchLogs,
   loadProfile,
+  loadSessionHudChampion,
+  loadTodayUnlockedSignatures,
   markReferralClaimedLocally,
   saveDraft,
   saveMatchLogs,
   saveProfile,
+  saveSessionHudChampion,
+  saveTodayUnlockedSignatures,
   setPendingReferral,
 } from '../lib/storage';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
@@ -48,11 +52,15 @@ export function useAppState() {
   const [remoteStats, setRemoteStats] = useState<CommunityStatEntry[]>([]);
   const [recTab, setRecTab] = useState<RecTab>('global');
   const [scoreMode, setScoreMode] = useState<DraftScoreMode>('auto');
-  const [selectedHudChampionId, setSelectedHudChampionId] = useState<string | null>(null);
+  const [selectedHudChampionId, setSelectedHudChampionId] = useState<string | null>(() =>
+    loadSessionHudChampion()
+  );
   const [branchOverrideId, setBranchOverrideId] = useState<BuildBranchId | null>(null);
   const [starterOverrideId, setStarterOverrideId] = useState<string | null>(null);
   const [roleQuestActive, setRoleQuestActive] = useState<boolean>(false);
-  const [hudUnlockedForChampion, setHudUnlockedForChampion] = useState<string | null>(null);
+  const [unlockedSignatures, setUnlockedSignatures] = useState<string[]>(() =>
+    loadTodayUnlockedSignatures()
+  );
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -97,6 +105,8 @@ export function useAppState() {
   useEffect(() => saveDraft(draft), [draft]);
   useEffect(() => saveProfile(profile), [profile]);
   useEffect(() => saveMatchLogs(matchLogs), [matchLogs]);
+  useEffect(() => saveSessionHudChampion(selectedHudChampionId), [selectedHudChampionId]);
+  useEffect(() => saveTodayUnlockedSignatures(unlockedSignatures), [unlockedSignatures]);
 
   useEffect(() => {
     if (!isSupabaseConfigured || !supabase) return;
@@ -194,10 +204,28 @@ export function useAppState() {
     });
   }, [selectedHudChampionId, draft, branchOverrideId, starterOverrideId, roleQuestActive]);
 
+  const buildDraftSignature = useCallback(
+    (champId: string, d: DraftState = draft) => {
+      const enemyKey = [
+        d.enemies.baron ?? '',
+        d.enemies.jungle ?? '',
+        d.enemies.mid ?? '',
+        d.enemies.dragon ?? '',
+        d.enemies.support ?? '',
+      ].join(',');
+      return `${champId}@${d.myLane}:${enemyKey}`;
+    },
+    [draft]
+  );
+
+  const isCurrentHudUnlocked = Boolean(
+    selectedHudChampionId && unlockedSignatures.includes(buildDraftSignature(selectedHudChampionId))
+  );
+
   const isHudPaywalled = Boolean(
     selectedHudChampionId &&
       !isVip &&
-      hudUnlockedForChampion !== selectedHudChampionId &&
+      !isCurrentHudUnlocked &&
       profile.dailyUsesCount >= BRAND.freeDailyAnalyses
   );
 
@@ -230,7 +258,8 @@ export function useAppState() {
         allies: { ...prev.allies, [prev.myLane]: championId },
       }));
 
-      if (isVip || hudUnlockedForChampion === championId) {
+      const sig = buildDraftSignature(championId);
+      if (isVip || unlockedSignatures.includes(sig)) {
         if (profile.isLoggedIn) void tryClaimPendingReferral(profile);
         return;
       }
@@ -245,7 +274,7 @@ export function useAppState() {
         lastUseDate: today,
       };
       setProfile(updatedProfile);
-      setHudUnlockedForChampion(championId);
+      setUnlockedSignatures((prev) => (prev.includes(sig) ? prev : [...prev, sig]));
 
       if (isSupabaseConfigured && supabase && profile.isLoggedIn) {
         void supabase
@@ -256,7 +285,7 @@ export function useAppState() {
 
       if (updatedProfile.isLoggedIn) void tryClaimPendingReferral(updatedProfile);
     },
-    [hudUnlockedForChampion, isVip, profile, tryClaimPendingReferral]
+    [buildDraftSignature, isVip, profile, tryClaimPendingReferral, unlockedSignatures]
   );
 
   const closeMatchHUD = useCallback(() => {
@@ -391,7 +420,6 @@ export function useAppState() {
     setBranchOverrideId(null);
     setStarterOverrideId(null);
     setRoleQuestActive(false);
-    setHudUnlockedForChampion(null);
     setScoreMode('auto');
   }, []);
 
@@ -449,10 +477,13 @@ export function useAppState() {
         ...prev,
         vipUntil: serverVipUntil ?? addVipDays(prev.vipUntil, durationDays),
       }));
-      if (selectedHudChampionId) setHudUnlockedForChampion(selectedHudChampionId);
+      if (selectedHudChampionId) {
+        const sig = buildDraftSignature(selectedHudChampionId);
+        setUnlockedSignatures((prev) => (prev.includes(sig) ? prev : [...prev, sig]));
+      }
       showToast(`${BRAND.plans[plan].name} ativo! VIP ilimitado liberado.`);
     },
-    [selectedHudChampionId, showToast]
+    [buildDraftSignature, selectedHudChampionId, showToast]
   );
 
   const signInDemo = useCallback(

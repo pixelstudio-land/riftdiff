@@ -274,16 +274,19 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
     }
     coverageScore = clamp(coverageScore, 20, 100);
 
-    // 5. Synergy with Duo / allies
+    // 5. Synergy with Duo / Botlane Partner / Allies
     let synergyScore = 50;
     let bestSynergy: { name: string; value: number } | null = null;
+    const botPartnerLane =
+      draft.myLane === 'dragon' ? 'support' : draft.myLane === 'support' ? 'dragon' : null;
+    const botPartnerAllyId = botPartnerLane ? draft.allies[botPartnerLane] : null;
 
     for (const aId of allyIds) {
       const ally = CHAMPION_BY_ID[aId];
       if (!ally) continue;
       const synVal = Math.max(champ.synergies[aId] ?? 0, ally.synergies[champ.id] ?? 0);
       if (synVal > 0) {
-        const multiplier = aId === duoAllyId ? 2.4 : 1.15;
+        const multiplier = aId === duoAllyId ? 2.4 : aId === botPartnerAllyId ? 1.65 : 1.0;
         synergyScore += synVal * multiplier;
         if (!bestSynergy || synVal * multiplier > bestSynergy.value) {
           bestSynergy = { name: ally.name, value: synVal * multiplier };
@@ -321,62 +324,52 @@ export function rankRecommendations(draft: DraftState, options: RankOptions): Re
           99
         );
 
-    if (isBlindPick) {
-      if (hardCounters === 0) reasons.push('Blind seguro');
-      else if (hardCounters === 1) reasons.push('Poucos counters');
-      else if (champ.provides.includes('waveclear')) reasons.push('Waveclear seguro');
-      else reasons.push('Padrão meta');
-
-      if (bestSynergy) {
-        reasons.push(`Sinergia c/ ${bestSynergy.name}`);
-      } else if (coverageReasons.length > 0) {
-        reasons.push(coverageReasons[0]);
-      } else if (champ.lanes.length >= 2) {
-        reasons.push(`Flex ${champ.lanes.length} rotas`);
-      } else if (champ.provides.includes('anti_dive') || champ.provides.includes('peel')) {
-        reasons.push('Escape / Anti-dive');
-      } else if (champ.tier === 'S+' || champ.tier === 'S') {
-        reasons.push(`Tier ${champ.tier} CN`);
+    const addReason = (label: string | null | undefined) => {
+      if (label && !reasons.includes(label) && reasons.length < 2) {
+        reasons.push(label);
       }
+    };
+
+    if (isBlindPick) {
+      if (hardCounters === 0) addReason('Blind seguro');
+      else if (hardCounters === 1) addReason('Poucos counters');
+      else if (champ.provides.includes('waveclear')) addReason('Waveclear seguro');
+      else addReason('Padrão meta');
+
+      if (bestSynergy) addReason(`Sinergia c/ ${bestSynergy.name}`);
+      if (coverageReasons.length > 0) addReason(coverageReasons[0]);
+      if (champ.lanes.length >= 2) addReason(`Flex ${champ.lanes.length} rotas`);
+      if (champ.provides.includes('anti_dive') || champ.provides.includes('peel')) {
+        addReason('Escape / Anti-dive');
+      }
+      if (champ.tier === 'S+' || champ.tier === 'S') addReason(`Tier ${champ.tier} CN`);
     } else {
       if (laneCounterTag) {
-        reasons.push(`Anula ${laneCounterTag.name}`);
+        addReason(`Anula ${laneCounterTag.name}`);
       } else if (diveResponseTag) {
-        reasons.push(`Segura ${diveResponseTag.name}`);
+        addReason(`Segura ${diveResponseTag.name}`);
       } else if (
         (analysis.enemyThreats.dive.intensity > 0 || analysis.enemyThreats.stealth.intensity > 0) &&
         (champ.provides.includes('anti_dive') || champ.provides.includes('peel'))
       ) {
-        reasons.push('Anti-dive seguro');
+        addReason('Anti-dive seguro');
       }
 
-      if (bestSynergy && reasons.length < 2) {
-        reasons.push(`Sinergia c/ ${bestSynergy.name}`);
+      if (bestSynergy) addReason(`Sinergia c/ ${bestSynergy.name}`);
+      if (coverageReasons.length > 0) addReason(coverageReasons[0]);
+      if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
+        addReason('Corta cura nativo');
       }
-      if (coverageReasons.length > 0 && reasons.length < 2) {
-        reasons.push(coverageReasons[0]);
-      }
-      if (reasons.length < 2) {
-        if (analysis.enemyThreats.healing.intensity >= 1 && champ.id === 'varus') {
-          reasons.push('Corta cura nativo');
-        } else if (champ.combatRole === 'skirmisher') {
-          reasons.push('Duelista melee forte');
-        } else if (champ.provides.includes('engage')) {
-          reasons.push('Engage no nível 5');
-        } else if (champ.provides.includes('anti_dive')) {
-          reasons.push('Anti-dive seguro');
-        } else if (champ.tier === 'S+') {
-          reasons.push('Tier S+ no meta');
-        }
-      }
-      if (reasons.length < 2) {
-        if (champ.provides.includes('shields')) reasons.push('Escudo e peel');
-        else if (champ.provides.includes('cc')) reasons.push('Controle de grupo');
-        else if (champ.provides.includes('hypercarry')) reasons.push('Escala no late');
-        else if (champ.provides.includes('burst')) reasons.push('Burst alto');
-        else if (champ.provides.includes('poke')) reasons.push('Pressão de poke');
-        else reasons.push(`Tier ${champ.tier} sólido`);
-      }
+      if (champ.combatRole === 'skirmisher') addReason('Duelista melee forte');
+      if (champ.provides.includes('engage')) addReason('Engage no nível 5');
+      if (champ.provides.includes('anti_dive')) addReason('Anti-dive seguro');
+      if (champ.tier === 'S+') addReason('Tier S+ no meta');
+      if (champ.provides.includes('shields')) addReason('Escudo e peel');
+      if (champ.provides.includes('cc')) addReason('Controle de grupo');
+      if (champ.provides.includes('hypercarry')) addReason('Escala no late');
+      if (champ.provides.includes('burst')) addReason('Burst alto');
+      if (champ.provides.includes('poke')) addReason('Pressão de poke');
+      addReason(`Tier ${champ.tier} sólido`);
     }
 
     const advantageIndex = Math.round(clamp(44 + (totalScore - 42) * 0.56, 44, 72));

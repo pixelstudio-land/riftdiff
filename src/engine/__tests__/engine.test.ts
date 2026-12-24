@@ -118,7 +118,7 @@ describe('buildEngine (Patch 7.3)', () => {
     expect(actives.length).toBeLessThanOrEqual(1);
   });
 
-  it('generates grounded 2v2 gameplan & Cleanse vs Sett/Nunu/Veigar/Smolder/Senna without hallucinating stealth assassins', () => {
+  it('generates grounded 2v2 gameplan & Cleanse vs Sett/Nunu/Veigar/Smolder/Senna without hallucinating stealth assassins or repeating Nunu', () => {
     const draft = makeDraft({
       myLane: 'dragon',
       allies: { baron: 'garen', jungle: 'evelynn', mid: 'morgana', dragon: 'varus', support: 'braum' },
@@ -128,6 +128,19 @@ describe('buildEngine (Patch 7.3)', () => {
     expect(plan.reactiveLoseCondition.toLowerCase()).not.toContain('invisível');
     expect(plan.loseConditionTriggeredBy).not.toContain('evelynn');
     expect(plan.spells.some((sp) => sp.spell.id === 'purificar')).toBe(true);
+    expect(plan.items[0].item.id).toBe('espada_do_rei_destruido');
+    expect(plan.reactiveTimeline.objective.match(/Nunu/g)?.length ?? 0).toBeLessThanOrEqual(1);
+  });
+
+  it('never emits duplicate reason tags on recommendations', () => {
+    const draft = makeDraft({
+      myLane: 'dragon',
+      enemies: { baron: 'sett', jungle: null, mid: null, dragon: null, support: null },
+    });
+    const recs = rankRecommendations(draft, { pool: [], tab: 'global', limit: 10 });
+    for (const r of recs) {
+      expect(new Set(r.reasons).size).toBe(r.reasons.length);
+    }
   });
 
   it('never duplicates primary rune tree in secondary slot and produces <= 6 items with Role Quest', () => {

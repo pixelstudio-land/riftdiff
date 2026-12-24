@@ -63,14 +63,14 @@ export function PoolDrawer({
               </button>
             </div>
 
-            <div className="px-4 py-2.5 flex flex-wrap gap-1 border-b border-white/[0.06]">
+            <div className="px-4 py-2.5 grid grid-cols-3 sm:grid-cols-6 gap-1 border-b border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => setLaneFilter('all')}
-                className={`px-2 py-1 rounded text-xs font-semibold border ${
+                className={`px-2 py-1 rounded text-[11px] font-semibold border flex items-center justify-center ${
                   laneFilter === 'all'
                     ? 'bg-[#F8FAFC] border-[#F8FAFC] text-[#08090C]'
-                    : 'border-white/[0.08] text-slate-400'
+                    : 'border-white/[0.08] text-slate-400 hover:text-white'
                 }`}
               >
                 Todas
@@ -80,14 +80,14 @@ export function PoolDrawer({
                   key={lane}
                   type="button"
                   onClick={() => setLaneFilter(lane)}
-                  className={`px-2 py-1 rounded text-xs font-semibold border flex items-center gap-1 ${
+                  className={`px-1.5 py-1 rounded text-[11px] font-semibold border flex items-center justify-center gap-1 ${
                     laneFilter === lane
                       ? 'bg-[#F8FAFC] border-[#F8FAFC] text-[#08090C]'
-                      : 'border-white/[0.08] text-slate-400'
+                      : 'border-white/[0.08] text-slate-400 hover:text-white'
                   }`}
                 >
-                  <LaneIcon lane={lane} className="w-3 h-3" />
-                  {LANE_META[lane].label}
+                  <LaneIcon lane={lane} className="w-3 h-3 shrink-0" />
+                  <span>{LANE_META[lane].short}</span>
                 </button>
               ))}
             </div>

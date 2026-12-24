@@ -47,6 +47,7 @@ function pickStarter(
   choices: StarterChoice[],
   analysis: CompAnalysis,
   enemyLaner: Champion | null,
+  activeBranch: BuildBranch,
   overrideId?: string | null
 ): StarterChoice {
   if (overrideId) {
@@ -54,9 +55,19 @@ function pickStarter(
     if (found) return found;
   }
 
+  // Keep lethality starter synced to lethality branch, and on-hit/anti-tank branches synced to default/tanks starter
+  if (activeBranch.id === 'lethality') {
+    const lethStarter = choices.find((c) => c.triggerWhen === 'poke' || c.itemId === 'manamune');
+    if (lethStarter) return lethStarter;
+  }
+  if (activeBranch.id === 'on_hit_anti_tank') {
+    return choices.find((c) => c.triggerWhen === 'default') ?? choices[0];
+  }
+
   for (const c of choices) {
     if (
       c.triggerWhen === 'poke' &&
+      activeBranch.id !== 'ap_flex' &&
       (enemyLaner?.threats.includes('poke') || analysis.enemyThreats.poke.intensity >= 2)
     ) {
       return c;
@@ -570,12 +581,13 @@ function buildReactiveGameplan(
     }
   }
 
-  // 2. 1º Objetivo (Jungle + team threats!)
+  // 2. 1º Objetivo (Jungle + non-duplicate heavy team threats!)
   let objectiveLine = champ.timeline.objective;
   const objThreats: string[] = [];
   if (enemyJgl) objThreats.push(`gank/smite de ${enemyJgl.name}`);
   if (ccIds.length > 0 && objThreats.length === 0) objThreats.push(`pickoff de ${shortNames(ccIds)}`);
-  if (healIds.length >= 2) objThreats.push(`corta-cura pra ${shortNames(healIds)}`);
+  const otherHeavyHeals = healIds.filter((id) => id !== enemyJgl?.id && HEAVY_HEALERS.has(id));
+  if (otherHeavyHeals.length >= 1) objThreats.push(`corta-cura pra ${shortNames(otherHeavyHeals)}`);
 
   if (objThreats.length > 0) {
     objectiveLine =
@@ -661,17 +673,18 @@ export function buildReactivePlan(
     directEnemyLaner ?? (fallbackEnemyLane ? draft.enemies[fallbackEnemyLane] : null);
   const enemyLaner = enemyLanerId ? CHAMPION_BY_ID[enemyLanerId] : null;
 
-  const selectedStarter = pickStarter(
-    champ.buildTree.starterChoices,
-    analysis,
-    enemyLaner,
-    starterOverrideId
-  );
-
   const autoBranch = pickAutoBranch(champ, analysis);
   const activeBranch =
     (branchOverrideId && champ.buildTree.branches.find((b) => b.id === branchOverrideId)) ||
     autoBranch;
+
+  const selectedStarter = pickStarter(
+    champ.buildTree.starterChoices,
+    analysis,
+    enemyLaner,
+    activeBranch,
+    starterOverrideId
+  );
 
   // Strict Mathematical Passive Group Lock (Lifeline, Spellblade, Last Whisper, Active Item limit = 1, Tear, Support Quest)!
   const targetMaxFinishedItems = roleQuestActive ? 6 : 5;

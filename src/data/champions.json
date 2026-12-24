@@ -7339,7 +7339,7 @@
     ],
     "primaryLane": "support",
     "damageType": "tank",
-    "combatRole": "engage",
+    "combatRole": "frontline",
     "tier": "S+",
     "baseMetaScore": 87,
     "difficulty": 2,
